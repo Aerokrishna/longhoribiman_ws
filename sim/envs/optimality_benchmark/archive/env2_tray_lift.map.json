@@ -1,0 +1,107 @@
+{
+ "env": "optimality_benchmark/archive/env2_tray_lift",
+ "problem": "pddl/tasks/archive/env2_tray_lift.pddl",
+ "arms": [
+  "left",
+  "right"
+ ],
+ "items": {
+  "p": {
+   "body": "p",
+   "shape": "cube",
+   "half": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "long_axis": null,
+   "heavy": false
+  },
+  "q": {
+   "body": "q",
+   "shape": "cube",
+   "half": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "long_axis": null,
+   "heavy": false
+  }
+ },
+ "bodies": {
+  "tray": {
+   "body": "tray",
+   "type": "tray",
+   "movable": true
+  }
+ },
+ "regions": {
+  "home-l": {
+   "kind": "home",
+   "arm": "left"
+  },
+  "home-r": {
+   "kind": "home",
+   "arm": "right"
+  },
+  "pick-l": {
+   "kind": "surface",
+   "site": "pick-l",
+   "pos": [
+    0.45,
+    0.4,
+    0.95
+   ]
+  },
+  "pick-r": {
+   "kind": "surface",
+   "site": "pick-r",
+   "pos": [
+    0.45,
+    -0.4,
+    0.95
+   ]
+  },
+  "tray-l": {
+   "kind": "opening",
+   "container": "tray",
+   "site": "tray-l",
+   "pos": [
+    0.55,
+    0.1,
+    0.99
+   ]
+  },
+  "tray-r": {
+   "kind": "opening",
+   "container": "tray",
+   "site": "tray-r",
+   "pos": [
+    0.55,
+    -0.1,
+    0.99
+   ]
+  },
+  "handle-l": {
+   "kind": "handle",
+   "body": "tray",
+   "site": "handle-l",
+   "pos": [
+    0.55,
+    0.216,
+    0.996
+   ]
+  },
+  "handle-r": {
+   "kind": "handle",
+   "body": "tray",
+   "site": "handle-r",
+   "pos": [
+    0.55,
+    -0.216,
+    0.996
+   ]
+  }
+ }
+}

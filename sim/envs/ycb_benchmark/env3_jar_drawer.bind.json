@@ -1,0 +1,135 @@
+{
+ "env": "ycb_benchmark/env3_jar_drawer",
+ "objects": {
+  "holder": {
+   "body": "holder",
+   "half": null,
+   "rest": 0.0,
+   "grasp": null
+  },
+  "cab": {
+   "body": "drawer_unit",
+   "half": null,
+   "rest": 0.0,
+   "grasp": null
+  },
+  "jar": {
+   "body": "jar",
+   "half": null,
+   "rest": 0.0,
+   "grasp": {
+    "type": "side",
+    "at": [
+     0.0,
+     0.0,
+     0.066
+    ],
+    "receive_at": [
+     0.0,
+     0.0,
+     0.034
+    ],
+    "close": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "strawberry": {
+   "body": "strawberry",
+   "half": [
+    0.0226,
+    0.0226,
+    0.0228
+   ],
+   "rest": 0.0228,
+   "grasp": {
+    "type": "top"
+   },
+   "ycb": "012_strawberry"
+  }
+ },
+ "regions": {
+  "l1": {
+   "kind": "surface",
+   "site": "l1",
+   "radius": 0.05
+  },
+  "mid": {
+   "kind": "air",
+   "site": "mid"
+  },
+  "holder-s1": {
+   "kind": "slot",
+   "body": "holder",
+   "site": "holder-s1",
+   "tol": 0.02
+  },
+  "drawer-in": {
+   "kind": "interior",
+   "body": "drawer",
+   "site": "drawer-in",
+   "box": [
+    [
+     0.0162,
+     0.0,
+     -0.0118
+    ],
+    [
+     0.07289999999999996,
+     0.176,
+     0.17099999999999999
+    ]
+   ],
+   "moves_with": "drawer-h",
+   "clear": 0.008
+  },
+  "jar-in": {
+   "kind": "interior",
+   "body": "jar",
+   "site": "jar-in",
+   "box": [
+    [
+     0,
+     0,
+     0.045
+    ],
+    [
+     0.031,
+     0.031,
+     0.045
+    ]
+   ]
+  }
+ },
+ "grasps": {
+  "drawer-h": {
+   "site": "drawer-h",
+   "body": "drawer",
+   "style": "bar",
+   "joint": "drawer",
+   "type": "slide",
+   "travel": 0.24,
+   "open_dir": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "jar-lid": {
+   "site": "jar-lid",
+   "body": "jar_lid",
+   "style": "pinch",
+   "close": [
+    1,
+    0,
+    0
+   ],
+   "joint": "jar_lid",
+   "type": "hinge",
+   "open": 1.5708,
+   "pivot": "jar-pivot"
+  }
+ }
+}

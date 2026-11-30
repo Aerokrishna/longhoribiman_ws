@@ -1,0 +1,3 @@
+rearrange-basket-0         items  6  atoms  103  actions   317  T*  20    87.5 s  kept
+rearrange-basket-1         items  6  atoms   88  actions   239  T*  20    89.8 s  kept
+rearrange-basket-2         items  6  atoms  110  actions   343  T*  20    76.4 s  kept

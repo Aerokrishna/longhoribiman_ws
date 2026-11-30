@@ -1,0 +1,181 @@
+{
+ "env": "optimality_benchmark/env5_insert_lid",
+ "problem": "pddl/tasks/env5_insert_lid.pddl",
+ "arms": [
+  "left",
+  "right"
+ ],
+ "items": {
+  "p1": {
+   "body": "p1",
+   "shape": "peg",
+   "half": [
+    0.012,
+    0.012,
+    0.04
+   ],
+   "long_axis": null,
+   "heavy": false
+  },
+  "p2": {
+   "body": "p2",
+   "shape": "peg",
+   "half": [
+    0.012,
+    0.012,
+    0.04
+   ],
+   "long_axis": null,
+   "heavy": false
+  },
+  "p3": {
+   "body": "p3",
+   "shape": "peg",
+   "half": [
+    0.012,
+    0.012,
+    0.04
+   ],
+   "long_axis": null,
+   "heavy": false
+  },
+  "p4": {
+   "body": "p4",
+   "shape": "peg",
+   "half": [
+    0.012,
+    0.012,
+    0.04
+   ],
+   "long_axis": null,
+   "heavy": false
+  }
+ },
+ "bodies": {
+  "lid": {
+   "body": "lid",
+   "type": "tray",
+   "movable": true
+  }
+ },
+ "regions": {
+  "home-l": {
+   "kind": "home",
+   "arm": "left"
+  },
+  "home-r": {
+   "kind": "home",
+   "arm": "right"
+  },
+  "sp1": {
+   "kind": "surface",
+   "site": "sp1",
+   "pos": [
+    0.4,
+    0.42,
+    0.95
+   ]
+  },
+  "sp2": {
+   "kind": "surface",
+   "site": "sp2",
+   "pos": [
+    0.55,
+    0.45,
+    0.95
+   ]
+  },
+  "sp3": {
+   "kind": "surface",
+   "site": "sp3",
+   "pos": [
+    0.45,
+    -0.42,
+    0.95
+   ]
+  },
+  "ms": {
+   "kind": "surface",
+   "site": "ms",
+   "pos": [
+    0.46,
+    0.0,
+    0.95
+   ]
+  },
+  "hl-l": {
+   "kind": "handle",
+   "body": "lid",
+   "site": "hl-l",
+   "pos": [
+    0.32,
+    0.136,
+    1.015
+   ]
+  },
+  "hl-r": {
+   "kind": "handle",
+   "body": "lid",
+   "site": "hl-r",
+   "pos": [
+    0.32,
+    -0.136,
+    1.015
+   ]
+  },
+  "spot-lid": {
+   "kind": "spot",
+   "site": "spot-lid",
+   "pos": [
+    0.32,
+    0.0,
+    0.95
+   ]
+  },
+  "cover": {
+   "kind": "spot",
+   "site": "cover",
+   "pos": [
+    0.6,
+    0.0,
+    1.03
+   ]
+  },
+  "h1": {
+   "kind": "hole",
+   "site": "h1",
+   "pos": [
+    0.54,
+    0.08,
+    0.9505
+   ]
+  },
+  "h2": {
+   "kind": "hole",
+   "site": "h2",
+   "pos": [
+    0.54,
+    -0.08,
+    0.9505
+   ]
+  },
+  "h3": {
+   "kind": "hole",
+   "site": "h3",
+   "pos": [
+    0.66,
+    0.08,
+    0.9505
+   ]
+  },
+  "h4": {
+   "kind": "hole",
+   "site": "h4",
+   "pos": [
+    0.66,
+    -0.08,
+    0.9505
+   ]
+  }
+ }
+}

@@ -1,0 +1,91 @@
+<mujoco model="env3_optimality">
+  <!-- Optimality benchmark, env 3 (pddl/tasks/env3_optimality.pddl): c1-c3 (middle, both arms) and y (far left)
+       go into the bin; bar x goes from the far right to lg on the left, through the shelf or a handover at `mid`.
+       The bin is fixed and deep: items are dropped in from above the rim and not taken out. Every PDDL region is a
+       site of the same name; sim/tools/pddl_map.py binds them. Layout as RoboEval: arm bases raised to (0, +-0.3, 0.75) (assets/robots/franka_panda/dual_panda_raised.xml)
+       facing +x, table top at z = 0.95. -->
+  <compiler autolimits="true" angle="radian" meshdir="../../../assets" texturedir="../../../assets" />
+  <include file="../../../assets/robots/franka_panda/dual_panda_raised.xml" />
+  <option timestep="0.002" impratio="10" integrator="implicitfast" noslip_iterations="3">
+    <flag multiccd="enable" />
+  </option>
+  <size memory="50000000" />
+  <visual>
+    <global azimuth="160" elevation="-25" />
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.6 0.6 0.6" specular="0 0 0" />
+    <rgba haze="0.15 0.25 0.35 1" />
+  </visual>
+  <statistic extent="1.6" center="0.45 0 1" />
+  <default>
+    <default class="item">
+      <geom type="box" condim="3" friction="1.5 0.1 0.01" solref="0.005 1" solimp="0.95 0.99 0.001" />
+    </default>
+    <default class="bin">
+      <geom type="box" condim="3" friction="1 0.005 0.0001" rgba="0.35 0.35 0.4 1" />
+    </default>
+    <default class="slot">
+      <site type="box" size="0.03 0.03 0.0005" rgba="0.3 0.6 0.9 0.5" />
+    </default>
+  </default>
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+    <texture name="groundplane" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" mark="edge" markrgb="0.8 0.8 0.8" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texrepeat="5 5" texuniform="true" reflectance="0.2" />
+    <material name="table" rgba="0.62 0.62 0.6 1" specular="0.3" shininess="0.5" />
+  </asset>
+  <worldbody>
+    <light name="top" directional="true" pos="0 0 3.5" dir="0 0 -1" />
+    <body name="floor">
+      <geom name="floor" type="plane" size="0 0 0.05" material="groundplane" />
+    </body>
+    <body name="table" pos="0.6 0 0.475">
+      <geom name="table" type="box" size="0.35 0.75 0.475" material="table" friction="1 0.005 0.0001" />
+    </body>
+
+    <site name="lf" class="slot" pos="0.4 0.5 0.95" />
+    <site name="lg" class="slot" pos="0.6 0.42 0.95" size="0.03 0.11 0.0005" />
+    <site name="m1" class="slot" pos="0.46 0.14 0.95" />
+    <site name="m2" class="slot" pos="0.46 0 0.95" />
+    <site name="m3" class="slot" pos="0.46 -0.14 0.95" />
+    <site name="shelf" class="slot" pos="0.32 0 0.95" size="0.03 0.11 0.0005" rgba="0.9 0.6 0.3 0.5" />
+    <site name="rf" class="slot" pos="0.4 -0.5 0.95" size="0.03 0.11 0.0005" />
+    <site name="mid" type="sphere" size="0.015" pos="0.45 0 1.2" rgba="0 0 0 0" />
+
+    <!-- deep bin, inner 16 x 32 cm, 7 cm walls; items are released 1 cm above the rim -->
+    <body name="bin" pos="0.7 0 0.95">
+      <geom name="bin_floor" class="bin" size="0.09 0.17 0.005" pos="0 0 0.005" />
+      <geom name="bin_wall_f" class="bin" size="0.005 0.17 0.035" pos="0.085 0 0.045" />
+      <geom name="bin_wall_b" class="bin" size="0.005 0.17 0.035" pos="-0.085 0 0.045" />
+      <geom name="bin_wall_l" class="bin" size="0.09 0.005 0.035" pos="0 0.165 0.045" />
+      <geom name="bin_wall_r" class="bin" size="0.09 0.005 0.035" pos="0 -0.165 0.045" />
+      <site name="bin-l" type="sphere" size="0.012" pos="0 0.07 0.11" rgba="0 0 0 0" />
+      <site name="bin-r" type="sphere" size="0.012" pos="0 -0.07 0.11" rgba="0 0 0 0" />
+    </body>
+
+    <body name="c1" pos="0.46 0.14 0.97">
+      <freejoint name="c1" />
+      <geom name="c1" class="item" size="0.02 0.02 0.02" mass="0.3" rgba="0.9 0.2 0.2 1" />
+    </body>
+    <body name="c2" pos="0.46 0 0.97">
+      <freejoint name="c2" />
+      <geom name="c2" class="item" size="0.02 0.02 0.02" mass="0.3" rgba="0.9 0.6 0.1 1" />
+    </body>
+    <body name="c3" pos="0.46 -0.14 0.97">
+      <freejoint name="c3" />
+      <geom name="c3" class="item" size="0.02 0.02 0.02" mass="0.3" rgba="0.6 0.2 0.8 1" />
+    </body>
+    <body name="y" pos="0.4 0.5 0.97">
+      <freejoint name="y" />
+      <geom name="y" class="item" size="0.02 0.02 0.02" mass="0.3" rgba="0.2 0.7 0.3 1" />
+    </body>
+    <body name="x" pos="0.4 -0.5 0.97">
+      <freejoint name="x" />
+      <geom name="x" class="item" size="0.02 0.1 0.02" mass="0.5" rgba="0.2 0.4 0.9 1" />
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="init"
+      qpos="0 0 0 -1.57079 0 1.57079 -0.7853 0.04 0.04 0 0 0 -1.57079 0 1.57079 -0.7853 0.04 0.04 0.46 0.14 0.97 1 0 0 0 0.46 0 0.97 1 0 0 0 0.46 -0.14 0.97 1 0 0 0 0.4 0.5 0.97 1 0 0 0 0.4 -0.5 0.97 1 0 0 0"
+      ctrl="0 0 0 -1.57079 0 1.57079 -0.7853 255 0 0 0 -1.57079 0 1.57079 -0.7853 255" />
+  </keyframe>
+</mujoco>

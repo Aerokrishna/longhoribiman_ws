@@ -1,0 +1,27 @@
+# Topics of the fake_arms test setup (same layout as topics.yaml).
+left:
+  target_pose: /fake/left/target_pose       # geometry_msgs/PoseStamped, arm base frame. armos: /left/dls_ik/target_pose
+  current_pose: /fake/left/current_pose     # geometry_msgs/PoseStamped, TCP in base.   franka: /left/franka_robot_state_broadcaster/current_pose
+  frame_id: base                                   # dls_ik accepts '' or its base_frame only
+  gripper_backend: topic                           # topic | franka (franka_msgs Move / Grasp actions)
+  gripper_cmd: /fake/left/gripper_cmd       # backend topic: std_msgs/Float64MultiArray [cmd(0 move, 1 grasp), width, speed, force]
+  gripper_state: /fake/left/gripper_joint_states   # sensor_msgs/JointState (finger positions). franka: /left/franka_gripper/joint_states
+  gripper_move_action: /left/franka_gripper/move   # backend franka only
+  gripper_grasp_action: /left/franka_gripper/grasp # backend franka only
+  open_width: 0.08
+  grasp_force: 30.0
+  gripper_speed: 0.05
+  gripper_timeout: 5.0
+right:
+  target_pose: /fake/right/target_pose      # armos: /right/dls_ik/target_pose
+  current_pose: /fake/right/current_pose    # franka: /right/franka_robot_state_broadcaster/current_pose
+  frame_id: base
+  gripper_backend: topic
+  gripper_cmd: /fake/right/gripper_cmd
+  gripper_state: /fake/right/gripper_joint_states  # franka: /right/franka_gripper/joint_states
+  gripper_move_action: /right/franka_gripper/move
+  gripper_grasp_action: /right/franka_gripper/grasp
+  open_width: 0.08
+  grasp_force: 30.0
+  gripper_speed: 0.05
+  gripper_timeout: 5.0

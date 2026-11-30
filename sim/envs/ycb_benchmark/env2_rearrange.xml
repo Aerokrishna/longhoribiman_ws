@@ -1,0 +1,121 @@
+<mujoco model="env2_rearrange">
+  <!-- YCB benchmark, env 2: rearrangement only (env1 without the drawer), five objects and the tray.
+         banana      rf (right only) -> lg (left only), handed over at `mid` (the only handover)
+         sugar box   pushed from kz0 into kz
+         lemon, peach (left) and plum (right) into the tray; the tray carried from spot-l to spot-r
+       Written by sim/tools/build_ycb_envs.py; symbolic task: projects/minimal/exec/envs.py. -->
+  <compiler autolimits="true" angle="radian" meshdir="../../assets" texturedir="../../assets" balanceinertia="true" />
+  <include file="../../assets/robots/franka_panda/dual_panda_raised.xml" />
+  <option timestep="0.002" impratio="10" integrator="implicitfast" noslip_iterations="3">
+    <flag multiccd="enable" />
+  </option>
+  <size memory="80000000" />
+  <visual>
+    <global azimuth="160" elevation="-25" />
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.6 0.6 0.6" specular="0 0 0" />
+    <rgba haze="0.15 0.25 0.35 1" />
+  </visual>
+  <statistic extent="1.6" center="0.45 0 1" />
+  <default>
+    <default class="ycb">
+      <geom type="mesh" condim="6" friction="1.2 0.02 0.004" solref="0.005 1" solimp="0.95 0.99 0.001" />
+    </default>
+    <default class="part">
+      <geom condim="4" friction="1.0 0.02 0.001" solref="0.005 1" solimp="0.95 0.99 0.001" />
+    </default>
+    <default class="tray">
+      <geom type="box" condim="3" friction="1 0.005 0.0001" solref="0.004 1" solimp="0.95 0.99 0.001" rgba="0.55 0.4 0.25 1" />
+    </default>
+    <default class="slot">
+      <site type="box" size="0.03 0.03 0.0005" rgba="0.3 0.6 0.9 0.5" />
+    </default>
+    <default class="goal">
+      <site type="box" size="0.03 0.03 0.0005" rgba="0.2 0.8 0.3 0.5" />
+    </default>
+    <default class="mark">
+      <site type="sphere" size="0.008" rgba="0 0 0 0" />
+    </default>
+  </default>
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+    <texture name="groundplane" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" mark="edge" markrgb="0.8 0.8 0.8" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texrepeat="5 5" texuniform="true" reflectance="0.2" />
+    <material name="table" rgba="0.62 0.62 0.6 1" specular="0.3" shininess="0.5" />
+    <mesh name="banana" file="props/ycb/banana/textured.obj" />
+    <texture name="banana" type="2d" file="props/ycb/banana/texture.png" />
+    <material name="banana" texture="banana" specular="0.2" shininess="0.2" />
+    <mesh name="lemon" file="props/ycb/lemon/textured.obj" />
+    <texture name="lemon" type="2d" file="props/ycb/lemon/texture.png" />
+    <material name="lemon" texture="lemon" specular="0.2" shininess="0.2" />
+    <mesh name="peach" file="props/ycb/peach/textured.obj" />
+    <texture name="peach" type="2d" file="props/ycb/peach/texture.png" />
+    <material name="peach" texture="peach" specular="0.2" shininess="0.2" />
+    <mesh name="plum" file="props/ycb/plum/textured.obj" />
+    <texture name="plum" type="2d" file="props/ycb/plum/texture.png" />
+    <material name="plum" texture="plum" specular="0.2" shininess="0.2" />
+    <mesh name="sugar" file="props/ycb/sugar/textured.obj" />
+    <texture name="sugar" type="2d" file="props/ycb/sugar/texture.png" />
+    <material name="sugar" texture="sugar" specular="0.2" shininess="0.2" />
+  </asset>
+  <worldbody>
+    <light name="top" directional="true" pos="0 0 3.5" dir="0 0 -1" />
+    <body name="floor">
+      <geom name="floor" type="plane" size="0 0 0.05" material="groundplane" />
+    </body>
+    <body name="table" pos="0.685 0 0.475">
+      <geom name="table" type="box" size="0.435 0.75 0.475" material="table" friction="1 0.005 0.0001" />
+    </body>
+    <site name="lg" class="goal" pos="0.5 0.55 0.95" size="0.03 0.11 0.0005" />
+    <site name="l1" class="slot" pos="0.6 0.32 0.95" size="0.03 0.03 0.0005" />
+    <site name="l2" class="slot" pos="0.72 0.44 0.95" size="0.03 0.03 0.0005" />
+    <site name="rf" class="slot" pos="0.4 -0.56 0.95" size="0.03 0.11 0.0005" />
+    <site name="r1" class="slot" pos="0.66 -0.56 0.95" size="0.03 0.03 0.0005" />
+    <site name="kz0" class="slot" pos="0.62 -0.4 0.95" size="0.09 0.05 0.0005" />
+    <site name="kz" class="goal" pos="0.8 -0.4 0.95" size="0.095 0.055 0.0005" />
+    <site name="spot-l" class="slot" pos="0.36 0.24 0.95" size="0.08 0.15 0.0005" rgba="0.9 0.6 0.3 0.3" />
+    <site name="spot-r" class="slot" pos="0.36 -0.26 0.95" size="0.08 0.15 0.0005" rgba="0.2 0.8 0.3 0.3" />
+    <site name="mid" class="mark" pos="0.36 0 1.25" />
+    <body name="tray" pos="0.36 0.24 0.95">
+      <freejoint name="tray" />
+      <geom name="tray_base" class="tray" size="0.08 0.15 0.006" pos="0 0 0.006" mass="0.15" />
+      <geom name="tray_side_f" class="tray" size="0.006 0.15 0.025" pos="0.086 0 0.031" mass="0.04" />
+      <geom name="tray_side_b" class="tray" size="0.006 0.15 0.025" pos="-0.086 0 0.031" mass="0.04" />
+      <geom name="tray_end_l" class="tray" size="0.092 0.006 0.033" pos="0 0.156 0.033" mass="0.04" />
+      <geom name="tray_end_r" class="tray" size="0.092 0.006 0.033" pos="0 -0.156 0.033" mass="0.04" />
+      <site name="tray-in" class="mark" pos="0 0 0.012" />
+      <site name="tray-gl" class="mark" pos="0 0.156 0.046" />
+      <site name="tray-gr" class="mark" pos="0 -0.156 0.046" />
+    </body>
+    <body name="banana" pos="0.4 -0.56 0.9694" quat="1 0 0 0">
+      <freejoint name="banana" />
+      <geom name="banana_vis" type="mesh" mesh="banana" material="banana" contype="0" conaffinity="0" mass="0" />
+      <geom name="banana_c0" class="ycb" type="capsule" fromto="0.011606 -0.086524 -0.00374 -0.0015055 -0.057683 -0.001782" size="0.0141" mass="0.0200" group="3" rgba="0.9 0.8 0.2 0.3" />
+      <geom name="banana_c1" class="ycb" type="capsule" fromto="-0.0015055 -0.057683 -0.001782 -0.011942 -0.028841 -0.0003805" size="0.0169" mass="0.0200" group="3" rgba="0.9 0.8 0.2 0.3" />
+      <geom name="banana_c2" class="ycb" type="capsule" fromto="-0.011942 -0.028841 -0.0003805 -0.017156 0 0.000326" size="0.0177" mass="0.0200" group="3" rgba="0.9 0.8 0.2 0.3" />
+      <geom name="banana_c3" class="ycb" type="capsule" fromto="-0.017156 0 0.000326 -0.016437 0.028841 0.000312" size="0.0179" mass="0.0200" group="3" rgba="0.9 0.8 0.2 0.3" />
+      <geom name="banana_c4" class="ycb" type="capsule" fromto="-0.016437 0.028841 0.000312 -0.0083705 0.057683 -0.000799" size="0.0176" mass="0.0200" group="3" rgba="0.9 0.8 0.2 0.3" />
+      <geom name="banana_c5" class="ycb" type="capsule" fromto="-0.0083705 0.057683 -0.000799 0.014623 0.086524 -0.005369" size="0.0148" mass="0.0200" group="3" rgba="0.9 0.8 0.2 0.3" />
+    </body>
+    <body name="lemon" pos="0.6 0.32 0.9775" quat="1 0 0 0">
+      <freejoint name="lemon" />
+      <geom name="lemon" class="ycb" mesh="lemon" material="lemon" mass="0.08" />
+    </body>
+    <body name="peach" pos="0.72 0.44 0.9803" quat="1 0 0 0">
+      <freejoint name="peach" />
+      <geom name="peach" class="ycb" mesh="peach" material="peach" mass="0.08" />
+    </body>
+    <body name="plum" pos="0.66 -0.56 0.9775" quat="1 0 0 0">
+      <freejoint name="plum" />
+      <geom name="plum" class="ycb" mesh="plum" material="plum" mass="0.07" />
+    </body>
+    <body name="sugar" pos="0.62 -0.4 0.9751" quat="1 0 0 0">
+      <freejoint name="sugar" />
+      <geom name="sugar" class="ycb" mesh="sugar" material="sugar" mass="0.514" />
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="init"
+      qpos="0 0 0 -1.5708 0 1.5708 -0.7853 0.04 0.04 0 0 0 -1.5708 0 1.5708 -0.7853 0.04 0.04 0.36 0.24 0.95 1 0 0 0 0.4 -0.56 0.9694 1 0 0 0 0.6 0.32 0.9775 1 0 0 0 0.72 0.44 0.9803 1 0 0 0 0.66 -0.56 0.9775 1 0 0 0 0.62 -0.4 0.9751 1 0 0 0"
+      ctrl="0 0 0 -1.57079 0 1.57079 -0.7853 255 0 0 0 -1.57079 0 1.57079 -0.7853 255" />
+  </keyframe>
+</mujoco>

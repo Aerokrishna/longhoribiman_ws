@@ -1,0 +1,34 @@
+# m3d4 plan for basket_demo, exported by gnn_demo_ros/export_plan.py.
+# Each step: acts [kind, arms, obj, target] that run together (lockstep).
+task: basket_demo
+variant: base
+model: m3d4
+decode: search
+mode: lockstep
+created: '2026-11-30 13:46:54'
+policy: {steps: 11, arm_actions: 21}
+cpsat_optimum: {steps: 11, arm_actions: 20, proved: true}
+init:
+  loc: {basket: bk-home, apple: l1, orange: r1, lemon: r2}
+goal: {apple: bk-in, orange: bk-in, lemon: bk-in, basket: bk-right}
+steps:
+  - - [move, [left], null, bk-home]    # step 1
+    - [move, [right], null, r2]
+  - - [grasp, [right], lemon, null]    # step 2
+    - [push, [left], basket, bk-mid]
+  - - [move, [right], null, bk-in]    # step 3
+  - - [move, [left], null, l1]    # step 4
+    - [release, [right], null, bk-in]
+  - - [grasp, [left], apple, null]    # step 5
+    - [move, [right], null, r1]
+  - - [grasp, [right], orange, null]    # step 6
+    - [move, [left], null, bk-in]
+  - - [move, [right], null, bk-in]    # step 7
+    - [release, [left], null, bk-in]
+  - - [move, [left], null, bk-mid]    # step 8
+    - [release, [right], null, bk-in]
+  - - [move, [left], null, bk-gl]    # step 9
+    - [move, [right], null, bk-gr]
+  - - [grasp, [left], bk-gl, null]    # step 10
+    - [grasp, [right], bk-gr, null]
+  - - [carry, [left, right], basket, bk-right]    # step 11

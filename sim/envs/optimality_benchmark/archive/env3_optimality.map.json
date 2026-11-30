@@ -1,0 +1,174 @@
+{
+ "env": "optimality_benchmark/archive/env3_optimality",
+ "problem": "pddl/tasks/archive/env3_optimality.pddl",
+ "arms": [
+  "left",
+  "right"
+ ],
+ "items": {
+  "c1": {
+   "body": "c1",
+   "shape": "cube",
+   "half": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "long_axis": null,
+   "heavy": false
+  },
+  "c2": {
+   "body": "c2",
+   "shape": "cube",
+   "half": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "long_axis": null,
+   "heavy": false
+  },
+  "c3": {
+   "body": "c3",
+   "shape": "cube",
+   "half": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "long_axis": null,
+   "heavy": false
+  },
+  "x": {
+   "body": "x",
+   "shape": "bar",
+   "half": [
+    0.02,
+    0.1,
+    0.02
+   ],
+   "long_axis": 1,
+   "heavy": false
+  },
+  "y": {
+   "body": "y",
+   "shape": "cube",
+   "half": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "long_axis": null,
+   "heavy": false
+  }
+ },
+ "bodies": {
+  "bin": {
+   "body": "bin",
+   "type": "tray",
+   "movable": false
+  }
+ },
+ "regions": {
+  "home-l": {
+   "kind": "home",
+   "arm": "left"
+  },
+  "home-r": {
+   "kind": "home",
+   "arm": "right"
+  },
+  "lf": {
+   "kind": "surface",
+   "site": "lf",
+   "pos": [
+    0.4,
+    0.5,
+    0.95
+   ]
+  },
+  "lg": {
+   "kind": "surface",
+   "site": "lg",
+   "pos": [
+    0.6,
+    0.42,
+    0.95
+   ]
+  },
+  "m1": {
+   "kind": "surface",
+   "site": "m1",
+   "pos": [
+    0.46,
+    0.14,
+    0.95
+   ]
+  },
+  "m2": {
+   "kind": "surface",
+   "site": "m2",
+   "pos": [
+    0.46,
+    0.0,
+    0.95
+   ]
+  },
+  "m3": {
+   "kind": "surface",
+   "site": "m3",
+   "pos": [
+    0.46,
+    -0.14,
+    0.95
+   ]
+  },
+  "shelf": {
+   "kind": "surface",
+   "site": "shelf",
+   "pos": [
+    0.32,
+    0.0,
+    0.95
+   ]
+  },
+  "mid": {
+   "kind": "air",
+   "site": "mid",
+   "pos": [
+    0.45,
+    0.0,
+    1.2
+   ]
+  },
+  "rf": {
+   "kind": "surface",
+   "site": "rf",
+   "pos": [
+    0.4,
+    -0.5,
+    0.95
+   ]
+  },
+  "bin-l": {
+   "kind": "opening",
+   "container": "bin",
+   "site": "bin-l",
+   "pos": [
+    0.7,
+    0.07,
+    1.06
+   ]
+  },
+  "bin-r": {
+   "kind": "opening",
+   "container": "bin",
+   "site": "bin-r",
+   "pos": [
+    0.7,
+    -0.07,
+    1.06
+   ]
+  }
+ }
+}

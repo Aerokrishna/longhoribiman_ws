@@ -1,0 +1,3 @@
+rearrange-0                items  5  atoms  102  actions   294  T*  16     7.1 s  kept
+rearrange-1                items  5  atoms   94  actions   244  T*  20    35.2 s  kept
+rearrange-2                items  5  atoms  102  actions   294  T*  20    35.6 s  kept

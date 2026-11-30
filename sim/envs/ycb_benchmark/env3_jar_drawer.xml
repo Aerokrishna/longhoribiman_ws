@@ -1,0 +1,141 @@
+<mujoco model="env3_jar_drawer">
+  <!-- YCB benchmark, env 3: articulated. The jar stands open in a fixed holder on the left; the left arm puts the
+       strawberry in and shuts the lid (the holder keeps the jar still), then hands the jar to the right arm at `mid`.
+       The right arm, which alone reaches the drawer, opens it meanwhile, puts the jar in and shuts it.
+         jar         8.6 cm tall, lid on a hinge at the rim (the symbolic model's screw joint: it needs the jar held
+                     or standing in something fixed); held from the side, high, or low when taken in a handover
+         strawberry  l1 (left only) -> into the jar
+         drawer      handle and interior reached by the right arm only; 24 cm travel, no return spring; only the
+                     bottom drawer of the unit (headroom for the jar)
+       Written by sim/tools/build_ycb_envs.py; symbolic task: projects/minimal/exec/envs.py. -->
+  <compiler autolimits="true" angle="radian" meshdir="../../assets" texturedir="../../assets" balanceinertia="true" />
+  <include file="../../assets/robots/franka_panda/dual_panda_raised.xml" />
+  <option timestep="0.002" impratio="10" integrator="implicitfast" noslip_iterations="3">
+    <flag multiccd="enable" />
+  </option>
+  <size memory="80000000" />
+  <visual>
+    <global azimuth="160" elevation="-25" />
+    <headlight ambient="0.35 0.35 0.35" diffuse="0.6 0.6 0.6" specular="0 0 0" />
+    <rgba haze="0.15 0.25 0.35 1" />
+  </visual>
+  <statistic extent="1.6" center="0.45 0 1" />
+  <default>
+    <default class="ycb">
+      <geom type="mesh" condim="6" friction="1.2 0.02 0.004" solref="0.005 1" solimp="0.95 0.99 0.001" />
+    </default>
+    <default class="part">
+      <geom condim="4" friction="1.0 0.02 0.001" solref="0.005 1" solimp="0.95 0.99 0.001" />
+    </default>
+    <default class="tray">
+      <geom type="box" condim="3" friction="1 0.005 0.0001" solref="0.004 1" solimp="0.95 0.99 0.001" rgba="0.55 0.4 0.25 1" />
+    </default>
+    <default class="slot">
+      <site type="box" size="0.03 0.03 0.0005" rgba="0.3 0.6 0.9 0.5" />
+    </default>
+    <default class="goal">
+      <site type="box" size="0.03 0.03 0.0005" rgba="0.2 0.8 0.3 0.5" />
+    </default>
+    <default class="mark">
+      <site type="sphere" size="0.008" rgba="0 0 0 0" />
+    </default>
+  </default>
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+    <texture name="groundplane" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" mark="edge" markrgb="0.8 0.8 0.8" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texrepeat="5 5" texuniform="true" reflectance="0.2" />
+    <material name="table" rgba="0.62 0.62 0.6 1" specular="0.3" shininess="0.5" />
+    <mesh name="strawberry" file="props/ycb/strawberry/textured.obj" />
+    <texture name="strawberry" type="2d" file="props/ycb/strawberry/texture.png" />
+    <material name="strawberry" texture="strawberry" specular="0.2" shininess="0.2" />
+  </asset>
+  <contact>
+    <exclude body1="drawer_unit" body2="drawer" />
+  </contact>
+  <worldbody>
+    <light name="top" directional="true" pos="0 0 3.5" dir="0 0 -1" />
+    <body name="floor">
+      <geom name="floor" type="plane" size="0 0 0.05" material="groundplane" />
+    </body>
+    <body name="table" pos="0.685 0 0.475">
+      <geom name="table" type="box" size="0.435 0.75 0.475" material="table" friction="1 0.005 0.0001" />
+    </body>
+    <site name="l1" class="slot" pos="0.62 0.42 0.95" size="0.03 0.03 0.0005" />
+    <site name="mid" class="mark" pos="0.36 0 1.22" />
+    <body name="holder" pos="0.42 0.3 0.95">
+      <geom name="holder_w0" class="part" type="box" size="0.003 0.0115 0.006" pos="0.041 0 0.006" quat="1 0 0 0" rgba="0.35 0.35 0.4 1" />
+      <geom name="holder_w1" class="part" type="box" size="0.003 0.0115 0.006" pos="0.035507 0.0205 0.006" quat="0.96593 0 0 0.25882" rgba="0.35 0.35 0.4 1" />
+      <geom name="holder_w2" class="part" type="box" size="0.003 0.0115 0.006" pos="0.0205 0.035507 0.006" quat="0.86603 0 0 0.5" rgba="0.35 0.35 0.4 1" />
+      <geom name="holder_w3" class="part" type="box" size="0.003 0.0115 0.006" pos="2.5105e-18 0.041 0.006" quat="0.70711 0 0 0.70711" rgba="0.35 0.35 0.4 1" />
+      <geom name="holder_w4" class="part" type="box" size="0.003 0.0115 0.006" pos="-0.0205 0.035507 0.006" quat="0.5 0 0 0.86603" rgba="0.35 0.35 0.4 1" />
+      <geom name="holder_w5" class="part" type="box" size="0.003 0.0115 0.006" pos="-0.035507 0.0205 0.006" quat="0.25882 0 0 0.96593" rgba="0.35 0.35 0.4 1" />
+      <geom name="holder_w6" class="part" type="box" size="0.003 0.0115 0.006" pos="-0.041 5.0211e-18 0.006" quat="6.1232e-17 0 0 1" rgba="0.35 0.35 0.4 1" />
+      <geom name="holder_w7" class="part" type="box" size="0.003 0.0115 0.006" pos="-0.035507 -0.0205 0.006" quat="-0.25882 0 0 0.96593" rgba="0.35 0.35 0.4 1" />
+      <geom name="holder_w8" class="part" type="box" size="0.003 0.0115 0.006" pos="-0.0205 -0.035507 0.006" quat="-0.5 0 0 0.86603" rgba="0.35 0.35 0.4 1" />
+      <geom name="holder_w9" class="part" type="box" size="0.003 0.0115 0.006" pos="-7.5316e-18 -0.041 0.006" quat="-0.70711 0 0 0.70711" rgba="0.35 0.35 0.4 1" />
+      <geom name="holder_w10" class="part" type="box" size="0.003 0.0115 0.006" pos="0.0205 -0.035507 0.006" quat="-0.86603 0 0 0.5" rgba="0.35 0.35 0.4 1" />
+      <geom name="holder_w11" class="part" type="box" size="0.003 0.0115 0.006" pos="0.035507 -0.0205 0.006" quat="-0.96593 0 0 0.25882" rgba="0.35 0.35 0.4 1" />
+      <site name="holder-s1" class="slot" pos="0 0 0.0005" size="0.03 0.03 0.0005" />
+    </body>
+    <body name="drawer_unit" pos="0.6393 0.275 0.198" quat="0.70710678 0 0 -0.70710678">
+      <geom name="drawer_frame_0" type="box" size="0.1875 0.1875 0.00375007" pos="0.275059 0.248189 1.21399" quat="-2.65152e-07 0.0001603 0.000172462 1" group="0" rgba="0.72 0.624 0.48 1"/>
+      <geom name="drawer_frame_1" type="box" size="0.1875 0.1875 0.00375007" pos="0.274941 0.248061 0.844992" quat="-2.65152e-07 0.0001603 0.000172462 1" group="0" rgba="0.72 0.624 0.48 1"/>
+      <geom name="drawer_frame_2" type="box" size="0.1875 0.1875 0.00375006" pos="0.4625 0.248125 1.02943" quat="0.000121741 0.707221 0.000122176 0.706993" group="0" rgba="0.72 0.624 0.48 1"/>
+      <geom name="drawer_frame_3" type="box" size="0.1875 0.1875 0.00375006" pos="0.0874999 0.248125 1.02955" quat="0.000121741 0.707221 0.000122176 0.706993" group="0" rgba="0.72 0.624 0.48 1"/>
+      <geom name="drawer_frame_4" type="box" size="0.1875 0.1875 0.00375001" pos="0.275 0.435625 1.02943" quat="-0.499995 0.500167 0.500006 0.499833" group="0" rgba="0.72 0.624 0.48 1"/>
+      <geom name="drawer_frame/drawer_legs_0" type="cylinder" size="0.00749996 0.0465001" pos="0.0919116 0.426913 0.794828" quat="0.707107 -1.81658e-05 0.000244063 0.707107" group="0" rgba="0.8 0.8 0.8 1"/>
+      <geom name="drawer_frame/drawer_legs_1" type="cylinder" size="0.00749996 0.0465001" pos="0.0919044 0.0699199 0.794958" quat="0.707107 -1.81658e-05 0.000244063 0.707107" group="0" rgba="0.8 0.8 0.8 1"/>
+      <geom name="drawer_frame/drawer_legs_2" type="cylinder" size="0.00749996 0.0465001" pos="0.457912 0.0699131 0.794842" quat="0.707107 -1.81658e-05 0.000244063 0.707107" group="0" rgba="0.8 0.8 0.8 1"/>
+      <geom name="drawer_frame/drawer_legs_3" type="cylinder" size="0.00749996 0.0465001" pos="0.457912 0.426913 0.79471" quat="0.707107 -1.81658e-05 0.000244063 0.707107" group="0" rgba="0.8 0.8 0.8 1"/>
+      <body name="drawer" pos="0.274962 0.226879 0.910888" quat="0.500174 0.499988 -0.499826 0.500012">
+        <joint name="drawer" type="slide" pos="-0.0358861 -1.37679e-05 -0.0211887" axis="-2.63373e-05 1.14237e-06 1" ref="-3.57628e-07" armature="0.01" range="0 0.24" stiffness="0" springref="0" damping="8" frictionloss="1.5"/>
+        <inertial pos="-0.0240152 -1.67132e-08 -0.010663" mass="0.3375" fullinertia="0.0112095 0.00598304 0.00617379 4.0704e-13 -1.44563e-05 -2.82065e-12"/>
+        <geom name="drawer_frame/drawer_joint_bottom/drawer_bottom_0" type="box" size="0.00375006 0.00600004 0.00375009" pos="0.00538103 0.0329999 0.172313" quat="0.5 0.5 0.5 0.5" group="0" rgba="0.85 0.85 0.85 1"/>
+        <geom name="drawer_frame/drawer_joint_bottom/drawer_bottom_1" type="cylinder" size="0.00749995 0.0375" pos="0.00463106 -1.3411e-07 0.182813" quat="0.707107 0.707107 -3.70666e-07 -4.00469e-07" group="0" rgba="0.7 0.7 0.7 1"/>
+        <geom name="drawer_frame/drawer_joint_bottom/drawer_bottom_2" type="box" size="0.00375006 0.00600004 0.00375009" pos="0.00538105 -0.033 0.172313" quat="0.5 0.5 0.5 0.5" group="0" rgba="0.85 0.85 0.85 1"/>
+        <geom name="drawer_frame/drawer_joint_bottom/drawer_bottom_3" type="box" size="0.0588 0.178125 0.0035625" pos="0.000130914 -1.11759e-07 -0.186188" quat="-1.49012e-06 -1.19209e-07 1.49012e-07 1" group="0" rgba="0.86 0.812 0.74 1"/>
+        <geom name="drawer_frame/drawer_joint_bottom/drawer_bottom_4" type="box" size="0.18375 0.178125 0.00356253" pos="-0.055369 4.47035e-08 -0.0121875" quat="0.5 0.5 0.5 0.5" group="0" rgba="0.86 0.812 0.74 1"/>
+        <geom name="drawer_frame/drawer_joint_bottom/drawer_bottom_5" type="box" size="0.0588 0.178125 0.0035625" pos="0.000130914 0.18 -0.0121877" quat="-8.95105e-07 -8.9407e-07 0.707107 0.707107" group="0" rgba="0.86 0.812 0.74 1"/>
+        <geom name="drawer_frame/drawer_joint_bottom/drawer_bottom_6" type="box" size="0.0588 0.178125 0.0035625" pos="0.000130937 -0.18 -0.0121876" quat="-8.95105e-07 -8.9407e-07 0.707107 0.707107" group="0" rgba="0.86 0.812 0.74 1"/>
+        <geom name="drawer_frame/drawer_joint_bottom/drawer_bottom_7" type="box" size="0.0588 0.178125 0.0035625" pos="0.000130892 -8.9407e-08 0.163312" quat="-1.49012e-06 -1.19209e-07 1.49012e-07 1" group="0" rgba="0.86 0.81 0.76 1"/>
+        <site name="drawer-h" type="sphere" size="0.01" pos="0.00463106 0 0.182813" rgba="0 0 0 0"/>
+        <site name="drawer-in" class="slot" pos="-0.0517 -0.06 0.0782" size="0.0005 0.03 0.03" />
+      </body>
+    </body>
+    <body name="jar" pos="0.42 0.3 0.951" quat="1 0 0 0">
+      <freejoint name="jar" />
+      <geom name="jar_bottom" class="part" type="cylinder" size="0.034 0.002" pos="0 0 0.002" mass="0.05" rgba="0.75 0.8 0.85 1" />
+      <geom name="jar_w0" class="part" type="box" size="0.002 0.0101 0.041" pos="0.032 0 0.045" quat="1 0 0 0" mass="0.01" rgba="0.75 0.8 0.85 1" />
+      <geom name="jar_w1" class="part" type="box" size="0.002 0.0101 0.041" pos="0.027713 0.016 0.045" quat="0.96593 0 0 0.25882" mass="0.01" rgba="0.75 0.8 0.85 1" />
+      <geom name="jar_w2" class="part" type="box" size="0.002 0.0101 0.041" pos="0.016 0.027713 0.045" quat="0.86603 0 0 0.5" mass="0.01" rgba="0.75 0.8 0.85 1" />
+      <geom name="jar_w3" class="part" type="box" size="0.002 0.0101 0.041" pos="1.9594e-18 0.032 0.045" quat="0.70711 0 0 0.70711" mass="0.01" rgba="0.75 0.8 0.85 1" />
+      <geom name="jar_w4" class="part" type="box" size="0.002 0.0101 0.041" pos="-0.016 0.027713 0.045" quat="0.5 0 0 0.86603" mass="0.01" rgba="0.75 0.8 0.85 1" />
+      <geom name="jar_w5" class="part" type="box" size="0.002 0.0101 0.041" pos="-0.027713 0.016 0.045" quat="0.25882 0 0 0.96593" mass="0.01" rgba="0.75 0.8 0.85 1" />
+      <geom name="jar_w6" class="part" type="box" size="0.002 0.0101 0.041" pos="-0.032 3.9189e-18 0.045" quat="6.1232e-17 0 0 1" mass="0.01" rgba="0.75 0.8 0.85 1" />
+      <geom name="jar_w7" class="part" type="box" size="0.002 0.0101 0.041" pos="-0.027713 -0.016 0.045" quat="-0.25882 0 0 0.96593" mass="0.01" rgba="0.75 0.8 0.85 1" />
+      <geom name="jar_w8" class="part" type="box" size="0.002 0.0101 0.041" pos="-0.016 -0.027713 0.045" quat="-0.5 0 0 0.86603" mass="0.01" rgba="0.75 0.8 0.85 1" />
+      <geom name="jar_w9" class="part" type="box" size="0.002 0.0101 0.041" pos="-5.8783e-18 -0.032 0.045" quat="-0.70711 0 0 0.70711" mass="0.01" rgba="0.75 0.8 0.85 1" />
+      <geom name="jar_w10" class="part" type="box" size="0.002 0.0101 0.041" pos="0.016 -0.027713 0.045" quat="-0.86603 0 0 0.5" mass="0.01" rgba="0.75 0.8 0.85 1" />
+      <geom name="jar_w11" class="part" type="box" size="0.002 0.0101 0.041" pos="0.027713 -0.016 0.045" quat="-0.96593 0 0 0.25882" mass="0.01" rgba="0.75 0.8 0.85 1" />
+      <geom name="jar_hinge" class="part" type="box" size="0.012 0.006 0.003" pos="0.046 0 0.085" mass="0.004" rgba="0.2 0.2 0.22 1" />
+      <site name="jar-in" class="mark" pos="0 0 0.004" />
+      <site name="jar-pivot" class="mark" pos="0.055 0 0.09" />
+      <body name="jar_lid" pos="0.055 0 0.09">
+        <joint name="jar_lid" type="hinge" axis="0 0 1" range="0 1.5708" frictionloss="0.02" damping="0.01" armature="0.0005" />
+        <geom name="jar_lid" class="part" type="cylinder" size="0.037 0.004" pos="-0.055 0 0.002" mass="0.015" rgba="0.85 0.3 0.25 1" />
+        <geom name="jar_lid_arm" class="part" type="box" size="0.012 0.01 0.004" pos="-0.012 0 0.002" mass="0.003" rgba="0.85 0.3 0.25 1" />
+        <geom name="jar_lid_knob" class="part" type="box" size="0.011 0.011 0.009" pos="-0.055 0 0.015" mass="0.006" rgba="0.2 0.2 0.22 1" />
+        <site name="jar-lid" class="mark" pos="-0.055 0 0.015" />
+      </body>
+    </body>
+    <body name="strawberry" pos="0.62 0.42 0.9738" quat="1 0 0 0">
+      <freejoint name="strawberry" />
+      <geom name="strawberry" class="ycb" mesh="strawberry" material="strawberry" mass="0.06" />
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="init"
+      qpos="0 0 0 -1.5708 0 1.5708 -0.7853 0.04 0.04 0 0 0 -1.5708 0 1.5708 -0.7853 0.04 0.04 -3.5763e-07 0.42 0.3 0.951 1 0 0 0 1.5708 0.62 0.42 0.9738 1 0 0 0"
+      ctrl="0 0 0 -1.57079 0 1.57079 -0.7853 255 0 0 0 -1.57079 0 1.57079 -0.7853 255" />
+  </keyframe>
+</mujoco>

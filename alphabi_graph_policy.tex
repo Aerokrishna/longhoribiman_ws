@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\setlist{itemsep=2pt,topsep=3pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\sk}[1]{\texttt{#1}}
+\newcommand{\rel}[1]{\textsf{#1}}
+\newcommand{\Pre}{\mathrm{Pre}}
+\newcommand{\Eff}{\mathrm{Eff}}
+
+\title{Bimanual Policy:\\
+Scene Graph, BC with optimal Teacher, and Online Recovery}
+\author{}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+%=====================================================================
+\section{Open problems in bimanual planning}
+\label{sec:open}
+
+Classical bimanual planners solve sequencing and arm assignment well. They leave five gaps.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\textbf{Gap} & \textbf{What is missing} \\
+\midrule
+Coordination &
+  Mostly handover, sometimes hold-and-insert. No synchronised motion, temporal coupling or
+  conditional feasibility between arms. \\
+Generalisation &
+  Each task re-specified in the planner's language; every instance planned from scratch. \\
+Online recovery &
+  Plan fixed at the start; recovery only by full replanning; no correction for moving objects. \\
+Determinism &
+  Predicates assumed certain; actions assumed to succeed. \\
+Contact &
+  No contact-rich or assembly tasks planned. \\
+\bottomrule
+\end{tabularx}
+\caption{Bottlenecks of classical bimanual planners.}
+\label{tab:gaps}
+\end{table}
+
+
+%=====================================================================
+\section{State as a scene graph}
+\label{sec:graph}
+
+\subsection{Nodes, features and edges}
+
+A state is a typed graph $G = (V, E)$. $V$ holds the two arms, every region a hand can be at,
+and every object. Node names never enter the features: the network sees structure, not
+identities, so the same weights apply to any scene.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l c Y@{}}
+\toprule
+\textbf{Group} & \textbf{Size} & \textbf{Values (binary)} \\
+\midrule
+Node type   & 7  & arm, item, heavy, container, tray (any two-handed object), drawer, region \\
+Region kind & 9  & home, surface, drawer inside, tray opening, drawer handle, tray handle,
+                   handover point (air), drawer open position, spot (where a two-handed object stands) \\
+Arm side    & 2  & left, right \\
+State + goal & 11 & arm holds an item; arm holds a body; object in hand; object in the air; has a goal;
+                    goal met; drawer open; drawer must end closed; place occupied; place reachable now;
+                    goal is ``in the air'' \\
+\bottomrule
+\end{tabularx}
+\caption{Node features ($F = 29$).}
+\label{tab:feat}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l l l Y@{}}
+\toprule
+\textbf{Relation} & \textbf{From $\rightarrow$ to} & \textbf{Changes} & \textbf{Meaning} \\
+\midrule
+\rel{loc}    & object $\rightarrow$ place      & yes & where the object rests, or the hand holding it \\
+\rel{hold}   & arm $\rightarrow$ object        & yes & what the gripper holds (an item, a tray, a drawer handle) \\
+\rel{ee}     & arm $\rightarrow$ region        & yes & where the hand is \\
+\rel{access} & region $\rightarrow$ container  & yes & where a movable container is currently reached \\
+\rel{reach}  & arm $\rightarrow$ region        & no  & kinematic reachability \\
+\rel{goal}   & object $\rightarrow$ place      & no  & the task \\
+\rel{part}   & region $\rightarrow$ object     & no  & opening, handle, inside, open position of an object \\
+\rel{push}   & region $\rightarrow$ region     & no  & a push path \\
+\bottomrule
+\end{tabularx}
+\caption{Edge relations. Each is also added reversed as its own type ($R = 16$).}
+\label{tab:edges}
+\end{table}
+
+The state is entirely in the four dynamic relations, equivalently four multi-valued
+variables:
+$\mathrm{loc}(o)$, $\mathrm{hold}(a)$, $\mathrm{ee}(a)$ and the joint value $q(o)$ of an
+articulated object. A single rule replaces all container-specific effects:
+moving a node moves its subtree under \rel{loc} (a carried tray moves its mugs, a pushed
+basket moves its contents, opening a drawer moves its inside).
+
+Figure~\ref{fig:graph} shows the initial graph of a bar-exchange task. Only \texttt{mid} is
+reached by both arms, so every item must be handed over there. No rule states this; it follows
+from the \rel{reach} and \rel{goal} edges.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/env2_scene_graph.png}
+\caption{Scene graph of env2 (bar exchange), initial state: 2 arms, 4 items, 11 regions.
+Items \texttt{a1}, \texttt{a2} start on the left and must reach the right goals
+(\texttt{rg1}, \texttt{rg2}); \texttt{b1}, \texttt{b2} go the other way.}
+\label{fig:graph}
+\end{figure}
+
+
+%=====================================================================
+\section{Training the GNN from CP-SAT}
+\label{sec:train}
+
+\subsection{Input and output of the GNN}
+
+The input is the scene graph of the current state (Section~\ref{sec:graph}). The output is a
+probability distribution over the legal next joint steps (one action per arm, or one coupled action);
+the most likely step is executed as the next action.
+
+\subsection{Task types}
+
+Tasks are composed from six modules on a table with a left side, a right side and a middle:
+\begin{itemize}
+\item \textbf{Rearrange:} move items across to the other arm's side (handover or shared surface).
+\item \textbf{Tray:} fill a two-handed tray, then lift it or carry it to another spot.
+\item \textbf{Drawer:} hold a self-closing drawer open, place an item inside, close it.
+\item \textbf{Basket:} fill a pushable basket, pushing it into reach first if needed.
+\item \textbf{Heavy:} push an ungraspable item to its target.
+\item \textbf{Box:} carry a two-handed box with both arms to another spot.
+\end{itemize}
+Each training task draws a random table layout and 1--3 modules with at most 5 items.
+
+%=====================================================================
+\section{Generalisation and advantages over the classical planner}
+\label{sec:gen}
+
+\paragraph{What generalises.} More objects, new layouts and unseen combinations of known modules,
+because message passing works on local structure (an arm, an object, a free place it reaches), not on
+the total count. A truly unseen interaction type is still expected to fail.
+
+\paragraph{Advantages over CP-SAT and Z3.}
+\begin{itemize}
+\item $\sim$5\,ms per decision, regardless of horizon. CP-SAT takes 0.3--20\,s
+      per task and cannot prove optimality at 8--10 items in 180\,s; Z3 fails from 6--7 items; exact
+      search is limited to 3 items.
+\item \textbf{One network for every scene size.} No model to build, no horizon to guess.
+\item \textbf{Always returns an action}, If the top
+      choice is infeasible, the next one is available without another call.
+\item \textbf{Closed loop by construction.} The policy never commits to a sequence; each decision is
+      made on the observed graph (Sec.~\ref{sec:recovery}).
+\item \textbf{Trainable beyond its teacher.} Effects the planner cannot express as constraints
+      can be learned from experience, search and RL.
+\end{itemize}
+
+%=====================================================================
+\section{Online recovery at a fixed rate}
+\label{sec:recovery}
+
+\subsection{The loop}
+The policy runs as a monitor at a fixed rate (10\,Hz by default):
+\begin{enumerate}
+\item Observe the scene, rebuild the graph 
+\item If the symbols changed, query the policy (one forward pass). Switch if the running step is no
+      longer legal or another step scores higher by a margin.
+\item Moves onto objects track their target every control tick, so small motions (a 2.5\,cm
+      slide) are absorbed by the skill without a new decision; larger ones change the graph and
+      trigger one.
+\end{enumerate}
+
+\subsection{Where recovery matters}
+
+\begin{itemize}
+\item \textbf{Slip during handover:} the object falls within $\sim$0.3\,s; the receiver closes early
+      or the giver re-grips.
+\item \textbf{Contents sliding on a carried tray:} the tilt grows during the carry; both arms level
+      the tray together ($\sigma_4$).
+\item \textbf{Spring drawer closing on the placing arm:} the arm is trapped or the item knocked out;
+      the holding arm re-grips ($\sigma_6$) before the release.
+\item \textbf{Human moves the target basket or tray:} the drop pose becomes wrong mid-motion; retarget
+      the release or push it back into reach.
+\item \textbf{Human hands over or takes an object:} the human does not wait for a replan; the free arm
+      receives and roles are reassigned.
+
+\end{itemize}
+
+
+\end{document}

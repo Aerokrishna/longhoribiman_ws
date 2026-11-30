@@ -1,0 +1,256 @@
+{
+ "env": "optimality_benchmark/env1_long_horizon",
+ "problem": "pddl/tasks/env1_long_horizon.pddl",
+ "arms": [
+  "left",
+  "right"
+ ],
+ "items": {
+  "h": {
+   "body": "h",
+   "shape": "bar",
+   "half": [
+    0.02,
+    0.1,
+    0.02
+   ],
+   "long_axis": 1,
+   "heavy": false
+  },
+  "d": {
+   "body": "d",
+   "shape": "cube",
+   "half": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "long_axis": null,
+   "heavy": false
+  },
+  "p": {
+   "body": "p",
+   "shape": "cube",
+   "half": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "long_axis": null,
+   "heavy": false
+  },
+  "q": {
+   "body": "q",
+   "shape": "cube",
+   "half": [
+    0.02,
+    0.02,
+    0.02
+   ],
+   "long_axis": null,
+   "heavy": false
+  },
+  "k": {
+   "body": "k",
+   "shape": "cube",
+   "half": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "long_axis": null,
+   "heavy": true
+  }
+ },
+ "bodies": {
+  "tray": {
+   "body": "tray",
+   "type": "tray",
+   "movable": true
+  },
+  "drawer": {
+   "body": "drawer",
+   "type": "drawer",
+   "movable": true,
+   "joint": "drawer",
+   "travel": 0.18,
+   "open_dir": [
+    -1.0,
+    0.0,
+    0.0003
+   ]
+  }
+ },
+ "regions": {
+  "home-l": {
+   "kind": "home",
+   "arm": "left"
+  },
+  "home-r": {
+   "kind": "home",
+   "arm": "right"
+  },
+  "lg": {
+   "kind": "surface",
+   "site": "lg",
+   "pos": [
+    0.5,
+    0.55,
+    0.95
+   ]
+  },
+  "ld": {
+   "kind": "surface",
+   "site": "ld",
+   "pos": [
+    0.56,
+    0.3,
+    0.95
+   ]
+  },
+  "pick-l": {
+   "kind": "surface",
+   "site": "pick-l",
+   "pos": [
+    0.7,
+    0.4,
+    0.95
+   ]
+  },
+  "rf": {
+   "kind": "surface",
+   "site": "rf",
+   "pos": [
+    0.4,
+    -0.56,
+    0.95
+   ]
+  },
+  "pick-r": {
+   "kind": "surface",
+   "site": "pick-r",
+   "pos": [
+    0.66,
+    -0.5,
+    0.95
+   ]
+  },
+  "kz0": {
+   "kind": "surface",
+   "site": "kz0",
+   "pos": [
+    0.58,
+    -0.4,
+    0.95
+   ],
+   "push_to": "kz"
+  },
+  "kz": {
+   "kind": "surface",
+   "site": "kz",
+   "pos": [
+    0.76,
+    -0.4,
+    0.95
+   ]
+  },
+  "tray-l": {
+   "kind": "opening",
+   "container": "tray",
+   "site": "tray-l",
+   "pos": [
+    0.36,
+    0.31,
+    0.99
+   ]
+  },
+  "tray-r": {
+   "kind": "opening",
+   "container": "tray",
+   "site": "tray-r",
+   "pos": [
+    0.36,
+    0.17,
+    0.99
+   ]
+  },
+  "handle-l": {
+   "kind": "handle",
+   "body": "tray",
+   "site": "handle-l",
+   "pos": [
+    0.36,
+    0.396,
+    0.996
+   ]
+  },
+  "handle-r": {
+   "kind": "handle",
+   "body": "tray",
+   "site": "handle-r",
+   "pos": [
+    0.36,
+    0.084,
+    0.996
+   ]
+  },
+  "drawer-h": {
+   "kind": "handle",
+   "body": "drawer",
+   "site": "drawer-h",
+   "pos": [
+    0.6834,
+    0.0,
+    1.1136
+   ],
+   "pos_open": [
+    0.5034,
+    0.0,
+    1.1136
+   ],
+   "on": "drawer"
+  },
+  "drawer-in": {
+   "kind": "surface",
+   "site": "drawer-in",
+   "pos": [
+    0.765,
+    0.06,
+    1.0572
+   ],
+   "pos_open": [
+    0.585,
+    0.06,
+    1.0573
+   ],
+   "on": "drawer"
+  },
+  "mid": {
+   "kind": "air",
+   "site": "mid",
+   "pos": [
+    0.36,
+    0.0,
+    1.25
+   ]
+  },
+  "spot-l": {
+   "kind": "spot",
+   "site": "spot-l",
+   "pos": [
+    0.36,
+    0.24,
+    0.95
+   ]
+  },
+  "spot-r": {
+   "kind": "spot",
+   "site": "spot-r",
+   "pos": [
+    0.36,
+    -0.26,
+    0.95
+   ]
+  }
+ }
+}

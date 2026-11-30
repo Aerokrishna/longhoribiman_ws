@@ -1,0 +1,101 @@
+<mujoco model="bimanual_sweep_to_dustpan">
+  <!-- PerAct^2 / bimanual RLBench task 'bimanual_sweep_to_dustpan', converted from CoppeliaSim by sim/tools/import_peract2.py.
+       World frame = RLBench's; the dual Panda in RLBench's layout. -->
+  <compiler autolimits="true" angle="radian" meshdir="../../assets" texturedir="../../assets" balanceinertia="true"/>
+  <include file="../../assets/robots/franka_panda/dual_panda_peract2.xml"/>
+  <option timestep="0.002" impratio="10" integrator="implicitfast" noslip_iterations="3">
+    <flag multiccd="enable"/>
+  </option>
+  <size memory="50M"/>
+  <visual>
+    <global azimuth="180" elevation="-25"/>
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.6 0.6 0.6" specular="0 0 0"/>
+  </visual>
+  <statistic extent="1.8" center="0.3 0 1"/>
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture name="groundplane" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" mark="edge"
+             markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texrepeat="5 5" texuniform="true" reflectance="0.2"/>
+    <mesh name="arena/mesh_ed4410df04" file="props/peract2/arena/ed4410df04.obj" inertia="shell"/>
+    <mesh name="bimanual_sweep_to_dustpan/mesh_235e1a000f" file="props/peract2/bimanual_sweep_to_dustpan/235e1a000f.obj" inertia="shell"/>
+    <mesh name="bimanual_sweep_to_dustpan/mesh_18b6e0b896" file="props/peract2/bimanual_sweep_to_dustpan/18b6e0b896.obj" inertia="shell"/>
+    <mesh name="bimanual_sweep_to_dustpan/mesh_5cf343d80d" file="props/peract2/bimanual_sweep_to_dustpan/5cf343d80d.obj" inertia="shell"/>
+    <mesh name="bimanual_sweep_to_dustpan/mesh_53e186ddc8" file="props/peract2/bimanual_sweep_to_dustpan/53e186ddc8.obj" inertia="shell"/>
+  </asset>
+  <worldbody>
+    <light directional="true" pos="0 0 3.5" dir="0 0 -1"/>
+    <geom name="floor_visual" type="plane" size="0 0 0.05" material="groundplane" group="2" contype="0" conaffinity="0"/>
+    <geom name="ResizableFloor_5_25/ResizableFloor_5_25_element" type="box" size="2.5 2.5 0.02" pos="0 0 -0.0200001" quat="1 0 0 0" group="3" rgba="1 0.8033 1 1"/>
+    <geom name="workspace" type="box" size="0.325 0.455 0.0005" pos="0.25 0 0.752" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.81 1 1 1"/>
+    <geom name="diningTable_0" type="box" size="0.0150002 0.55 0.800001" pos="0.29999 8.15555e-08 0.735" quat="0.707097 -9.49949e-08 -0.707116 6.51926e-08" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_1" type="box" size="0.0200004 0.0200189 0.360001" pos="1.05 -0.5 0.36002" quat="1 -2.64287e-05 -1.30655e-05 -1.11438e-07" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_2" type="box" size="0.0200001 0.0200205 0.360002" pos="1.05 0.5 0.36002" quat="1 -2.84553e-05 -1.35713e-05 1.58871e-08" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_3" type="box" size="0.0200004 0.020019 0.360001" pos="-0.45 0.5 0.35998" quat="1 -2.63393e-05 -1.30655e-05 -1.11439e-07" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_4" type="box" size="0.0200001 0.0200806 0.360005" pos="-0.45 -0.5 0.35998" quat="0.707107 8.86927e-05 -8.87686e-05 -0.707107" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable/diningTable_visible" type="mesh" mesh="arena/mesh_ed4410df04" pos="0.3 1.04394e-12 0.375" quat="1 -1.1327e-07 -1.3487e-05 -2.10734e-08" group="2" contype="0" conaffinity="0" rgba="0.9971 0.9819 0.6188 1"/>
+    <geom name="dirt_boundary" type="box" size="0.09675 0.1356 0.0005" pos="0.25 -0.05 0.752" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="1 1 1 1"/>
+    <body name="Dustpan_4" pos="0.249206 -0.326272 0.800338" quat="0.000110082 0.717867 -2.13645e-05 0.69618">
+      <freejoint name="Dustpan_4"/>
+      <inertial pos="0 0 0" mass="0.421875" fullinertia="0.00215404 0.00143991 0.000956665 0 0 0"/>
+      <geom name="Dustpan_4_2" type="mesh" mesh="bimanual_sweep_to_dustpan/mesh_235e1a000f" pos="-1.11022e-16 0 0" quat="1 2.11758e-22 0 6.77626e-21" group="2" contype="0" conaffinity="0" rgba="0.1 0.1 0.1 1"/>
+      <geom name="Dustpan_4/Dustpan_3" type="mesh" mesh="bimanual_sweep_to_dustpan/mesh_18b6e0b896" pos="0.0306522 0.0193601 7.33137e-06" quat="-9.29981e-05 0.999882 0.0153346 6.27339e-05" group="2" contype="0" conaffinity="0" rgba="0 0 0 1"/>
+      <site name="Dustpan_4/waypoint2" size="0.005" pos="0.279015 -0.561234 -0.0278791" quat="0.585351 0.57302 -0.396576 -0.414415" group="4" rgba="0 0.6 1 0.5"/>
+      <site name="Dustpan_4/waypoint4" size="0.005" pos="0.27896 -0.111233 -0.0277945" quat="0.585351 0.57302 -0.396576 -0.414415" group="4" rgba="0 0.6 1 0.5"/>
+      <site name="Dustpan_4/waypoint3" size="0.005" pos="0.279015 -0.561234 -0.0278791" quat="0.585351 0.57302 -0.396576 -0.414415" group="4" rgba="0 0.6 1 0.5"/>
+      <site name="Dustpan_4/success" type="box" size="0.005 0.005 0.005" pos="-0.0502821 -0.02628 0.00233442" quat="-0.000110082 0.717867 -2.13645e-05 0.69618" group="4" rgba="1 0.5 0 0.2"/>
+      <site name="Dustpan_4/Dustpan_3/waypoint5" size="0.005" pos="0.276661 0.0967604 -0.00266084" quat="0.00991131 0.0117011 -0.649442 0.760256" group="4" rgba="0 0.6 1 0.5"/>
+      <geom name="Dustpan_4/Dustpan_3/Dustpan_5" type="mesh" mesh="bimanual_sweep_to_dustpan/mesh_5cf343d80d" pos="0.336079 0.0288955 4.27241e-05" quat="0.60034 0.355073 0.611368 0.373823" group="2" contype="0" conaffinity="0" rgba="0.5882 0.5882 0.5882 1"/>
+      <site name="Dustpan_4/Dustpan_3/waypoint5/waypoint6" size="0.005" pos="0.27667 0.0217605 -0.00267715" quat="-0.0107988 -0.0108876 0.707089 -0.706958" group="4" rgba="0 0.6 1 0.5"/>
+      <geom name="dustpan_floor" type="box" size="0.134 0.106 0.001" pos="-0.0472217 -0.00227782 0.0012423" quat="-0.000110082 0.717867 -2.13645e-05 0.69618" group="3" rgba="0.2 0.2 0.2 1"/>
+      <geom name="dustpan_back" type="box" size="0.137 0.004 0.046" pos="-0.00235597 0.104728 -0.000114489" quat="-0.000110082 0.717867 -2.13645e-05 0.69618" group="3" rgba="0.2 0.2 0.2 1"/>
+      <geom name="dustpan_side_l" type="box" size="0.004 0.0925 0.024" pos="-0.0284133 0.0162496 -0.132394" quat="-0.000110082 0.717867 -2.13645e-05 0.69618" group="3" rgba="0.2 0.2 0.2 1"/>
+      <geom name="dustpan_side_r" type="box" size="0.004 0.0925 0.024" pos="-0.0202562 0.0162006 0.133481" quat="-0.000110082 0.717867 -2.13645e-05 0.69618" group="3" rgba="0.2 0.2 0.2 1"/>
+      <geom name="dustpan_handle" type="box" size="0.0165 0.0165 0.295" pos="0.334817 0.0292692 3.21045e-05" quat="-0.000110082 0.717867 -2.13645e-05 0.69618" group="3" rgba="0.2 0.2 0.2 1"/>
+    </body>
+    <body name="broom_holder" pos="0.0750014 0.376002 1" quat="1 0 0 0">
+      <freejoint name="broom_holder"/>
+      <inertial pos="0 0 0" mass="5" fullinertia="0.0541667 0.0541667 0.00833333 0 0 0"/>
+      <geom name="broom_holder_2" type="box" size="0.05 0.05 0.25" pos="0 0 0" quat="1 0 0 0" group="0" rgba="0.35 0.48 0.54 1"/>
+    </body>
+    <body name="broom_holder/broom" pos="0.0792488 0.217928 1.0492" quat="0.691857 -0.146343 -0.146166 -0.691776">
+      <freejoint name="broom_holder/broom"/>
+      <inertial pos="-0.000953674 0.000114769 -0.245789" mass="0.445078" fullinertia="0.00918904 0.00795652 0.00132344 0 0 0"/>
+      <geom name="broom_holder/broom_0" type="box" size="0.005625 0.005625 0.3" pos="-0.00558972 0.000673681 0.0265149" quat="0.707131 -0.0068712 -0.00702609 0.707014" group="3" rgba="0.85 0.85 1 1"/>
+      <geom name="broom_holder/broom_1" type="box" size="0.13125 0.01875 0.0187501" pos="5.96046e-08 -2.23517e-07 -0.301806" quat="0.691857 0.146343 0.146166 0.691775" group="3" rgba="0.85 0.85 1 1"/>
+      <geom name="broom_holder/broom/sweep_to_dustpan_broom_visual" type="mesh" mesh="bimanual_sweep_to_dustpan/mesh_53e186ddc8" pos="0.00116149 -6.17355e-05 0.00476313" quat="0.999978 0.000178146 0.00668737 -5.7607e-05" group="2" contype="0" conaffinity="0" rgba="0.46 0.31 0.2 1"/>
+      <site name="broom_holder/broom/waypoint1" size="0.005" pos="-0.00437601 0.000741914 0.0322933" quat="-0.373586 3.54248e-05 0.927595 0.000132299" group="4" rgba="0 0.6 1 0.5"/>
+      <site name="broom_holder/broom/waypoint0" size="0.005" pos="0.0715228 0.000736892 -0.00129902" quat="-0.373586 3.55244e-05 0.927595 0.000132337" group="4" rgba="0 0.6 1 0.5"/>
+    </body>
+    <body name="dirt_boundary/dirt0" pos="0.300002 -0.0499983 0.777004" quat="1 0 0 0">
+      <freejoint name="dirt_boundary/dirt0"/>
+      <inertial pos="0 0 0" mass="0.001" fullinertia="1e-07 1e-07 1e-07 0 0 0"/>
+      <geom name="dirt_boundary/dirt0_2" type="box" size="0.005 0.005 0.005" pos="0 0 0" quat="1 0 0 0" group="0" rgba="0.46 0.31 0.31 1"/>
+    </body>
+    <body name="dirt_boundary/dirt0/dirt1" pos="0.275002 1.69128e-06 0.777004" quat="1 0 0 0">
+      <freejoint name="dirt_boundary/dirt0/dirt1"/>
+      <inertial pos="0 0 0" mass="0.001" fullinertia="1e-07 1e-07 1e-07 0 0 0"/>
+      <geom name="dirt_boundary/dirt0/dirt1_2" type="box" size="0.005 0.005 0.005" pos="0 0 0" quat="1 0 0 0" group="0" rgba="0.46 0.31 0.31 1"/>
+    </body>
+    <body name="dirt_boundary/dirt0/dirt2" pos="0.250002 -0.0499983 0.777004" quat="1 0 0 0">
+      <freejoint name="dirt_boundary/dirt0/dirt2"/>
+      <inertial pos="0 0 0" mass="0.001" fullinertia="1e-07 1e-07 1e-07 0 0 0"/>
+      <geom name="dirt_boundary/dirt0/dirt2_2" type="box" size="0.005 0.005 0.005" pos="0 0 0" quat="1 0 0 0" group="0" rgba="0.46 0.31 0.31 1"/>
+    </body>
+    <body name="dirt_boundary/dirt0/dirt3" pos="0.300002 1.69128e-06 0.777004" quat="1 0 0 0">
+      <freejoint name="dirt_boundary/dirt0/dirt3"/>
+      <inertial pos="0 0 0" mass="0.001" fullinertia="1e-07 1e-07 1e-07 0 0 0"/>
+      <geom name="dirt_boundary/dirt0/dirt3_2" type="box" size="0.005 0.005 0.005" pos="0 0 0" quat="1 0 0 0" group="0" rgba="0.46 0.31 0.31 1"/>
+    </body>
+    <body name="dirt_boundary/dirt0/dirt4" pos="0.250002 -0.0749983 0.777004" quat="1 0 0 0">
+      <freejoint name="dirt_boundary/dirt0/dirt4"/>
+      <inertial pos="0 0 0" mass="0.001" fullinertia="1e-07 1e-07 1e-07 0 0 0"/>
+      <geom name="dirt_boundary/dirt0/dirt4_2" type="box" size="0.005 0.005 0.005" pos="0 0 0" quat="1 0 0 0" group="0" rgba="0.46 0.31 0.31 1"/>
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="init"
+      qpos="3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 0.04 0.04 3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 0.04 0.04 0.249206 -0.326272 0.800338 0.000110082 0.717867 -2.13645e-05 0.69618 0.0750014 0.376002 1 1 0 0 0 0.0792488 0.217928 1.0492 0.691857 -0.146343 -0.146166 -0.691776 0.300002 -0.0499983 0.777004 1 0 0 0 0.275002 1.69128e-06 0.777004 1 0 0 0 0.250002 -0.0499983 0.777004 1 0 0 0 0.300002 1.69128e-06 0.777004 1 0 0 0 0.250002 -0.0749983 0.777004 1 0 0 0"
+      ctrl="3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 255 3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 255"/>
+  </keyframe>
+</mujoco>

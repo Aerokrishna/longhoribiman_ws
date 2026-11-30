@@ -1,0 +1,72 @@
+<mujoco model="env4_basket_push">
+  <!-- Optimality benchmark, env 4 (pddl/tasks/env4_basket_push.pddl, domain projects/alphabi/domain.pddl): put the bar
+       x into a basket that may be moved mid-task. Every PDDL region is a site of the same name. The basket's body
+       origin is the centre of its bounding box (26 x 26 x 7 cm), so it rests 3.5 cm above a region's site. Layout as
+       env2: arm bases raised to (0, +-0.3, 0.75) facing +x, table top at z = 0.95. -->
+  <compiler autolimits="true" angle="radian" meshdir="../../../assets" texturedir="../../../assets" />
+  <include file="../../../assets/robots/franka_panda/dual_panda_raised.xml" />
+  <option timestep="0.002" impratio="10" integrator="implicitfast" noslip_iterations="3">
+    <flag multiccd="enable" />
+  </option>
+  <size memory="50000000" />
+  <visual>
+    <global azimuth="160" elevation="-25" />
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.6 0.6 0.6" specular="0 0 0" />
+    <rgba haze="0.15 0.25 0.35 1" />
+  </visual>
+  <statistic extent="1.6" center="0.45 0 1" />
+  <default>
+    <default class="item">
+      <geom type="box" condim="3" friction="1.5 0.1 0.01" solref="0.005 1" solimp="0.95 0.99 0.001" />
+    </default>
+    <default class="basket">
+      <geom type="box" condim="3" friction="0.8 0.005 0.0001" solref="0.004 1" solimp="0.95 0.99 0.001" rgba="0.75 0.55 0.3 1" />
+    </default>
+    <default class="slot">
+      <site type="box" size="0.03 0.03 0.0005" rgba="0.3 0.6 0.9 0.5" />
+    </default>
+  </default>
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+    <texture name="groundplane" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" mark="edge" markrgb="0.8 0.8 0.8" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texrepeat="5 5" texuniform="true" reflectance="0.2" />
+    <material name="table" rgba="0.62 0.62 0.6 1" specular="0.3" shininess="0.5" />
+  </asset>
+  <worldbody>
+    <light name="top" directional="true" pos="0 0 3.5" dir="0 0 -1" />
+    <body name="floor">
+      <geom name="floor" type="plane" size="0 0 0.05" material="groundplane" />
+    </body>
+    <body name="table" pos="0.6 0 0.475">
+      <geom name="table" type="box" size="0.35 0.75 0.475" material="table" friction="1 0.005 0.0001" />
+    </body>
+
+    <site name="xr" class="slot" pos="0.38 -0.52 0.95" size="0.03 0.11 0.0005" />
+    <site name="b-l" class="slot" pos="0.6 0.33 0.95" size="0.13 0.13 0.0005" rgba="0.2 0.8 0.3 0.3" />
+    <site name="bm" class="slot" pos="0.6 0 0.95" size="0.13 0.13 0.0005" rgba="0.2 0.8 0.3 0.3" />
+    <site name="b-r" class="slot" pos="0.6 -0.33 0.95" size="0.13 0.13 0.0005" rgba="0.2 0.8 0.3 0.3" />
+    <site name="md" class="slot" pos="0.4 0 0.95" size="0.03 0.11 0.0005" />
+    <site name="mid" type="sphere" size="0.015" pos="0.36 0 1.25" rgba="0 0 0 0" />
+
+    <!-- basket: 26 x 26 cm, 7 cm walls, open top -->
+    <body name="basket" pos="0.6 -0.33 0.985">
+      <freejoint name="basket" />
+      <geom name="basket_floor" class="basket" size="0.13 0.13 0.004" pos="0 0 -0.031" mass="0.25" />
+      <geom name="basket_wall_f" class="basket" size="0.003 0.13 0.035" pos="0.127 0 0" mass="0.05" />
+      <geom name="basket_wall_b" class="basket" size="0.003 0.13 0.035" pos="-0.127 0 0" mass="0.05" />
+      <geom name="basket_wall_l" class="basket" size="0.124 0.003 0.035" pos="0 0.127 0" mass="0.05" />
+      <geom name="basket_wall_r" class="basket" size="0.124 0.003 0.035" pos="0 -0.127 0" mass="0.05" />
+    </body>
+
+    <!-- x: a 4 x 20 x 4 cm bar (held at one end, so a handover fits) -->
+    <body name="x" pos="0.38 -0.52 0.97">
+      <freejoint name="x" />
+      <geom name="x" class="item" size="0.02 0.1 0.02" mass="0.5" rgba="0.2 0.4 0.9 1" />
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="init"
+      qpos="0 0 0 -1.57079 0 1.57079 -0.7853 0.04 0.04 0 0 0 -1.57079 0 1.57079 -0.7853 0.04 0.04 0.6 -0.33 0.985 1 0 0 0 0.38 -0.52 0.97 1 0 0 0"
+      ctrl="0 0 0 -1.57079 0 1.57079 -0.7853 255 0 0 0 -1.57079 0 1.57079 -0.7853 255" />
+  </keyframe>
+</mujoco>

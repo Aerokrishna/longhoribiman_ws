@@ -1,0 +1,177 @@
+<mujoco model="bimanual_set_the_table">
+  <!-- PerAct^2 / bimanual RLBench task 'bimanual_set_the_table', converted from CoppeliaSim by sim/tools/import_peract2.py.
+       World frame = RLBench's; the dual Panda in RLBench's layout. -->
+  <compiler autolimits="true" angle="radian" meshdir="../../assets" texturedir="../../assets" balanceinertia="true"/>
+  <include file="../../assets/robots/franka_panda/dual_panda_peract2.xml"/>
+  <option timestep="0.002" impratio="10" integrator="implicitfast" noslip_iterations="3">
+    <flag multiccd="enable"/>
+  </option>
+  <size memory="50M"/>
+  <visual>
+    <global azimuth="180" elevation="-25"/>
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.6 0.6 0.6" specular="0 0 0"/>
+  </visual>
+  <statistic extent="1.8" center="0.3 0 1"/>
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture name="groundplane" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" mark="edge"
+             markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texrepeat="5 5" texuniform="true" reflectance="0.2"/>
+    <mesh name="arena/mesh_ed4410df04" file="props/peract2/arena/ed4410df04.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_9cb1e69d18" file="props/peract2/bimanual_set_the_table/9cb1e69d18.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_1b9300add3" file="props/peract2/bimanual_set_the_table/1b9300add3.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_bb9a2dd8e0" file="props/peract2/bimanual_set_the_table/bb9a2dd8e0.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_04194a04cd" file="props/peract2/bimanual_set_the_table/04194a04cd.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_c6b199960a" file="props/peract2/bimanual_set_the_table/c6b199960a.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_b88122fe4a" file="props/peract2/bimanual_set_the_table/b88122fe4a.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_cb791eb81f" file="props/peract2/bimanual_set_the_table/cb791eb81f.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_4bdd42da4a" file="props/peract2/bimanual_set_the_table/4bdd42da4a.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_dde3ce0895" file="props/peract2/bimanual_set_the_table/dde3ce0895.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_1fd03ef309" file="props/peract2/bimanual_set_the_table/1fd03ef309.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_57cecf7900" file="props/peract2/bimanual_set_the_table/57cecf7900.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_c63655f94e" file="props/peract2/bimanual_set_the_table/c63655f94e.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_73b21e93be" file="props/peract2/bimanual_set_the_table/73b21e93be.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_1321ae0e3c" file="props/peract2/bimanual_set_the_table/1321ae0e3c.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_2e86c2b103" file="props/peract2/bimanual_set_the_table/2e86c2b103.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_2de6550b14" file="props/peract2/bimanual_set_the_table/2de6550b14.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_d6d6ce3046" file="props/peract2/bimanual_set_the_table/d6d6ce3046.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_d0bb1bcb0d" file="props/peract2/bimanual_set_the_table/d0bb1bcb0d.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_62ff7d1d66" file="props/peract2/bimanual_set_the_table/62ff7d1d66.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_985c1dfe23" file="props/peract2/bimanual_set_the_table/985c1dfe23.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_1c523dd895" file="props/peract2/bimanual_set_the_table/1c523dd895.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_c696b6d5a5" file="props/peract2/bimanual_set_the_table/c696b6d5a5.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_ba36857cee" file="props/peract2/bimanual_set_the_table/ba36857cee.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_69a556bc3c" file="props/peract2/bimanual_set_the_table/69a556bc3c.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_3b1e00655c" file="props/peract2/bimanual_set_the_table/3b1e00655c.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_19f2ddce44" file="props/peract2/bimanual_set_the_table/19f2ddce44.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_c0acb5c0e5" file="props/peract2/bimanual_set_the_table/c0acb5c0e5.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_35877d2c0b" file="props/peract2/bimanual_set_the_table/35877d2c0b.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_7abe1c1fb4" file="props/peract2/bimanual_set_the_table/7abe1c1fb4.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_ef04d3ceeb" file="props/peract2/bimanual_set_the_table/ef04d3ceeb.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_7a53cb04dc" file="props/peract2/bimanual_set_the_table/7a53cb04dc.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_36f995aecc" file="props/peract2/bimanual_set_the_table/36f995aecc.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_c639a9add1" file="props/peract2/bimanual_set_the_table/c639a9add1.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_0039107f2e" file="props/peract2/bimanual_set_the_table/0039107f2e.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_cf9adb0eb8" file="props/peract2/bimanual_set_the_table/cf9adb0eb8.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_1cb0002d95" file="props/peract2/bimanual_set_the_table/1cb0002d95.obj" inertia="shell"/>
+    <mesh name="bimanual_set_the_table/mesh_02c749d638" file="props/peract2/bimanual_set_the_table/02c749d638.obj" inertia="shell"/>
+  </asset>
+  <worldbody>
+    <light directional="true" pos="0 0 3.5" dir="0 0 -1"/>
+    <geom name="floor_visual" type="plane" size="0 0 0.05" material="groundplane" group="2" contype="0" conaffinity="0"/>
+    <geom name="ResizableFloor_5_25/ResizableFloor_5_25_element" type="box" size="2.5 2.5 0.02" pos="0 0 -0.0200001" quat="1 0 0 0" group="3" rgba="1 0.8033 1 1"/>
+    <geom name="workspace" type="box" size="0.325 0.455 0.0005" pos="0.25 0 0.752" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.81 1 1 1"/>
+    <geom name="diningTable_0" type="box" size="0.0150002 0.55 0.800001" pos="0.29999 8.15555e-08 0.735" quat="0.707097 -9.49949e-08 -0.707116 6.51926e-08" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_1" type="box" size="0.0200004 0.0200189 0.360001" pos="1.05 -0.5 0.36002" quat="1 -2.64287e-05 -1.30655e-05 -1.11438e-07" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_2" type="box" size="0.0200001 0.0200205 0.360002" pos="1.05 0.5 0.36002" quat="1 -2.84553e-05 -1.35713e-05 1.58871e-08" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_3" type="box" size="0.0200004 0.020019 0.360001" pos="-0.45 0.5 0.35998" quat="1 -2.63393e-05 -1.30655e-05 -1.11439e-07" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_4" type="box" size="0.0200001 0.0200806 0.360005" pos="-0.45 -0.5 0.35998" quat="0.707107 8.86927e-05 -8.87686e-05 -0.707107" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable/diningTable_visible" type="mesh" mesh="arena/mesh_ed4410df04" pos="0.3 1.04394e-12 0.375" quat="1 -1.1327e-07 -1.3487e-05 -2.10734e-08" group="2" contype="0" conaffinity="0" rgba="0.9971 0.9819 0.6188 1"/>
+    <site name="waypoint1" size="0.005" pos="0.276351 -0.301853 1.04703" quat="0 0 1 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint2" size="0.005" pos="0.261351 0.200147 1.04703" quat="0.7071 0.707113 0 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint7" size="0.005" pos="0.176351 -0.320853 1.01103" quat="0 0 1 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint5" size="0.005" pos="0.176352 -0.320854 1.03603" quat="0 0 1 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint8" size="0.005" pos="0.348351 0.200147 1.04703" quat="0.707105 0.707109 0 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint11" size="0.005" pos="0.138351 -0.320853 1.03603" quat="0 0 1 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint13" size="0.005" pos="0.138351 -0.320853 1.01103" quat="0 0 1 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint14" size="0.005" pos="0.135351 0.200148 1.04703" quat="0.707098 0.707116 0 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint17" size="0.005" pos="0.0803513 -0.320853 1.03603" quat="0 0 1 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint19" size="0.005" pos="0.0803513 -0.320853 1.01103" quat="0 0 1 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint20" size="0.005" pos="0.0813512 0.200147 1.04803" quat="0.707098 0.707116 0 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint23" size="0.005" pos="0.446112 -0.305103 1.0019" quat="0 0 1 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint25" size="0.005" pos="0.446112 -0.305103 1.0399" quat="0 0 1 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint26" size="0.005" pos="0.142351 0.0801469 1.04703" quat="-1.29044e-05 1 0 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="fork_detector" type="box" size="0.005 0.005 0.005" pos="0.34835 0.178156 0.752028" quat="1 0 0 0" group="4" rgba="1 0.5 0 0.2"/>
+    <site name="plate_detector" type="box" size="0.005 0.005 0.005" pos="0.24935 0.178156 0.752028" quat="1 0 0 0" group="4" rgba="1 0.5 0 0.2"/>
+    <site name="knife_detector" type="box" size="0.005 0.005 0.005" pos="0.13735 0.178156 0.752028" quat="1 0 0 0" group="4" rgba="1 0.5 0 0.2"/>
+    <site name="spoon_detector" type="box" size="0.005 0.005 0.005" pos="0.07935 0.178156 0.752028" quat="1 0 0 0" group="4" rgba="1 0.5 0 0.2"/>
+    <site name="glass_detector" type="box" size="0.005 0.005 0.005" pos="0.13735 0.0771563 0.752028" quat="1 0 0 0" group="4" rgba="1 0.5 0 0.2"/>
+    <site name="waypoint2/waypoint3" size="0.005" pos="0.261351 0.200156 0.848032" quat="0.7071 0.707113 0 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint8/waypoint9" size="0.005" pos="0.34835 0.200156 0.848028" quat="0.707107 0.707107 0 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint14/waypoint15" size="0.005" pos="0.13535 0.200157 0.828021" quat="0.573576 0.819152 0 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint20/waypoint21" size="0.005" pos="0.08135 0.200156 0.829021" quat="0.573576 0.819152 0 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint26/waypoint27" size="0.005" pos="0.142351 0.0801445 0.896033" quat="-1.29044e-05 1 0 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint2/waypoint3/waypoint4" size="0.005" pos="0.261351 0.247161 1.04003" quat="0.7071 0.707113 0 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint8/waypoint9/waypoint10" size="0.005" pos="0.34835 0.247161 1.04003" quat="0.707107 0.707107 0 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint14/waypoint15/waypoint16" size="0.005" pos="0.13535 0.247162 1.03503" quat="0.707107 0.707107 0 0" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint20/waypoint21/waypoint22" size="0.005" pos="0.0813498 0.247161 1.03603" quat="0.707107 0.707107 0 0" group="4" rgba="0 0.6 1 0.5"/>
+    <body name="spoon" pos="0.0798232 -0.311481 0.818043" quat="0.663252 0.0764759 -0.118845 0.734932">
+      <freejoint name="spoon"/>
+      <inertial pos="0.000327056 -0.00279497 -4.91142e-05" mass="0.001" fullinertia="8.79804e-07 8.36649e-07 1e-07 0 0 0"/>
+      <geom name="spoon_0" type="mesh" mesh="bimanual_set_the_table/mesh_9cb1e69d18" pos="-0.00172712 -0.0120115 -0.0418859" quat="-0.0228746 0.944852 0.326662 0.00474189" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="spoon_1" type="mesh" mesh="bimanual_set_the_table/mesh_1b9300add3" pos="0.000943869 -0.00320952 0.0268773" quat="-0.0693544 0.995464 -0.0508491 0.040687" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="spoon_2" type="mesh" mesh="bimanual_set_the_table/mesh_bb9a2dd8e0" pos="-0.000950964 0.000296742 -0.0451116" quat="0.998619 0.00207916 -0.0162139 -0.0499267" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="spoon_3" type="mesh" mesh="bimanual_set_the_table/mesh_04194a04cd" pos="-0.000802999 -0.00263327 -0.0278516" quat="-0.115256 0.0306056 0.976811 -0.177817" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="spoon/spoon_visual" type="mesh" mesh="bimanual_set_the_table/mesh_0039107f2e" pos="0.00032711 -0.00279491 -4.91142e-05" quat="0.997957 0.0363008 0.00873747 -0.0518351" group="2" contype="0" conaffinity="0" rgba="0.75 0.75 0.75 1"/>
+      <site name="spoon/waypoint18" size="0.005" pos="-0.000826091 -0.00750161 0.0444459" quat="-0.118845 0.734932 0.663252 -0.0764759" group="4" rgba="0 0.6 1 0.5"/>
+    </body>
+    <body name="fork" pos="0.174995 -0.309587 0.812433" quat="0.642085 0.123422 -0.111688 0.748345">
+      <freejoint name="fork"/>
+      <inertial pos="-1.50204e-05 1.51694e-05 -0.000151575" mass="0.001" fullinertia="8.60238e-07 8.53969e-07 1e-07 0 0 0"/>
+      <geom name="fork_0" type="mesh" mesh="bimanual_set_the_table/mesh_c6b199960a" pos="-0.00174326 -0.00752892 -0.0501677" quat="0.0396102 0.818266 0.560604 0.120806" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="fork_1" type="mesh" mesh="bimanual_set_the_table/mesh_b88122fe4a" pos="-0.00142521 0.00748082 -0.0530173" quat="0.105274 -0.688526 0.70612 -0.127451" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="fork_2" type="mesh" mesh="bimanual_set_the_table/mesh_cb791eb81f" pos="0.00495318 0.00129479 0.0237375" quat="0.999582 0.0267059 0.0110398 -6.66068e-05" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="fork_3" type="mesh" mesh="bimanual_set_the_table/mesh_4bdd42da4a" pos="-0.00144103 0.00273526 -0.0529888" quat="0.699949 0.11708 -0.115308 -0.69503" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="fork_4" type="mesh" mesh="bimanual_set_the_table/mesh_dde3ce0895" pos="-0.00210321 3.53158e-06 -0.0278295" quat="-0.189725 0.189435 0.681364 0.681074" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="fork_5" type="mesh" mesh="bimanual_set_the_table/mesh_1fd03ef309" pos="-0.00143498 -0.00199109 -0.0529832" quat="0.697217 -0.102213 -0.130237 0.69748" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="fork/fork_visual" type="mesh" mesh="bimanual_set_the_table/mesh_cf9adb0eb8" pos="0.00609475 -0.000462905 -0.000154495" quat="0.643936 -0.110343 0.100465 -0.750385" group="2" contype="0" conaffinity="0" rgba="0.75 0.75 0.75 1"/>
+      <site name="fork/waypoint6" size="0.005" pos="0.00556327 -7.62343e-05 0.0505781" quat="-0.111688 0.748345 0.642085 -0.123422" group="4" rgba="0 0.6 1 0.5"/>
+    </body>
+    <body name="knife" pos="0.133443 -0.310341 0.81797" quat="0.706765 0.0299004 0.153317 -0.689988">
+      <freejoint name="knife"/>
+      <inertial pos="1.86116e-05 -1.8321e-05 -7.7188e-05" mass="0.001" fullinertia="8.22836e-07 8.1521e-07 1e-07 0 0 0"/>
+      <geom name="knife_2" type="mesh" mesh="bimanual_set_the_table/mesh_57cecf7900" pos="0 1.38778e-17 0" quat="1 -6.93889e-18 6.93889e-18 -1.73472e-18" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="knife/knife_visual" type="mesh" mesh="bimanual_set_the_table/mesh_1cb0002d95" pos="1.86265e-05 -1.83284e-05 -7.70539e-05" quat="-0.000446878 -0.0125334 0.999921 -0.000607875" group="2" contype="0" conaffinity="0" rgba="0.75 0.75 0.75 1"/>
+      <site name="knife/waypoint12" size="0.005" pos="-0.00120877 0.00282729 0.0452998" quat="0.0925976 -0.700725 0.701469 -0.0913853" group="4" rgba="0 0.6 1 0.5"/>
+    </body>
+    <body name="glass" pos="0.446112 -0.305103 0.825902" quat="0.330902 0.00486287 -0.00486737 0.94364">
+      <freejoint name="glass"/>
+      <inertial pos="2.37226e-05 2.89716e-05 -4.51803e-05" mass="1.74979" fullinertia="0.00254083 0.00254083 0.00254083 9.04787e-11 4.90729e-12 -2.66673e-12"/>
+      <geom name="glass_0" type="mesh" mesh="bimanual_set_the_table/mesh_c63655f94e" pos="-0.000326574 -0.000301279 0.00204229" quat="0.563061 -0.469387 -0.54111 -0.412113" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_1" type="mesh" mesh="bimanual_set_the_table/mesh_73b21e93be" pos="-0.00739437 0.00456309 -0.0721264" quat="-0.104611 0.703913 0.0999711 0.695391" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_2" type="mesh" mesh="bimanual_set_the_table/mesh_1321ae0e3c" pos="0.00217038 -0.00212058 -0.0669382" quat="0.65254 0.284833 -0.645284 0.276896" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_3" type="mesh" mesh="bimanual_set_the_table/mesh_2e86c2b103" pos="-0.000461757 0.000499375 -0.0366589" quat="-0.0247231 -0.0806913 0.996424 0.00415166" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_4" type="mesh" mesh="bimanual_set_the_table/mesh_2de6550b14" pos="0.00912517 -0.00606832 0.0294071" quat="-0.120035 0.183685 0.97064 0.0985349" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_5" type="mesh" mesh="bimanual_set_the_table/mesh_d6d6ce3046" pos="-0.00240129 0.00637751 0.03078" quat="0.819748 -0.0175602 -0.111817 -0.561428" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_6" type="mesh" mesh="bimanual_set_the_table/mesh_d0bb1bcb0d" pos="0.000937998 -0.0177084 0.0310358" quat="0.618169 -0.0858984 -0.191846 0.757419" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_7" type="mesh" mesh="bimanual_set_the_table/mesh_62ff7d1d66" pos="-0.00854313 0.0199218 0.0526677" quat="0.59003 0.0602937 -0.060745 0.802832" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_8" type="mesh" mesh="bimanual_set_the_table/mesh_985c1dfe23" pos="-0.0154716 -0.0155836 0.0467544" quat="-0.0149802 -0.447759 0.882454 -0.143395" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_9" type="mesh" mesh="bimanual_set_the_table/mesh_1c523dd895" pos="-0.0211208 0.00546108 0.0531334" quat="0.125825 0.0982859 -0.023862 0.986883" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_10" type="mesh" mesh="bimanual_set_the_table/mesh_c696b6d5a5" pos="0.00622159 -0.0199174 0.0474092" quat="0.837816 -0.00972809 -0.0984381 -0.536917" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_11" type="mesh" mesh="bimanual_set_the_table/mesh_ba36857cee" pos="0.0182766 -0.00693379 0.016562" quat="-0.24587 0.152181 0.956962 -0.0247608" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_12" type="mesh" mesh="bimanual_set_the_table/mesh_69a556bc3c" pos="-0.0195355 -0.00767328 0.0235561" quat="0.0999107 0.966548 0.190406 0.139813" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_13" type="mesh" mesh="bimanual_set_the_table/mesh_3b1e00655c" pos="-0.0145338 0.0159462 0.0241127" quat="-0.0171347 0.910362 -0.394862 0.122604" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_14" type="mesh" mesh="bimanual_set_the_table/mesh_19f2ddce44" pos="0.00199026 -0.0212402 0.0173557" quat="-0.101286 0.696775 0.695193 0.144749" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_15" type="mesh" mesh="bimanual_set_the_table/mesh_c0acb5c0e5" pos="0.00894332 0.0171893 0.0165644" quat="-0.269349 0.457273 -0.549102 0.645631" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_16" type="mesh" mesh="bimanual_set_the_table/mesh_35877d2c0b" pos="0.0209936 0.00861579 0.0454842" quat="0.0786627 0.985618 0.13857 0.0562908" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_17" type="mesh" mesh="bimanual_set_the_table/mesh_7abe1c1fb4" pos="0.0090332 0.0194472 0.0527697" quat="0.851917 0.0786935 -0.0523941 0.515073" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass_18" type="mesh" mesh="bimanual_set_the_table/mesh_ef04d3ceeb" pos="0.0195692 -0.0105654 0.0519274" quat="0.962518 -0.0297841 -0.112949 -0.244775" group="3" rgba="0.7 1 0.7 1"/>
+      <geom name="glass/glass_visual" type="mesh" mesh="bimanual_set_the_table/mesh_02c749d638" pos="2.37226e-05 2.89716e-05 -4.51803e-05" quat="0.97926 0.000363356 0.000830405 -0.202608" group="2" contype="0" conaffinity="0" rgba="1 1 1 1"/>
+      <site name="glass/waypoint24" size="0.005" pos="0.000643909 -0.000307858 0.0519957" quat="-0.00486737 0.94364 0.330902 -0.00486287" group="4" rgba="0 0.6 1 0.5"/>
+    </body>
+    <body name="holder" pos="0.209311 -0.300697 0.800377" quat="-0.499986 0.500014 -0.499986 0.500014">
+      <freejoint name="holder"/>
+      <inertial pos="-1.19209e-07 0 -0.0110667" mass="0.9" fullinertia="0.00657578 0.00423078 0.000774999 1.31946e-07 0 0"/>
+      <geom name="holder_0" type="box" size="0.03 0.005 0.05" pos="5.96046e-08 0 -0.0970002" quat="-1.99078e-05 -1.9908e-05 0.707107 0.707107" group="0" rgba="0.9 0.9 0.9 1"/>
+      <geom name="holder_1" type="box" size="0.005 0.15 0.05" pos="0.0249999 1.3113e-06 1.19209e-07" quat="-1.99078e-05 -1.9908e-05 0.707107 0.707107" group="0" rgba="0.9 0.9 0.9 1"/>
+      <geom name="holder_2" type="box" size="0.005 0.15 0.05" pos="-0.0250001 -1.37091e-06 5.96046e-08" quat="-1.99078e-05 -1.9908e-05 0.707107 0.707107" group="0" rgba="0.9 0.9 0.9 1"/>
+      <geom name="holder_3" type="box" size="0.03 0.005 0.05" pos="8.9407e-08 -1.19209e-07 0.155" quat="-1.99078e-05 -1.9908e-05 0.707107 0.707107" group="0" rgba="0.9 0.9 0.9 1"/>
+      <geom name="holder_4" type="box" size="0.03 0.005 0.05" pos="-5.55112e-17 5.96046e-08 -0.155" quat="-1.99078e-05 -1.9908e-05 0.707107 0.707107" group="0" rgba="0.9 0.9 0.9 1"/>
+      <geom name="holder_5" type="box" size="0.03 0.005 0.05" pos="8.9407e-08 -1.19209e-07 -0.0150001" quat="-1.99078e-05 -1.9908e-05 0.707107 0.707107" group="0" rgba="0.9 0.9 0.9 1"/>
+      <geom name="holder_6" type="box" size="0.03 0.005 0.05" pos="0 -1.19209e-07 -0.0540002" quat="-1.99078e-05 -1.9908e-05 0.707107 0.707107" group="0" rgba="0.9 0.9 0.9 1"/>
+    </body>
+    <body name="plate" pos="0.283351 -0.306853 0.826034" quat="0.438871 0.52738 0.469643 0.555606">
+      <freejoint name="plate"/>
+      <inertial pos="0.000227213 -0.000189722 0.000670433" mass="0.001" fullinertia="3.07472e-06 1.60872e-06 1.5752e-06 0 0 0"/>
+      <geom name="plate_0" type="mesh" mesh="bimanual_set_the_table/mesh_7a53cb04dc" pos="-0.00508487 -0.00799036 0.00748023" quat="0.913334 0.403529 0.0510699 0.0194521" group="0" rgba="0.7 1 0.7 1"/>
+      <geom name="plate_1" type="mesh" mesh="bimanual_set_the_table/mesh_36f995aecc" pos="0.00371611 0.0390508 0.0466603" quat="0.864833 0.45379 0.0881017 -0.195898" group="0" rgba="0.7 1 0.7 1"/>
+      <geom name="plate_2" type="mesh" mesh="bimanual_set_the_table/mesh_c639a9add1" pos="0.00233126 -0.00359365 -0.00933811" quat="0.503492 -0.863998 0.000643402 -0.00161102" group="0" rgba="0.7 1 0.7 1"/>
+      <site name="plate/waypoint0" size="0.005" pos="0.00157052 0.0498636 0.000128299" quat="0.51382 0.515242 0.485626 -0.484441" group="4" rgba="0 0.6 1 0.5"/>
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="init"
+      qpos="3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 0.04 0.04 3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 0.04 0.04 0.0798232 -0.311481 0.818043 0.663252 0.0764759 -0.118845 0.734932 0.174995 -0.309587 0.812433 0.642085 0.123422 -0.111688 0.748345 0.133443 -0.310341 0.81797 0.706765 0.0299004 0.153317 -0.689988 0.446112 -0.305103 0.825902 0.330902 0.00486287 -0.00486737 0.94364 0.209311 -0.300697 0.800377 -0.499986 0.500014 -0.499986 0.500014 0.283351 -0.306853 0.826034 0.438871 0.52738 0.469643 0.555606"
+      ctrl="3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 255 3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 255"/>
+  </keyframe>
+</mujoco>

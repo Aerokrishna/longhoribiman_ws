@@ -1,0 +1,34 @@
+# ROS / colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large research data and run outputs (regenerable; kept on the laptop / alakazam-ada)
+projects/*/data/
+projects/*/out/
+projects/*/*/data/
+projects/*/*/out/
+*.pkl
+# ... except the current best GNN (m3d4) that the demo and Thor need
+!projects/minimal/out/
+projects/minimal/out/*
+!projects/minimal/out/best.txt
+!projects/minimal/out/m3d4/
+projects/minimal/out/m3d4/*
+!projects/minimal/out/m3d4/model.pt
+!projects/minimal/out/m3d4/eval_large.json
+
+# Misc
+MUJOCO_LOG.TXT
+*.mkv
+*.mp4
+*.tmp
+.claude/settings.local.json
+
+# Generated sim scenes (sim/tools/scenegen.py, server run_phase01.sh); loaded lazily by exec/envs.py
+sim/envs/gen/

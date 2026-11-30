@@ -1,0 +1,100 @@
+<mujoco model="env5_insert_lid">
+  <!-- Optimality benchmark, env 5 (pddl/tasks/env5_insert_lid.pddl): pegs p1-p4 are inserted into the four holes of a fixed board, then both arms set the lid down on the peg tops.
+       Every PDDL region is a site of the same name; sim/tools/pddl_map.py binds them. Layout as RoboEval: arm bases
+       raised to (0, +-0.3, 0.75) (assets/robots/franka_panda/dual_panda_raised.xml) facing +x, table top at
+       z = 0.95. -->
+  <compiler autolimits="true" angle="radian" meshdir="../../assets" texturedir="../../assets" balanceinertia="true" />
+  <include file="../../assets/robots/franka_panda/dual_panda_raised.xml" />
+  <option timestep="0.002" impratio="10" integrator="implicitfast" noslip_iterations="3">
+    <flag multiccd="enable" />
+  </option>
+  <size memory="50000000" />
+  <visual>
+    <global azimuth="160" elevation="-25" />
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.6 0.6 0.6" specular="0 0 0" />
+    <rgba haze="0.15 0.25 0.35 1" />
+  </visual>
+  <statistic extent="1.6" center="0.45 0 1" />
+  <default>
+    <default class="item">
+      <geom type="box" condim="3" friction="1.5 0.1 0.01" solref="0.005 1" solimp="0.95 0.99 0.001" />
+    </default>
+    <default class="fixture">
+      <geom type="box" condim="3" friction="1 0.005 0.0001" rgba="0.35 0.35 0.4 1" />
+    </default>
+    <default class="tray">
+      <geom type="box" condim="3" friction="1 0.005 0.0001" solref="0.004 1" solimp="0.95 0.99 0.001" rgba="0.55 0.4 0.25 1" />
+    </default>
+    <default class="slot">
+      <site type="box" size="0.03 0.03 0.0005" rgba="0.3 0.6 0.9 0.5" />
+    </default>
+    <default class="goal">
+      <site type="box" size="0.03 0.03 0.0005" rgba="0.2 0.8 0.3 0.5" />
+    </default>
+  </default>
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+    <texture name="groundplane" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" mark="edge" markrgb="0.8 0.8 0.8" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texrepeat="5 5" texuniform="true" reflectance="0.2" />
+    <material name="table" rgba="0.62 0.62 0.6 1" specular="0.3" shininess="0.5" />
+  </asset>
+  <worldbody>
+    <light name="top" directional="true" pos="0 0 3.5" dir="0 0 -1" />
+    <body name="floor">
+      <geom name="floor" type="plane" size="0 0 0.05" material="groundplane" />
+    </body>
+    <body name="table" pos="0.6 0 0.475">
+      <geom name="table" type="box" size="0.35 0.75 0.475" material="table" friction="1 0.005 0.0001" />
+    </body>
+    <!-- fixed board, 24 x 32 x 4 cm, with four blind square holes 3.2 cm wide (the table is their floor) -->
+    <body name="board" pos="0 0 0.95">
+      <geom name="board_0" class="fixture" size="0.022 0.16 0.02" pos="0.502 0 0.02" />
+      <geom name="board_1" class="fixture" size="0.044 0.16 0.02" pos="0.6 0 0.02" />
+      <geom name="board_2" class="fixture" size="0.022 0.16 0.02" pos="0.698 0 0.02" />
+      <geom name="board_3" class="fixture" size="0.016 0.032 0.02" pos="0.54 -0.128 0.02" />
+      <geom name="board_4" class="fixture" size="0.016 0.064 0.02" pos="0.54 0 0.02" />
+      <geom name="board_5" class="fixture" size="0.016 0.032 0.02" pos="0.54 0.128 0.02" />
+      <geom name="board_6" class="fixture" size="0.016 0.032 0.02" pos="0.66 -0.128 0.02" />
+      <geom name="board_7" class="fixture" size="0.016 0.064 0.02" pos="0.66 0 0.02" />
+      <geom name="board_8" class="fixture" size="0.016 0.032 0.02" pos="0.66 0.128 0.02" />
+      <site name="h1" type="box" size="0.016 0.016 0.0005" pos="0.54 0.08 0.0005" rgba="0.2 0.8 0.3 0.6" />
+      <site name="h2" type="box" size="0.016 0.016 0.0005" pos="0.54 -0.08 0.0005" rgba="0.2 0.8 0.3 0.6" />
+      <site name="h3" type="box" size="0.016 0.016 0.0005" pos="0.66 0.08 0.0005" rgba="0.2 0.8 0.3 0.6" />
+      <site name="h4" type="box" size="0.016 0.016 0.0005" pos="0.66 -0.08 0.0005" rgba="0.2 0.8 0.3 0.6" />
+    </body>
+    <site name="sp1" class="slot" pos="0.4 0.42 0.95" />
+    <site name="sp2" class="slot" pos="0.55 0.45 0.95" />
+    <site name="sp3" class="slot" pos="0.45 -0.42 0.95" />
+    <site name="ms" class="slot" pos="0.46 0 0.95" />
+    <site name="spot-lid" class="slot" pos="0.32 0 0.95" size="0.09 0.13 0.0005" rgba="0.9 0.6 0.3 0.4" />
+    <site name="cover" class="goal" pos="0.6 0 1.03" size="0.09 0.13 0.0005" />
+    <body name="p1" pos="0.4 0.42 0.99">
+      <freejoint name="p1" />
+      <geom name="p1" class="item" size="0.012 0.012 0.04" mass="0.1" rgba="0.9 0.2 0.2 1" />
+    </body>
+    <body name="p2" pos="0.55 0.45 0.99">
+      <freejoint name="p2" />
+      <geom name="p2" class="item" size="0.012 0.012 0.04" mass="0.1" rgba="0.9 0.6 0.1 1" />
+    </body>
+    <body name="p3" pos="0.45 -0.42 0.99">
+      <freejoint name="p3" />
+      <geom name="p3" class="item" size="0.012 0.012 0.04" mass="0.1" rgba="0.6 0.2 0.8 1" />
+    </body>
+    <body name="p4" pos="0.46 0 0.99">
+      <freejoint name="p4" />
+      <geom name="p4" class="item" size="0.012 0.012 0.04" mass="0.1" rgba="0.2 0.7 0.3 1" />
+    </body>
+    <!-- the lid: 18 x 26 x 2 cm, an upright tab at each end (the handles) -->
+    <body name="lid" pos="0.32 0 0.95">
+      <freejoint name="lid" />
+      <geom name="lid_board" class="tray" size="0.09 0.13 0.01" pos="0 0 0.01" mass="0.25" rgba="0.55 0.4 0.25 1" />
+      <geom name="lid_tab_l" class="tray" size="0.09 0.006 0.03" pos="0 0.136 0.05" mass="0.04" />
+      <geom name="lid_tab_r" class="tray" size="0.09 0.006 0.03" pos="0 -0.136 0.05" mass="0.04" />
+      <site name="hl-l" type="sphere" size="0.01" pos="0 0.136 0.065" rgba="0 0 0 0" />
+      <site name="hl-r" type="sphere" size="0.01" pos="0 -0.136 0.065" rgba="0 0 0 0" />
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="init" qpos="0 0 0 -1.57079 0 1.57079 -0.7853 0.04 0.04 0 0 0 -1.57079 0 1.57079 -0.7853 0.04 0.04 0.4 0.42 0.99 1 0 0 0 0.55 0.45 0.99 1 0 0 0 0.45 -0.42 0.99 1 0 0 0 0.46 0 0.99 1 0 0 0 0.32 0 0.95 1 0 0 0" ctrl="0 0 0 -1.57079 0 1.57079 -0.7853 255 0 0 0 -1.57079 0 1.57079 -0.7853 255" />
+  </keyframe>
+</mujoco>

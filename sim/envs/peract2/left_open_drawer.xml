@@ -1,0 +1,96 @@
+<mujoco model="left_open_drawer">
+  <!-- PerAct^2 / bimanual RLBench task 'left_open_drawer', converted from CoppeliaSim by sim/tools/import_peract2.py.
+       World frame = RLBench's; the dual Panda in RLBench's layout. -->
+  <compiler autolimits="true" angle="radian" meshdir="../../assets" texturedir="../../assets" balanceinertia="true"/>
+  <include file="../../assets/robots/franka_panda/dual_panda_peract2.xml"/>
+  <option timestep="0.002" impratio="10" integrator="implicitfast" noslip_iterations="3">
+    <flag multiccd="enable"/>
+  </option>
+  <size memory="50M"/>
+  <visual>
+    <global azimuth="180" elevation="-25"/>
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.6 0.6 0.6" specular="0 0 0"/>
+  </visual>
+  <statistic extent="1.8" center="0.3 0 1"/>
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture name="groundplane" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" mark="edge"
+             markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texrepeat="5 5" texuniform="true" reflectance="0.2"/>
+    <mesh name="arena/mesh_ed4410df04" file="props/peract2/arena/ed4410df04.obj" inertia="shell"/>
+  </asset>
+  <contact>
+    <exclude body1="world" body2="drawer_frame/drawer_joint_bottom/drawer_bottom"/>
+    <exclude body1="world" body2="drawer_frame/drawer_joint_middle/drawer_middle"/>
+    <exclude body1="world" body2="drawer_frame/drawer_joint_top/drawer_top"/>
+  </contact>
+  <worldbody>
+    <light directional="true" pos="0 0 3.5" dir="0 0 -1"/>
+    <geom name="floor_visual" type="plane" size="0 0 0.05" material="groundplane" group="2" contype="0" conaffinity="0"/>
+    <geom name="ResizableFloor_5_25/ResizableFloor_5_25_element" type="box" size="2.5 2.5 0.02" pos="0 0 -0.0200001" quat="1 0 0 0" group="3" rgba="1 0.8033 1 1"/>
+    <geom name="workspace" type="box" size="0.325 0.455 0.0005" pos="0.25 0 0.752" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.81 1 1 1"/>
+    <geom name="diningTable_0" type="box" size="0.0150002 0.55 0.800001" pos="0.29999 8.15555e-08 0.735" quat="0.707097 -9.49949e-08 -0.707116 6.51926e-08" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_1" type="box" size="0.0200004 0.0200189 0.360001" pos="1.05 -0.5 0.36002" quat="1 -2.64287e-05 -1.30655e-05 -1.11438e-07" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_2" type="box" size="0.0200001 0.0200205 0.360002" pos="1.05 0.5 0.36002" quat="1 -2.84553e-05 -1.35713e-05 1.58871e-08" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_3" type="box" size="0.0200004 0.020019 0.360001" pos="-0.45 0.5 0.35998" quat="1 -2.63393e-05 -1.30655e-05 -1.11439e-07" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_4" type="box" size="0.0200001 0.0200806 0.360005" pos="-0.45 -0.5 0.35998" quat="0.707107 8.86927e-05 -8.87686e-05 -0.707107" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable/diningTable_visible" type="mesh" mesh="arena/mesh_ed4410df04" pos="0.3 1.04394e-12 0.375" quat="1 -1.1327e-07 -1.3487e-05 -2.10734e-08" group="2" contype="0" conaffinity="0" rgba="0.9971 0.9819 0.6188 1"/>
+    <geom name="drawer_frame_0" type="box" size="0.1875 0.1875 0.00375007" pos="0.249931 0.0019386 1.21399" quat="1 -0.000172637 -0.000186003 1.98463e-07" group="0" rgba="0.72 0.624 0.48 1"/>
+    <geom name="drawer_frame_1" type="box" size="0.1875 0.1875 0.00375007" pos="0.250069 0.00181142 0.844991" quat="1 -0.000172637 -0.000186003 1.98463e-07" group="0" rgba="0.72 0.624 0.48 1"/>
+    <geom name="drawer_frame_2" type="box" size="0.1875 0.1875 0.00375006" pos="0.0625 0.00187505 1.02942" quat="0.706975 -0.000121893 -0.707239 0.000122234" group="0" rgba="0.72 0.624 0.48 1"/>
+    <geom name="drawer_frame_3" type="box" size="0.1875 0.1875 0.00375006" pos="0.4375 0.00187497 1.02956" quat="0.706975 -0.000121893 -0.707239 0.000122234" group="0" rgba="0.72 0.624 0.48 1"/>
+    <geom name="drawer_frame_4" type="box" size="0.1875 0.1875 0.00375001" pos="0.25 -0.185625 1.02956" quat="0.499993 0.49982 -0.500007 0.50018" group="0" rgba="0.72 0.624 0.48 1"/>
+    <site name="waypoint3" size="0.005" pos="0.245978 -0.241833 1.50628" quat="-4.32344e-07 0.992547 4.64528e-07 -0.121863" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="drawer_frame/waypoint1" size="0.005" pos="0.250121 0.195541 0.9153" quat="0.707199 0.707014 -0.000114188 0.000137519" group="4" rgba="0 0.6 1 0.5"/>
+    <geom name="drawer_frame/drawer_legs_0" type="cylinder" size="0.00749996 0.0465001" pos="0.4331 -0.177075 0.794959" quat="0.707107 1.82167e-05 -0.000244031 -0.707107" group="0" rgba="0.8 0.8 0.8 1"/>
+    <geom name="drawer_frame/drawer_legs_1" type="cylinder" size="0.00749996 0.0465001" pos="0.433108 0.179918 0.794843" quat="0.707107 1.82167e-05 -0.000244031 -0.707107" group="0" rgba="0.8 0.8 0.8 1"/>
+    <geom name="drawer_frame/drawer_legs_2" type="cylinder" size="0.00749996 0.0465001" pos="0.0671004 0.179925 0.794708" quat="0.707107 1.82167e-05 -0.000244031 -0.707107" group="0" rgba="0.8 0.8 0.8 1"/>
+    <geom name="drawer_frame/drawer_legs_3" type="cylinder" size="0.00749996 0.0465001" pos="0.0671003 -0.177075 0.794823" quat="0.707107 1.82167e-05 -0.000244031 -0.707107" group="0" rgba="0.8 0.8 0.8 1"/>
+    <site name="drawer_frame/waypoint1/waypoint2" size="0.005" pos="0.250071 0.43254 0.915202" quat="0.707219 0.706994 -0.000123518 0.000126969" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="drawer_frame/waypoint1/waypoint0" size="0.005" pos="0.250075 0.282536 0.915259" quat="0.707217 0.706997 -0.000123454 0.000127539" group="4" rgba="0 0.6 1 0.5"/>
+    <body name="drawer_frame/drawer_joint_bottom/drawer_bottom" pos="0.250034 0.0230392 0.910871" quat="-0.499829 0.499986 0.500174 0.500012">
+      <joint name="drawer_frame/drawer_joint_bottom" type="slide" pos="-0.0358845 -4.01201e-06 -0.0211891" axis="-2.52724e-05 4.97077e-06 1" ref="0" armature="0.01" range="0 0.3" damping="0.1"/>
+      <inertial pos="-0.0240152 -1.67132e-08 -0.010663" mass="0.3375" fullinertia="0.0112095 0.00598304 0.00617379 4.0704e-13 -1.44563e-05 -2.82065e-12"/>
+      <geom name="drawer_frame/drawer_joint_bottom/drawer_bottom_0" type="box" size="0.00375006 0.00600004 0.00375009" pos="0.00538103 0.0329999 0.172313" quat="0.5 0.5 0.5 0.5" group="0" rgba="0.85 0.85 0.85 1"/>
+      <geom name="drawer_frame/drawer_joint_bottom/drawer_bottom_1" type="cylinder" size="0.00749995 0.0375" pos="0.00463106 -1.3411e-07 0.182813" quat="0.707107 0.707107 -3.70666e-07 -4.00469e-07" group="0" rgba="0.7 0.7 0.7 1"/>
+      <geom name="drawer_frame/drawer_joint_bottom/drawer_bottom_2" type="box" size="0.00375006 0.00600004 0.00375009" pos="0.00538105 -0.033 0.172313" quat="0.5 0.5 0.5 0.5" group="0" rgba="0.85 0.85 0.85 1"/>
+      <geom name="drawer_frame/drawer_joint_bottom/drawer_bottom_3" type="box" size="0.0588 0.178125 0.0035625" pos="0.000130914 -1.11759e-07 -0.186188" quat="-1.49012e-06 -1.19209e-07 1.49012e-07 1" group="0" rgba="0.86 0.812 0.74 1"/>
+      <geom name="drawer_frame/drawer_joint_bottom/drawer_bottom_4" type="box" size="0.18375 0.178125 0.00356253" pos="-0.055369 4.47035e-08 -0.0121875" quat="0.5 0.5 0.5 0.5" group="0" rgba="0.86 0.812 0.74 1"/>
+      <geom name="drawer_frame/drawer_joint_bottom/drawer_bottom_5" type="box" size="0.0588 0.178125 0.0035625" pos="0.000130914 0.18 -0.0121877" quat="-8.95105e-07 -8.9407e-07 0.707107 0.707107" group="0" rgba="0.86 0.812 0.74 1"/>
+      <geom name="drawer_frame/drawer_joint_bottom/drawer_bottom_6" type="box" size="0.0588 0.178125 0.0035625" pos="0.000130937 -0.18 -0.0121876" quat="-8.95105e-07 -8.9407e-07 0.707107 0.707107" group="0" rgba="0.86 0.812 0.74 1"/>
+      <geom name="drawer_frame/drawer_joint_bottom/drawer_bottom_7" type="box" size="0.0588 0.178125 0.0035625" pos="0.000130892 -8.9407e-08 0.163312" quat="-1.49012e-06 -1.19209e-07 1.49012e-07 1" group="0" rgba="0.86 0.81 0.76 1"/>
+      <site name="drawer_frame/drawer_joint_bottom/drawer_bottom/waypoint_anchor_bottom" size="0.005" pos="0.00448447 9.0039e-05 0.172501" quat="-3.02498e-05 0.707102 0.707112 -1.02818e-05" group="4" rgba="0 0.6 1 0.5"/>
+    </body>
+    <body name="drawer_frame/drawer_joint_middle/drawer_middle" pos="0.249995 0.0230695 1.03094" quat="-0.499829 0.499985 0.500176 0.50001">
+      <joint name="drawer_frame/drawer_joint_middle" type="slide" pos="-0.0373802 -6.99195e-06 -0.0211811" axis="-2.52724e-05 1.25783e-05 1" ref="0" armature="0.01" range="0 0.3" damping="0.1"/>
+      <inertial pos="-0.0240152 -1.67132e-08 -0.010663" mass="0.3375" fullinertia="0.0112095 0.00598304 0.00617379 4.0704e-13 -1.44563e-05 -2.82065e-12"/>
+      <geom name="drawer_frame/drawer_joint_middle/drawer_middle_0" type="box" size="0.00375006 0.00600004 0.00375009" pos="0.00538103 0.0329999 0.172313" quat="0.5 0.5 0.5 0.5" group="0" rgba="0.85 0.85 0.85 1"/>
+      <geom name="drawer_frame/drawer_joint_middle/drawer_middle_1" type="cylinder" size="0.00749995 0.0375" pos="0.00463106 -1.3411e-07 0.182813" quat="0.707107 0.707107 -3.70666e-07 -4.00469e-07" group="0" rgba="0.7 0.7 0.7 1"/>
+      <geom name="drawer_frame/drawer_joint_middle/drawer_middle_2" type="box" size="0.00375006 0.00600004 0.00375009" pos="0.00538105 -0.033 0.172313" quat="0.5 0.5 0.5 0.5" group="0" rgba="0.85 0.85 0.85 1"/>
+      <geom name="drawer_frame/drawer_joint_middle/drawer_middle_3" type="box" size="0.0588 0.178125 0.0035625" pos="0.000130914 -1.11759e-07 -0.186188" quat="-1.49012e-06 -1.19209e-07 1.49012e-07 1" group="0" rgba="0.86 0.812 0.74 1"/>
+      <geom name="drawer_frame/drawer_joint_middle/drawer_middle_4" type="box" size="0.18375 0.178125 0.00356253" pos="-0.055369 4.47035e-08 -0.0121875" quat="0.5 0.5 0.5 0.5" group="0" rgba="0.86 0.812 0.74 1"/>
+      <geom name="drawer_frame/drawer_joint_middle/drawer_middle_5" type="box" size="0.0588 0.178125 0.0035625" pos="0.000130914 0.18 -0.0121877" quat="-8.95105e-07 -8.9407e-07 0.707107 0.707107" group="0" rgba="0.86 0.812 0.74 1"/>
+      <geom name="drawer_frame/drawer_joint_middle/drawer_middle_6" type="box" size="0.0588 0.178125 0.0035625" pos="0.000130937 -0.18 -0.0121876" quat="-8.95105e-07 -8.9407e-07 0.707107 0.707107" group="0" rgba="0.86 0.812 0.74 1"/>
+      <geom name="drawer_frame/drawer_joint_middle/drawer_middle_7" type="box" size="0.0588 0.178125 0.0035625" pos="0.000130892 -8.9407e-08 0.163312" quat="-1.49012e-06 -1.19209e-07 1.49012e-07 1" group="0" rgba="0.86 0.812 0.74 1"/>
+      <site name="drawer_frame/drawer_joint_middle/drawer_middle/waypoint_anchor_middle" size="0.005" pos="0.00448456 9.0039e-05 0.172501" quat="-3.02498e-05 0.707102 0.707112 -1.0401e-05" group="4" rgba="0 0.6 1 0.5"/>
+    </body>
+    <body name="drawer_frame/drawer_joint_top/drawer_top" pos="0.249952 0.0231108 1.15096" quat="-0.499824 0.499988 0.500175 0.500013">
+      <joint name="drawer_frame/drawer_joint_top" type="slide" pos="-0.0358847 -3.99644e-06 -0.0211891" axis="-2.5085e-05 5.19165e-06 1" ref="0" armature="0.01" range="0 0.3" damping="0.1"/>
+      <inertial pos="-0.0240152 -1.67132e-08 -0.010663" mass="0.3375" fullinertia="0.0112095 0.00598304 0.00617379 4.0704e-13 -1.44563e-05 -2.82065e-12"/>
+      <geom name="drawer_frame/drawer_joint_top/drawer_top_0" type="box" size="0.00375006 0.00600004 0.00375009" pos="0.00538103 0.0329999 0.172313" quat="0.5 0.5 0.5 0.5" group="0" rgba="0.85 0.85 0.85 1"/>
+      <geom name="drawer_frame/drawer_joint_top/drawer_top_1" type="cylinder" size="0.00749995 0.0375" pos="0.00463106 -1.3411e-07 0.182813" quat="0.707107 0.707107 -3.70666e-07 -4.00469e-07" group="0" rgba="0.7 0.7 0.7 1"/>
+      <geom name="drawer_frame/drawer_joint_top/drawer_top_2" type="box" size="0.00375006 0.00600004 0.00375009" pos="0.00538105 -0.033 0.172313" quat="0.5 0.5 0.5 0.5" group="0" rgba="0.85 0.85 0.85 1"/>
+      <geom name="drawer_frame/drawer_joint_top/drawer_top_3" type="box" size="0.0588 0.178125 0.0035625" pos="0.000130914 -1.11759e-07 -0.186188" quat="-1.49012e-06 -1.19209e-07 1.49012e-07 1" group="0" rgba="0.86 0.812 0.74 1"/>
+      <geom name="drawer_frame/drawer_joint_top/drawer_top_4" type="box" size="0.18375 0.178125 0.00356253" pos="-0.055369 4.47035e-08 -0.0121875" quat="0.5 0.5 0.5 0.5" group="0" rgba="0.86 0.812 0.74 1"/>
+      <geom name="drawer_frame/drawer_joint_top/drawer_top_5" type="box" size="0.0588 0.178125 0.0035625" pos="0.000130914 0.18 -0.0121877" quat="-8.95105e-07 -8.9407e-07 0.707107 0.707107" group="0" rgba="0.86 0.812 0.74 1"/>
+      <geom name="drawer_frame/drawer_joint_top/drawer_top_6" type="box" size="0.0588 0.178125 0.0035625" pos="0.000130937 -0.18 -0.0121876" quat="-8.95105e-07 -8.9407e-07 0.707107 0.707107" group="0" rgba="0.86 0.812 0.74 1"/>
+      <geom name="drawer_frame/drawer_joint_top/drawer_top_7" type="box" size="0.0588 0.178125 0.0035625" pos="0.000130892 -8.9407e-08 0.163312" quat="-1.49012e-06 -1.19209e-07 1.49012e-07 1" group="0" rgba="0.86 0.812 0.74 1"/>
+      <site name="drawer_frame/drawer_joint_top/drawer_top/waypoint_anchor_top" size="0.005" pos="0.00448447 9.00837e-05 0.172501" quat="-3.02498e-05 0.707102 0.707112 -1.0401e-05" group="4" rgba="0 0.6 1 0.5"/>
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="init"
+      qpos="3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 0.04 0.04 3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 0.04 0.04 0 0 0"
+      ctrl="3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 255 3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 255"/>
+  </keyframe>
+</mujoco>

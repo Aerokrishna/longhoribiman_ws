@@ -1,0 +1,142 @@
+{
+ "env": "ycb_benchmark/env4_peg_socket",
+ "objects": {
+  "sockA": {
+   "body": "sockA",
+   "half": null,
+   "rest": 0.0,
+   "grasp": {
+    "type": "handle",
+    "at": [
+     0.0,
+     0.1,
+     0.022
+    ],
+    "close": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "sockB": {
+   "body": "sockB",
+   "half": null,
+   "rest": 0.0,
+   "grasp": {
+    "type": "handle",
+    "at": [
+     0.0,
+     0.1,
+     0.022
+    ],
+    "close": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "pegsq": {
+   "body": "pegsq",
+   "half": [
+    0.01,
+    0.01,
+    0.045
+   ],
+   "rest": 0.045,
+   "grasp": {
+    "type": "top",
+    "at": [
+     0.0,
+     0.0,
+     0.02
+    ],
+    "close": [
+     1,
+     0,
+     0
+    ]
+   }
+  },
+  "pegrd": {
+   "body": "pegrd",
+   "half": [
+    0.01,
+    0.01,
+    0.045
+   ],
+   "rest": 0.045,
+   "grasp": {
+    "type": "top",
+    "at": [
+     0.0,
+     0.0,
+     0.02
+    ],
+    "close": [
+     1,
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "regions": {
+  "m1": {
+   "kind": "surface",
+   "site": "m1",
+   "radius": 0.05
+  },
+  "m2": {
+   "kind": "surface",
+   "site": "m2",
+   "radius": 0.05
+  },
+  "l1": {
+   "kind": "surface",
+   "site": "l1",
+   "radius": 0.05
+  },
+  "r1": {
+   "kind": "surface",
+   "site": "r1",
+   "radius": 0.05
+  },
+  "gA": {
+   "kind": "surface",
+   "site": "gA",
+   "radius": 0.05
+  },
+  "gB": {
+   "kind": "surface",
+   "site": "gB",
+   "radius": 0.05
+  },
+  "sockA-s1": {
+   "kind": "slot",
+   "body": "sockA",
+   "site": "sockA-s1",
+   "depth": 0.035,
+   "weld": "weld_pegsq",
+   "hand_close_local": [
+    1,
+    0,
+    0
+   ]
+  },
+  "sockB-s1": {
+   "kind": "slot",
+   "body": "sockB",
+   "site": "sockB-s1",
+   "depth": 0.035,
+   "weld": "weld_pegrd",
+   "hand_close_local": [
+    1,
+    0,
+    0
+   ]
+  }
+ },
+ "grasps": {}
+}

@@ -1,0 +1,46 @@
+# FAKE taught poses (sim layout), written by gnn_demo_ros/fake_poses.py
+meta: {note: 'FAKE poses from the sim layout, for testing with fake_arms only'}
+left:
+  home:
+    position: [0.4, 0.0, 0.55]
+    quaternion: &id001 [1.0, 0.0, 0.0, 0.0]
+  apple_l1:
+    position: [0.45, 0.04999999999999999, 0.23500000000000001]
+    quaternion: *id001
+  push_start:
+    position: [0.55, 0.455, 0.23]
+    quaternion: *id001
+  push_end:
+    position: [0.55, -0.095, 0.23]
+    quaternion: *id001
+  drop_L:
+    position: [0.55, -0.21999999999999997, 0.32]
+    quaternion: *id001
+  handle_mid:
+    position: [0.55, -0.13999999999999999, 0.28]
+    quaternion: *id001
+  handle_right:
+    position: [0.55, -0.39, 0.28]
+    quaternion: *id001
+right:
+  home:
+    position: [0.4, 0.0, 0.55]
+    quaternion: *id001
+  orange_r1:
+    position: [0.45, -0.10000000000000003, 0.23500000000000001]
+    quaternion: *id001
+  lemon_r2:
+    position: [0.6, 0.04999999999999999, 0.23500000000000001]
+    quaternion: *id001
+  drop_R1:
+    position: [0.5, 0.21999999999999997, 0.32]
+    quaternion: *id001
+  drop_R2:
+    position: [0.6, 0.21999999999999997, 0.32]
+    quaternion: *id001
+  handle_mid:
+    position: [0.55, 0.13999999999999999, 0.28]
+    quaternion: *id001
+  handle_right:
+    position: [0.55, -0.10999999999999999, 0.28]
+    quaternion: *id001

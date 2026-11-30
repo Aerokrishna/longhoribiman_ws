@@ -1,0 +1,3 @@
+basket-heavy-tray-0        items  6  atoms  110  actions   410  T*  21    87.9 s  kept
+basket-heavy-tray-1        items  6  atoms  103  actions   348  T*  19    31.2 s  kept
+basket-heavy-tray-2        items  6  atoms   98  actions   352  T*  15    21.4 s  kept

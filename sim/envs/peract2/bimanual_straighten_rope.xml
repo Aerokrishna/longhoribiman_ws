@@ -1,0 +1,139 @@
+<mujoco model="bimanual_straighten_rope">
+  <!-- PerAct^2 / bimanual RLBench task 'bimanual_straighten_rope', converted from CoppeliaSim by sim/tools/import_peract2.py.
+       World frame = RLBench's; the dual Panda in RLBench's layout. -->
+  <compiler autolimits="true" angle="radian" meshdir="../../assets" texturedir="../../assets" balanceinertia="true"/>
+  <include file="../../assets/robots/franka_panda/dual_panda_peract2.xml"/>
+  <option timestep="0.002" impratio="10" integrator="implicitfast" noslip_iterations="3">
+    <flag multiccd="enable"/>
+  </option>
+  <size memory="50M"/>
+  <visual>
+    <global azimuth="180" elevation="-25"/>
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.6 0.6 0.6" specular="0 0 0"/>
+  </visual>
+  <statistic extent="1.8" center="0.3 0 1"/>
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture name="groundplane" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" mark="edge"
+             markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texrepeat="5 5" texuniform="true" reflectance="0.2"/>
+    <mesh name="arena/mesh_ed4410df04" file="props/peract2/arena/ed4410df04.obj" inertia="shell"/>
+  </asset>
+  <worldbody>
+    <light directional="true" pos="0 0 3.5" dir="0 0 -1"/>
+    <geom name="floor_visual" type="plane" size="0 0 0.05" material="groundplane" group="2" contype="0" conaffinity="0"/>
+    <geom name="ResizableFloor_5_25/ResizableFloor_5_25_element" type="box" size="2.5 2.5 0.02" pos="0 0 -0.0200001" quat="1 0 0 0" group="3" rgba="1 0.8033 1 1"/>
+    <geom name="workspace" type="box" size="0.325 0.455 0.0005" pos="0.25 0 0.752" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.81 1 1 1"/>
+    <geom name="diningTable_0" type="box" size="0.0150002 0.55 0.800001" pos="0.29999 8.15555e-08 0.735" quat="0.707097 -9.49949e-08 -0.707116 6.51926e-08" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_1" type="box" size="0.0200004 0.0200189 0.360001" pos="1.05 -0.5 0.36002" quat="1 -2.64287e-05 -1.30655e-05 -1.11438e-07" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_2" type="box" size="0.0200001 0.0200205 0.360002" pos="1.05 0.5 0.36002" quat="1 -2.84553e-05 -1.35713e-05 1.58871e-08" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_3" type="box" size="0.0200004 0.020019 0.360001" pos="-0.45 0.5 0.35998" quat="1 -2.63393e-05 -1.30655e-05 -1.11439e-07" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_4" type="box" size="0.0200001 0.0200806 0.360005" pos="-0.45 -0.5 0.35998" quat="0.707107 8.86927e-05 -8.87686e-05 -0.707107" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable/diningTable_visible" type="mesh" mesh="arena/mesh_ed4410df04" pos="0.3 1.04394e-12 0.375" quat="1 -1.1327e-07 -1.3487e-05 -2.10734e-08" group="2" contype="0" conaffinity="0" rgba="0.9971 0.9819 0.6188 1"/>
+    <site name="success_tail" type="box" size="0.005 0.005 0.005" pos="0.123 0.0949999 0.77" quat="-6.18169e-08 -0.707107 0.707107 -3.76588e-13" group="4" rgba="1 0.5 0 0.2"/>
+    <site name="success_head" type="box" size="0.005 0.005 0.005" pos="0.123 -0.293 0.77" quat="-5.33851e-08 -0.707107 0.707107 -5.33851e-08" group="4" rgba="1 0.5 0 0.2"/>
+    <geom name="success_tail/head_target" type="box" size="0.05 0.025 0.0005" pos="0.122996 -0.292999 0.752002" quat="1 -4.3712e-08 -4.37109e-08 -8.42937e-08" group="2" contype="0" conaffinity="0" rgba="0.2 0.5 0.2 1"/>
+    <geom name="success_head/head_tail" type="box" size="0.05 0.025 0.0005" pos="0.123 0.095 0.752001" quat="1 1.32349e-23 0 0" group="2" contype="0" conaffinity="0" rgba="0.2 0.7 0.2 1"/>
+    <site name="success_tail/head_target/waypoint5" size="0.005" pos="0.119 -0.308 0.753" quat="-3.09086e-08 0.707107 0.707106 -3.09078e-08" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="success_head/head_tail/waypoint2" size="0.005" pos="0.143 0.097 0.752" quat="-4.21459e-08 -0.707107 0.707107 4.21469e-08" group="4" rgba="0 0.6 1 0.5"/>
+    <body name="tail" pos="0.202548 0.0826286 0.76138" quat="0.707098 0 0.707116 0">
+      <freejoint name="tail"/>
+      <inertial pos="0 0 0" mass="0.0015708" fullinertia="1e-07 1e-07 1e-07 0 0 0"/>
+      <geom name="tail_2" type="cylinder" size="0.012 0.01" pos="0 0 2.77556e-17" quat="1 0 0 0" group="0" rgba="1 0.25 0.25 1"/>
+      <site name="tail/waypoint0" size="0.005" pos="-0.03062 -0.000628665 0.000454172" quat="0.707116 0 0.707098 0" group="4" rgba="0 0.6 1 0.5"/>
+      <site name="tail/waypoint0/waypoint1" size="0.005" pos="0.00238007 -0.000628665 0.000452425" quat="0.707116 0 0.707098 0" group="4" rgba="0 0.6 1 0.5"/>
+      <body name="tail/Joint16/Cylinder16" pos="3.09944e-06 -0.00199997 -0.0225014" quat="0.991445 -0.130526 4.08795e-08 2.5402e-08">
+        <joint name="tail/Joint16" type="ball" pos="-2.98114e-06 -0.000980279 0.0113858" damping="0.01"/>
+        <inertial pos="0 0 0" mass="0.0251327" fullinertia="7.9587e-06 7.9587e-06 2.51327e-06 0 0 0"/>
+        <geom name="tail/Joint16/Cylinder16_2" type="cylinder" size="0.012 0.01" pos="0 0 0" quat="1 1.3878e-17 -8.47033e-22 4.23516e-22" group="0" rgba="1 0.25 0.25 1"/>
+        <body name="tail/Joint16/Cylinder16/Joint15/Cylinder15" pos="3.57583e-06 -0.00199997 -0.0225036" quat="0.991445 -0.130526 4.08795e-08 2.5402e-08">
+          <joint name="tail/Joint16/Cylinder16/Joint15" type="ball" pos="-3.57719e-06 -0.000980819 0.0113878" damping="0.01"/>
+          <inertial pos="0 0 0" mass="0.0251327" fullinertia="7.9587e-06 7.9587e-06 2.51327e-06 0 0 0"/>
+          <geom name="tail/Joint16/Cylinder16/Joint15/Cylinder15_2" type="cylinder" size="0.012 0.01" pos="1.11022e-16 1.04083e-17 0" quat="1 -1.38777e-17 8.47033e-22 -4.23516e-22" group="0" rgba="1 0.25 0.25 1"/>
+          <body name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14" pos="6.07922e-06 -0.00300005 -0.0224939" quat="0.989016 -0.147809 3.10986e-07 -1.99136e-08">
+            <joint name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14" type="ball" pos="-6.08692e-06 -0.000418442 0.0116297" damping="0.01"/>
+            <inertial pos="0 0 0" mass="0.0251327" fullinertia="7.9587e-06 7.9587e-06 2.51327e-06 0 0 0"/>
+            <geom name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14_2" type="cylinder" size="0.012 0.01" pos="-1.11022e-16 0 0" quat="1 -1.38772e-17 -8.47033e-22 0" group="0" rgba="1 0.25 0.25 1"/>
+            <body name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13" pos="2.62215e-06 -0.00199997 -0.0225" quat="0.990268 -0.139173 1.10589e-08 -1.13392e-09">
+              <joint name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13" type="ball" pos="-2.62286e-06 -0.00117842 0.0113655" damping="0.01"/>
+              <inertial pos="0 0 0" mass="0.0251327" fullinertia="7.9587e-06 7.9587e-06 2.51327e-06 0 0 0"/>
+              <geom name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13_2" type="cylinder" size="0.012 0.01" pos="0 0 -1.38778e-17" quat="1 1.3878e-17 -1.27055e-21 0" group="0" rgba="1 0.25 0.25 1"/>
+              <body name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12" pos="4.76792e-06 -0.00299999 -0.0224988" quat="0.984808 -0.173648 1.21845e-07 3.74028e-09">
+                <joint name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12" type="ball" pos="-4.77119e-06 -0.00102825 0.0115965" damping="0.01"/>
+                <inertial pos="0 0 0" mass="0.0251327" fullinertia="7.9587e-06 7.9587e-06 2.51327e-06 0 0 0"/>
+                <geom name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12_2" type="cylinder" size="0.012 0.01" pos="-1.11022e-16 -1.38778e-17 -6.93889e-18" quat="1 3.46981e-18 -2.11758e-22 -8.47033e-22" group="0" rgba="1 0.25 0.25 1"/>
+                <body name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11" pos="3.81424e-06 -0.00299999 -0.0224981" quat="0.984808 -0.173648 1.21845e-07 3.74028e-09">
+                  <joint name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11" type="ball" pos="-3.81752e-06 -0.001028 0.0115958" damping="0.01"/>
+                  <inertial pos="0 0 0" mass="0.0251327" fullinertia="7.9587e-06 7.9587e-06 2.51327e-06 0 0 0"/>
+                  <geom name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11_2" type="cylinder" size="0.012 0.01" pos="1.11022e-16 0 0" quat="1 -6.93939e-18 4.23516e-22 8.47033e-22" group="0" rgba="1 0.25 0.25 1"/>
+                  <body name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10" pos="-4.53501e-10 -0.00300014 -0.0224961" quat="0.984808 -0.173648 7.97002e-10 3.74282e-09">
+                    <joint name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10" type="ball" pos="-1.09861e-11 -0.00102719 0.011594" damping="0.01"/>
+                    <inertial pos="0 0 0" mass="0.0251327" fullinertia="7.9587e-06 7.9587e-06 2.51327e-06 0 0 0"/>
+                    <geom name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10_2" type="cylinder" size="0.012 0.01" pos="0 -1.38778e-17 -2.77556e-17" quat="1 1.38791e-17 4.23516e-22 -1.69407e-21" group="0" rgba="1 0.25 0.25 1"/>
+                    <body name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9" pos="5.91511e-08 -0.00199997 -0.0225" quat="0.991445 -0.130526 4.08795e-08 2.5402e-08">
+                      <joint name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9" type="ball" pos="-6.05118e-08 -0.000979878 0.0113843" damping="0.01"/>
+                      <inertial pos="0 0 0" mass="0.0251327" fullinertia="7.9587e-06 7.9587e-06 2.51327e-06 0 0 0"/>
+                      <geom name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9_2" type="cylinder" size="0.012 0.01" pos="0 -1.38778e-17 0" quat="1 -4.16318e-17 0 0" group="0" rgba="1 0.25 0.25 1"/>
+                      <body name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8" pos="-1.11022e-16 -1.38778e-17 -0.0225" quat="1 -4.16318e-17 0 0">
+                        <joint name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8" type="ball" pos="-4.53501e-10 1.15044e-09 0.01125" damping="0.01"/>
+                        <inertial pos="0 0 0" mass="0.0251327" fullinertia="7.9587e-06 7.9587e-06 2.51327e-06 0 0 0"/>
+                        <geom name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8_2" type="cylinder" size="0.012 0.01" pos="0 0 0" quat="1 -4.16318e-17 0 0" group="0" rgba="1 0.25 0.25 1"/>
+                        <body name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7" pos="-4.53501e-10 0.00199998 -0.0224987" quat="0.991445 0.130526 -4.92989e-08 -2.5402e-08">
+                          <joint name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7" type="ball" pos="1.15149e-09 0.000979539 0.011383" damping="0.01"/>
+                          <inertial pos="0 0 0" mass="0.0251327" fullinertia="7.9587e-06 7.9587e-06 2.51327e-06 0 0 0"/>
+                          <geom name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7_2" type="cylinder" size="0.012 0.01" pos="-1.11022e-16 -2.77556e-17 0" quat="1 4.16341e-17 -1.27055e-21 -1.69407e-21" group="0" rgba="1 0.25 0.25 1"/>
+                          <body name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6" pos="3.09899e-06 0.00299996 -0.0224985" quat="0.984808 0.173648 1.21845e-07 -3.74028e-09">
+                            <joint name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6" type="ball" pos="-3.10226e-06 0.00102815 0.0115961" damping="0.01"/>
+                            <inertial pos="0 0 0" mass="0.0251327" fullinertia="7.9587e-06 7.9587e-06 2.51327e-06 0 0 0"/>
+                            <geom name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6_2" type="cylinder" size="0.012 0.01" pos="1.11022e-16 0 -2.77556e-17" quat="1 9.71562e-22 0 -8.47033e-22" group="0" rgba="1 0.25 0.25 1"/>
+                            <body name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5" pos="-4.53501e-10 0.00299987 -0.0224935" quat="0.984808 0.173648 1.21845e-07 -3.74028e-09">
+                              <joint name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5" type="ball" pos="-2.81776e-09 0.00102655 0.0115914" damping="0.01"/>
+                              <inertial pos="0 0 0" mass="0.0251327" fullinertia="7.9587e-06 7.9587e-06 2.51327e-06 0 0 0"/>
+                              <geom name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5_2" type="cylinder" size="0.012 0.01" pos="0 -2.77556e-17 1.38778e-17" quat="1 5.08987e-22 0 -8.47033e-22" group="0" rgba="1 0.25 0.25 1"/>
+                              <body name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4" pos="-4.53501e-10 0.00299996 -0.0225011" quat="0.984808 0.173648 1.21845e-07 -3.74028e-09">
+                                <joint name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4" type="ball" pos="-2.8196e-09 0.00102907 0.0115986" damping="0.01"/>
+                                <inertial pos="0 0 0" mass="0.0251327" fullinertia="7.9587e-06 7.9587e-06 2.51327e-06 0 0 0"/>
+                                <geom name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4_2" type="cylinder" size="0.012 0.01" pos="0 0 -6.93889e-18" quat="1 1.09327e-21 -4.23516e-22 0" group="0" rgba="1 0.25 0.25 1"/>
+                                <body name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3" pos="-4.53501e-10 0.00299996 -0.022499" quat="0.984808 0.173648 1.21845e-07 -3.74028e-09">
+                                  <joint name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3" type="ball" pos="-2.81908e-09 0.00102834 0.0115966" damping="0.01"/>
+                                  <inertial pos="0 0 0" mass="0.0251327" fullinertia="7.9587e-06 7.9587e-06 2.51327e-06 0 0 0"/>
+                                  <geom name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3_2" type="cylinder" size="0.012 0.01" pos="0 2.77556e-17 1.38778e-17" quat="1 6.89326e-22 2.5411e-21 0" group="0" rgba="1 0.25 0.25 1"/>
+                                  <body name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2" pos="1.03112e-05 0.00399992 -0.0224923" quat="0.976296 0.21644 4.34614e-07 -6.54479e-09">
+                                    <joint name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2" type="ball" pos="-1.03219e-05 0.00112603 0.0118794" damping="0.01"/>
+                                    <inertial pos="0 0 0" mass="0.0251327" fullinertia="7.9587e-06 7.9587e-06 2.51327e-06 0 0 0"/>
+                                    <geom name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2_2" type="cylinder" size="0.012 0.01" pos="0 2.77556e-17 0" quat="1 5.91841e-22 8.47033e-22 -4.23516e-22" group="0" rgba="1 0.25 0.25 1"/>
+                                    <body name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1/Cylinder1" pos="-4.53501e-10 0.00399989 -0.0224862" quat="0.976296 0.21644 4.34614e-07 -6.54456e-09">
+                                      <joint name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1" type="ball" pos="-1.02685e-08 0.00112349 0.0118739" damping="0.01"/>
+                                      <inertial pos="0 0 0" mass="0.0251327" fullinertia="7.9587e-06 7.9587e-06 2.51327e-06 0 0 0"/>
+                                      <geom name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1/Cylinder1_2" type="cylinder" size="0.012 0.01" pos="1.11022e-16 0 0" quat="1 -5.36375e-25 8.47033e-22 4.23516e-22" group="0" rgba="1 0.25 0.25 1"/>
+                                      <body name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1/Cylinder1/Joint0/head" pos="-4.53501e-10 0.00399992 -0.022495" quat="0.984808 0.173648 1.21845e-07 -3.74028e-09">
+                                        <joint name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1/Cylinder1/Joint0" type="ball" pos="-2.85307e-09 8.73241e-05 0.0119349" damping="0.01"/>
+                                        <inertial pos="0 0 0" mass="0.0251327" fullinertia="7.9587e-06 7.9587e-06 2.51327e-06 0 0 0"/>
+                                        <geom name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1/Cylinder1/Joint0/head_2" type="cylinder" size="0.012 0.01" pos="0 0 0" quat="1 1.38771e-17 8.47033e-22 -4.23516e-22" group="0" rgba="1 0 0 1"/>
+                                        <site name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1/Cylinder1/Joint0/head/waypoint4" size="0.005" pos="0.00134522 0.000836022 -0.00301284" quat="0.0123362 0.70699 0.0123461 0.707008" group="4" rgba="0 0.6 1 0.5"/>
+                                        <site name="tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1/Cylinder1/Joint0/head/waypoint3" size="0.005" pos="-0.0576548 0.000835367 -0.00301398" quat="0.0123362 0.70699 0.0123461 0.707008" group="4" rgba="0 0.6 1 0.5"/>
+                                      </body>
+                                    </body>
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="init"
+      qpos="3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 0.04 0.04 3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 0.04 0.04 0.202548 0.0826286 0.76138 0.707098 0 0.707116 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0 1 0 0 0"
+      ctrl="3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 255 3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 255"/>
+  </keyframe>
+</mujoco>

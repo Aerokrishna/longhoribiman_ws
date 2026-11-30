@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+\newcommand{\skillset}{\Sigma}
+\newcommand{\recipe}{\rho}
+\newcommand{\Pre}{\mathrm{Pre}}
+\newcommand{\Eff}{\mathrm{Eff}}
+\newcommand{\sk}[1]{\texttt{#1}}
+
+\title{Goal-Conditioned Coordination and Adaptive Planning for Bimanual Manipulation}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Problem Statement}
+
+Bimanual manipulation requires two robotic arms to dynamically decide how to
+accomplish a shared task goal, whether by acting independently, transferring
+objects between arms, supporting one another, or manipulating an object jointly.
+
+The challenge is not merely executing individual manipulation skills, but
+autonomously determining arm roles, coordination requirements, and action
+sequences based on object states, reachability, task constraints, and execution
+feedback.
+
+Furthermore, unexpected changes such as an object being dropped, displaced,
+removed, or becoming unreachable may invalidate the current strategy. The robot
+must recognize these changes and adapt its plan while preserving the original
+task objective.
+
+We aim to develop a unified, goal-conditioned bimanual planning and control
+framework that enables intelligent coordination, dynamic role allocation, and
+autonomous task recovery without requiring separately programmed behaviors for
+every task configuration or failure scenario.
+
+\section{Problem Formulation}
+
+The number of possible manipulation tasks is enormous,
+but the number of fundamentally different types of physical interaction
+between two arms and the objects they handle is much smaller. We therefore
+represent every long-horizon bimanual task as a sequence of steps drawn from a
+small, fixed, near-exhaustive set of \emph{skill silos}. The idea is a single high-level
+policy is trained over this fixed set once and is never retrained for new tasks.
+
+\subsection{State, Goal and Arm Assignment}
+
+Let the robot have a left and a right arm, and let $\mathcal{O}$ be the set of
+objects in the scene. A task is specified by an initial state $s$ and a goal
+predicate $g : \mathcal{S} \to \{0, 1\}$. The policy decides the arm roles, sequence and the skills to be used from the skill silos. 
+\begin{equation}
+  a \in \mathcal{A} = \{L,\; R,\; LR\},
+\end{equation}
+
+\subsection{Skill Silos}
+
+We define the set of skill silos
+\begin{equation}
+  \skillset = \{\sigma_1, \dots, \sigma_7\},
+\end{equation}
+listed in Table~\ref{tab:silos}. Each silo $\sigma$ is a parameterised
+action $\sigma(a, \theta)$ with arm assignment $a$ and parameters $\theta$
+(target poses, object identity, etc.), and is described by a \textbf{precondition}
+$\Pre_\sigma(s, a, \theta)$ and an intended \textbf{effect} $\Eff_\sigma(s, a, \theta)$.
+
+\begin{table}[ht]
+  \centering
+  \renewcommand{\arraystretch}{1.25}
+  \begin{tabularx}{\linewidth}{@{}c l c X@{}}
+    \toprule
+    & \textbf{Silo} & \textbf{Arms} & \textbf{Physical interaction} \\
+    \midrule
+    $\sigma_1$ & \sk{moveTo}        & $L$ / $R$ & Move one end-effector to a target pose. \\
+    $\sigma_2$ & \sk{syncMoveTo}    & $LR$      & Move both end-effectors simultaneously to their respective targets. \\
+    $\sigma_3$ & \sk{grasp/ungrasp} & $L$ / $R$ & Sample a suitable grasp and acquire, or release, an object. \\
+    $\sigma_4$ & \sk{spatialSync}   & $LR$      & Move while maintaining a fixed relative transform between the end-effectors. \\
+    $\sigma_5$ & \sk{handover}      & $LR$      & Transfer an object between arms ($\sigma_2$ followed by $\sigma_3$). \\
+    $\sigma_6$ & \sk{hold/stabilize}& $L$ / $R$ & Keep an object's pose fixed against external forces while the other arm acts. \\
+    $\sigma_7$ & \sk{insert}        & $L$ / $R$ / $LR$ & Contact-rich insertion of one object into another. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Skill silos: a near-exhaustive set of bimanual capabilities.}
+  \label{tab:silos}
+\end{table}
+
+\subsection{Recipes}
+
+A \emph{recipe} is a finite sequence of parameterised silo instances
+\begin{equation}
+  \recipe = \bigl( (\sigma_k, a_k, \theta_k) \bigr)_{k=1}^{K},
+  \qquad \sigma_k \in \skillset,\; a_k \in \mathcal{A}.
+\end{equation}
+A recipe is \emph{valid} for $(s, g)$ if every step's precondition holds in
+the state produced by the preceding step and the final state satisfies the
+goal:
+\begin{equation}
+  \Pre_{\sigma_k}(s_{k-1}, a_k, \theta_k) = 1 \;\; \forall k,
+  \qquad g(s_K) = 1.
+\end{equation}
+
+\subsection{Controller Library}
+
+Each silo is realised by a set of interchangeable controllers (learned
+policies or classical controllers):
+\begin{equation}
+  \mathcal{C} = \bigcup_{\sigma \in \skillset} \mathcal{C}_\sigma,
+  \qquad
+  \mathcal{C}_\sigma = \{\pi_\sigma^{1}, \dots, \pi_\sigma^{n_\sigma}\}.
+\end{equation}
+All controllers in $\mathcal{C}_\sigma$ aim for the same effect $\Eff_\sigma$;
+they differ only in how they achieve it. For instance, two lift-and-place
+controllers may share a silo while one is compliant and the other rigid; their
+success rates then depend differently on the object and the contact situation.
+
+\section{Proposed Framework}
+
+\subsection{High-Level Policy}
+
+A high-level policy
+\begin{equation}
+  \recipe \sim \Pi_H(\,\cdot \mid s, g\,)
+\end{equation}
+chooses the arm roles, the skill for each arm, and whether the arms act
+synchronously or not. It learns the scheduling of these skills over the skill
+silos $\skillset$.
+
+\subsection{Controller Selection}
+
+For each skill in the recipe, a probabilistic estimator then chooses which
+controller to use from that silo, $\pi \in \mathcal{C}_\sigma$.
+
+\subsection{Execution and Replanning}
+
+Execution then proceeds with the planner monitoring the state, and the planner
+can replan using the same skill silos.
+
+\section{Existing Approaches}
+
+\subsection{Learning to Plan \& Schedule with Reinforcement-Learned Bimanual Robot Skills}
+
+\paragraph{Overview.} Builds a library of single-arm and bimanual
+primitive skills, each trained with reinforcement learning (RL), and trains a
+Transformer on a dataset of skill compositions to decide which skills to use
+and when. The problem is posed as a two-level hierarchical decision problem: a
+low-level MDP for learning individual skills and a high-level MDP for
+scheduling them. The resulting behaviours include parallel, sequential and
+coordinated execution of the two arms single-arm pushing,
+  single-arm rotating,
+  bimanual rotating,
+  bimanual pushing,
+  bimanual pick-and-place.
+
+\paragraph{Limitations compared to our approach.}
+\begin{itemize}
+  \item Five skills were chosen
+        for the tasks studied and do not cover interactions such as
+        \sk{handover}, \sk{hold/stabilize}, \sk{spatialSync} or \sk{insert}.
+      
+  \item \textbf{One controller per skill.} Each skill is a single RL policy,
+        so there is no choice between controllers with different capabilities
+    
+  \item \textbf{No failures in training data.} Only successful rollouts are
+        kept, and there is no explicit execution monitoring or replanning. 
+  \item \textbf{Limited skill parameters.} The continuous skill parameters are
+        only a goal object pose.
+\end{itemize}
+
+\subsection{ARCH: Hierarchical Hybrid Learning for Long-Horizon Contact-Rich Robotic Assembly}
+
+\paragraph{Overview.} ARCH targets long-horizon, high-precision, contact-rich
+assembly with a \emph{single} arm (a UR10e with a parallel gripper). It
+combines a low-level library of parameterised primitive skills, implemented
+with either motion planning (MP) or RL, with a high-level policy learned by
+imitation learning (IL) from a handful of demonstrations, collected without
+teleoperation, that selects which primitive to run.
+
+\paragraph{Limitations compared to our approach.}
+\begin{itemize}
+  \item \textbf{Single arm.} ARCH is unimanual, so there is no arm-role
+        allocation, no choice between synchronous and asynchronous execution,
+        and no bimanual interaction. 
+        
+  \item \textbf{Small, assembly-specific primitive set.} The four primitives
+        are chosen for assembly, and the authors note they are not exhaustive.
+        
+  \item \textbf{One implementation per primitive.} Each primitive is either a
+        single motion planner or a single RL policy, so there is no choice
+        between controllers with different capabilities. 
+
+  \item \textbf{Recovery only from demonstrated recoveries.} Robustness comes
+        from retries learned from the recovery demonstrations.
+\end{itemize}
+
+\subsection{Task and Skill Planning: Hierarchical Robot Planning with Black-Box Skills}
+
+\paragraph{Overview.} Integrates a heterogeneous, pre-existing inventory of
+skills (motion-planned, learned, force-controlled, trajectory-playback and
+built-in black-box skills) into a TAMP-style hierarchical planner. The input is
+a PDDL-style symbolic problem $\langle \mathcal{U}, s_i, \mathcal{G} \rangle$
+with known object poses and collision geometry. Each skill is an option
+$\langle \Theta_a, \mathcal{I}_a, \beta_a, \pi_a \rangle$ with initiation and
+termination conditions, and is wrapped as a Composable Interaction Primitive
+(CIP): a head motion plan into the skill's \emph{kinematic envelope} (its
+initiation condition reduced to poses and configurations), the black-box skill
+policy, and a tail motion plan out of it. A symbolic planner (ATAM) computes a
+high-level plan, refines each action into head and tail motion plans, and
+backtracks to a new plan if a refinement fails. Demonstrated on a bimanual
+KUKA iiwa (\sk{Grasp}, \sk{Open}, \sk{Scoop}, \sk{Spread}) and a Spot
+(\sk{Pick}, \sk{Place}, \sk{GoTo}, \sk{OpenDrawer}, \sk{OpenDoor},
+\sk{CloseDoor}, \sk{Erase}).
+
+\paragraph{Key takeaways.}
+\begin{itemize}
+  \item \textbf{Symbolic problem as the interface.} The task is posed as a
+        PDDL-style problem, which is how we also intend to represent $s$ and
+        $g$; $\Pre_\sigma$ and $\Eff_\sigma$ map directly to PDDL
+        preconditions and effects.
+  \item \textbf{Kinematic envelopes for black-box controllers.} The planner
+        reasons only about where a skill can start and its nominal geometric
+        effect, not its internals. All controllers in $\mathcal{C}_\sigma$
+        can share the envelope of their silo, so the planner reasons over
+        silos rather than individual controllers.
+  \item \textbf{Head and tail motion plans.} Connecting skills through
+        free-space motion removes the need for one skill's end state to lie in
+        the next skill's start set; \sk{moveTo} and \sk{syncMoveTo} could play
+        this connecting role.
+  \item \textbf{Symbolic-to-geometric refinement with backtracking.} Refining
+        a symbolic plan into motion and backtracking on geometric failure is a
+        candidate mechanism for grounding a recipe $\recipe$ into parameters
+        $\theta_k$, checking its validity, and replanning.
+\end{itemize}
+
+\paragraph{Limitations compared to our approach.}
+\begin{itemize}
+  \item \textbf{Object- and task-specific skills.} Skills such as
+        \sk{Open}(?jar), \sk{Spread}(?knife, ?bread) or \sk{Erase}(?board) are
+        tied to particular objects or tasks, so each new task needs new skills
+        and operators. Our skill silos are types of physical interaction,
+        independent of object and task, and therefore generalise to new tasks.
+
+  \item \textbf{No learned high-level policy.} The high level is a classical
+        symbolic planner with backtracking search; no orchestrator is trained
+        and nothing is learned from experience.
+
+  \item \textbf{One controller per skill.} Heterogeneity is across skills, not
+        within one, so there is no choice between controllers with different
+        capabilities.
+
+  \item \textbf{No explicit bimanual coordination.} Arm usage is fixed inside
+        each skill (e.g.\ \sk{Open} uses both grippers) and skills run
+        sequentially; arm roles and synchronous execution are not planning
+        decisions.
+
+  \item \textbf{Hand-specified models and limited recovery.} Predicates,
+        kinematic envelopes and object models are given by hand, and only pose
+        noise is handled online; there is no task-level replanning when
+        objects are dropped, displaced or removed.
+\end{itemize}
+
+
+\end{document}

@@ -1,0 +1,100 @@
+{
+ "env": "optimality_benchmark/archive/env5_basket_relay",
+ "problem": "pddl/tasks/archive/env5_basket_relay.pddl",
+ "arms": [
+  "left",
+  "right"
+ ],
+ "items": {
+  "x": {
+   "body": "x",
+   "shape": "bar",
+   "half": [
+    0.02,
+    0.1,
+    0.02
+   ],
+   "long_axis": 1,
+   "heavy": false
+  },
+  "basket": {
+   "body": "basket",
+   "shape": "container",
+   "half": [
+    0.13,
+    0.13,
+    0.035
+   ],
+   "long_axis": null,
+   "heavy": false,
+   "container": true
+  }
+ },
+ "bodies": {},
+ "regions": {
+  "home-l": {
+   "kind": "home",
+   "arm": "left"
+  },
+  "home-r": {
+   "kind": "home",
+   "arm": "right"
+  },
+  "xr": {
+   "kind": "surface",
+   "site": "xr",
+   "pos": [
+    0.38,
+    -0.52,
+    0.95
+   ]
+  },
+  "b-l": {
+   "kind": "surface",
+   "site": "b-l",
+   "pos": [
+    0.6,
+    0.6,
+    0.95
+   ],
+   "push_to": "bm"
+  },
+  "bm": {
+   "kind": "surface",
+   "site": "bm",
+   "pos": [
+    0.6,
+    0.0,
+    0.95
+   ]
+  },
+  "b-r": {
+   "kind": "surface",
+   "site": "b-r",
+   "pos": [
+    0.6,
+    -0.33,
+    0.95
+   ],
+   "push_to": "bm"
+  },
+  "md": {
+   "kind": "surface",
+   "site": "md",
+   "pos": [
+    0.4,
+    0.0,
+    0.95
+   ]
+  },
+  "mid": {
+   "kind": "air",
+   "site": "mid",
+   "pos": [
+    0.36,
+    0.0,
+    1.25
+   ]
+  }
+ }
+}

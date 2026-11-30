@@ -1,0 +1,3 @@
+kitchen-0                  items  7  atoms  137  actions   508  T*  20    68.7 s  kept
+kitchen-1                  items  7  atoms  129  actions   438  T*  24   121.9 s  kept
+kitchen-2                  items  7  atoms  137  actions   504  T*  20    82.4 s  kept

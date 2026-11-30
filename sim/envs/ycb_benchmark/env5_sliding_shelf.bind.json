@@ -1,0 +1,208 @@
+{
+ "env": "ycb_benchmark/env5_sliding_shelf",
+ "objects": {
+  "shelf": {
+   "body": "shelf",
+   "half": null,
+   "rest": 0.0,
+   "grasp": null
+  },
+  "lemon": {
+   "body": "lemon",
+   "half": [
+    0.0303,
+    0.0296,
+    0.0265
+   ],
+   "rest": 0.0265,
+   "grasp": {
+    "type": "top"
+   },
+   "ycb": "014_lemon"
+  },
+  "strawberry": {
+   "body": "strawberry",
+   "half": [
+    0.0226,
+    0.0226,
+    0.0228
+   ],
+   "rest": 0.0228,
+   "grasp": {
+    "type": "top"
+   },
+   "ycb": "012_strawberry"
+  },
+  "plum": {
+   "body": "plum",
+   "half": [
+    0.0286,
+    0.0275,
+    0.0265
+   ],
+   "rest": 0.0265,
+   "grasp": {
+    "type": "top"
+   },
+   "ycb": "018_plum"
+  },
+  "ball": {
+   "body": "ball",
+   "half": [
+    0.0335,
+    0.0335,
+    0.0332
+   ],
+   "rest": 0.0332,
+   "grasp": {
+    "type": "top"
+   },
+   "ycb": "056_tennis_ball"
+  },
+  "peach": {
+   "body": "peach",
+   "half": [
+    0.0311,
+    0.0313,
+    0.0293
+   ],
+   "rest": 0.0293,
+   "grasp": {
+    "type": "top"
+   },
+   "ycb": "015_peach"
+  }
+ },
+ "regions": {
+  "l1": {
+   "kind": "surface",
+   "site": "l1",
+   "radius": 0.05
+  },
+  "l2": {
+   "kind": "surface",
+   "site": "l2",
+   "radius": 0.05
+  },
+  "m1": {
+   "kind": "surface",
+   "site": "m1",
+   "radius": 0.05
+  },
+  "m2": {
+   "kind": "surface",
+   "site": "m2",
+   "radius": 0.05
+  },
+  "r1": {
+   "kind": "surface",
+   "site": "r1",
+   "radius": 0.05
+  },
+  "r2": {
+   "kind": "surface",
+   "site": "r2",
+   "radius": 0.05
+  },
+  "shelf-l": {
+   "kind": "interior",
+   "body": "shelf",
+   "site": "shelf-l",
+   "box": [
+    [
+     0,
+     0.097,
+     0.05
+    ],
+    [
+     0.13,
+     0.091,
+     0.05
+    ]
+   ],
+   "drops": {
+    "left": [
+     [
+      0.0,
+      0.045
+     ],
+     [
+      0.0,
+      -0.045
+     ]
+    ],
+    "right": [
+     [
+      0.0,
+      -0.045
+     ],
+     [
+      0.0,
+      0.045
+     ]
+    ]
+   },
+   "clear": 0.006
+  },
+  "shelf-r": {
+   "kind": "interior",
+   "body": "shelf",
+   "site": "shelf-r",
+   "box": [
+    [
+     0,
+     -0.097,
+     0.05
+    ],
+    [
+     0.13,
+     0.091,
+     0.05
+    ]
+   ],
+   "drops": {
+    "left": [
+     [
+      0.0,
+      0.045
+     ],
+     [
+      0.0,
+      -0.045
+     ]
+    ],
+    "right": [
+     [
+      0.0,
+      -0.045
+     ],
+     [
+      0.0,
+      0.045
+     ]
+    ]
+   },
+   "clear": 0.006
+  }
+ },
+ "grasps": {
+  "shelf-h": {
+   "site": "shelf-h",
+   "body": "shelf_lid",
+   "style": "pinch",
+   "close": [
+    1,
+    0,
+    0
+   ],
+   "joint": "shelf_lid",
+   "type": "slide",
+   "travel": 0.43,
+   "open_dir": [
+    0.0,
+    1.0,
+    0.0
+   ]
+  }
+ }
+}

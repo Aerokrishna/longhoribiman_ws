@@ -1,0 +1,315 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\sk}[1]{\texttt{#1}}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{Task and Motion Planning and Scheduling for Bimanual Manipulation:\\
+Review, Open Problems and Proposed Directions}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Reviewed Papers}
+
+Eight multi-arm TAMP and scheduling papers, all with two arms in a shared workspace. Limitations are listed worst
+first.
+
+\subsection{Pan et al., IROS 2021 \cite{pan2021}}
+\textbf{Method}
+\begin{itemize}
+  \item Z3 (SMT) task planner: one action per robot per step.
+  \item Horizon grows until satisfiable $\Rightarrow$ fewest synchronous steps.
+  \item Scheduler tries robot--action permutations, ordered by a distance heuristic.
+  \item RRT-Connect motion planner; motion failures fed back to Z3 as constraints.
+  \item 2 UR5 arms, $\le$ 6 objects; pick, place, stack, handoff; up to 5 robots in simulation.
+\end{itemize}
+\textbf{Limitations}
+\begin{enumerate}
+  \item Deterministic, open-loop; replanning only at planning time.
+  \item Lockstep steps; optimal in step count, not time.
+  \item Geometry = reachability regions $\Rightarrow$ many infeasible symbolic plans; no coupled actions.
+\end{enumerate}
+
+\subsection{Behrens et al., ICRA 2019 \cite{behrens2019}}
+\textbf{Method}
+\begin{itemize}
+  \item Constraint programming (OR-Tools): allocation + order + timed motion in one model.
+  \item Tasks as Ordered Visiting Constraints (actions at known locations).
+  \item Motion on precomputed roadmaps + collision tables.
+  \item Asynchronous arms; makespan in seconds.
+  \item 200 objects in $<$ 3 min, $\approx 1.1\times$ collision-free lower bound.
+\end{itemize}
+\textbf{Limitations}
+\begin{enumerate}
+  \item Task breakdown given by hand; no task planning.
+  \item Static, known cell; offline, open-loop.
+  \item Primitives = reach + dwell; joint carry left to a controller; simulation only.
+\end{enumerate}
+
+\subsection{Chen et al., arXiv 2022 \cite{chen2022}}
+\textbf{Method}
+\begin{itemize}
+  \item Multi-modal roadmaps + precomputed swept-volume collisions.
+  \item MILP (vehicle routing with time windows): task assignment, precedence, grasp/attach collisions.
+  \item Priority-based multi-agent path finding (safe-interval A*): asynchronous timed paths.
+  \item Support task: one arm holds while the other attaches.
+  \item 2--3 arms, $\le$ 23 objects (assembly).
+\end{itemize}
+\textbf{Limitations}
+\begin{enumerate}
+  \item 741--1289 CPU-hours of precompute per structure.
+  \item No backtracking; incomplete path finder; tasks and support needs given.
+  \item One arm per object (no handover, no joint lift); simulation only.
+\end{enumerate}
+
+\subsection{Shome et al., WAFR 2018 / T-ASE 2021 \cite{shome2021}}
+\textbf{Method}
+\begin{itemize}
+  \item Two-arm monotone pick-and-place (each object moved once).
+  \item Optimal MILP and exhaustive search as baselines.
+  \item TOM: matching pairs objects and assigns arms, then TSP orders the pairs.
+  \item Costs from dRRT* dual-arm motion plans; lazy re-solve on failure.
+  \item Two arms $\approx$ 0.5--0.64 of single-arm cost; synchrony costs little.
+\end{itemize}
+\textbf{Limitations}
+\begin{enumerate}
+  \item Monotone pick-and-place only: no buffer, handover, regrasp.
+  \item Strict lockstep; distance proxy, not time.
+  \item Deterministic, open-loop; $O(n^2)$ dual-arm motion queries.
+\end{enumerate}
+
+\subsection{Zhang et al., Autonomous Robots 2023 \cite{zhang2023}}
+\textbf{Method}
+\begin{itemize}
+  \item Binary geometric predicates from motion queries (reach, occlusion, handover).
+  \item MIP: task skeletons moving fewest objects.
+  \item MCTS over skeletons; backward grounding with BiRRT; partial grounding $\Rightarrow$ new MIP calls.
+  \item Handover at predefined points.
+  \item $\le$ 6 robots, 18 objects; real ABB arm + roof bolter.
+\end{itemize}
+\textbf{Limitations}
+\begin{enumerate}
+  \item Monotone, lockstep; robots return home every step.
+  \item Predefined handover points; binary predicates only.
+  \item Full observability, open-loop; execution time ignored.
+\end{enumerate}
+
+\subsection{Gao et al., MODAP, arXiv 2024 \cite{gao2024}}
+\textbf{Method}
+\begin{itemize}
+  \item Heuristic search (MCHS): fewest steps; pick-place, handoff, lazy buffers.
+  \item Actions split into per-arm sub-tasks, run asynchronously.
+  \item cuRobo motion; conflicts solved by joint-goal sampling or one arm yielding.
+  \item Time-optimal path parameterisation (TOPP-RA).
+  \item 2 UR5e, $\le$ 18 objects; 29--44\% faster than baseline (full overlap).
+\end{itemize}
+\textbf{Limitations}
+\begin{enumerate}
+  \item One-way pipeline; task plan ignores motion, minimises steps not time.
+  \item Deterministic, open-loop; no recovery.
+  \item Cubes, overhand grasps, handoff only; $2$--$3\times$ compute; no optimality.
+\end{enumerate}
+
+\subsection{Zhang et al., SDAR, arXiv 2025 \cite{zhang2025}}
+\textbf{Method}
+\begin{itemize}
+  \item Non-monotone two-arm rearrangement.
+  \item Rules on the dependency graph: independent $\to$ chains $\to$ cycles (swap or buffer).
+  \item One step at a time; GPU batch IK (cuRobo) picks a feasible candidate.
+  \item Synchronous dual-arm motion; fallbacks: untangle arms, then one arm at a time.
+  \item 100\% vs 85\% success; $\approx 2.8\times$ shorter execution; $\le$ 18 objects.
+\end{itemize}
+\textbf{Limitations}
+\begin{enumerate}
+  \item Greedy rules; no lookahead, no optimality.
+  \item Strict synchrony per sub-task.
+  \item Deterministic; motion-level fallbacks only; cuboids, no handover; $\approx$ 5\,s/step.
+\end{enumerate}
+
+\subsection{Hatmabadi et al., RAS 2027 \cite{hatmabadi2027}}
+\textbf{Method}
+\begin{itemize}
+  \item Post-plan layer on a sequential PDDLStream plan.
+  \item SAT (Glucose3) interleaves object action groups on a 2-row grid (one row per robot).
+  \item Constraints: handover adjacency, assembly order, one action per robot.
+  \item Proposed overlaps collision-checked; unsafe ones deferred.
+  \item Two Pandas (gripper + suction): pick, place, handover, insert; $-20$ to $-25\%$ execution time.
+\end{itemize}
+\textbf{Limitations}
+\begin{enumerate}
+  \item Roles, handovers, grasps fixed by the sequential plan.
+  \item Deterministic, open-loop; objects at predefined poses.
+  \item First SAT solution, no optimisation; lockstep overlap pairs; two robots only.
+\end{enumerate}
+
+\section{Problems to Solve}
+
+The papers above solve sequencing and assignment well, often optimally. The following problems remain open for
+general bimanual coordination that has to generalise across tasks and recover online.
+
+\paragraph{Coordination.}
+\begin{enumerate}
+  \item \textbf{Interaction-type choice.} For a given scene and goal, when should the arms act independently,
+        hand over, support, move jointly, or have one arm enable the other? This is a decision, not a fixed
+        operator.
+  \item \textbf{Conditional feasibility.} What arm A can do depends on what arm B does at the same time or just
+        before. Feasibility is not a property of one arm.
+  \item \textbf{Temporal coupling.} Which steps need phase synchronisation (simultaneous grasp, lift,
+        release), which need only ordering, and which are free. Timing must be decided before roles are fixed.
+  \item \textbf{Spatial coupling.} Closed-chain constraints during joint manipulation, and holding forces
+        during the other arm's contact. These go beyond collision avoidance.
+  \item \textbf{Exploiting side effects.} Contact with objects not being held (push, brace, catch) used as a
+        deliberate part of the strategy.
+\end{enumerate}
+
+\paragraph{Generalisation.}
+\begin{enumerate}[resume]
+  \item \textbf{Abstraction that transfers.} Which state and action description stays valid across objects,
+        layouts and tasks without re-deriving predicates or regions for each scene?
+  \item \textbf{Feasibility in unseen geometry.} Predicting what is possible without per-scene
+        precomputation or exhaustive motion queries.
+  \item \textbf{Amortisation.} Planning cost per instance must fall with experience, not stay constant.
+\end{enumerate}
+
+\paragraph{Online recovery.}
+\begin{enumerate}[resume]
+  \item \textbf{Detecting deviation.} Separating success, failure and ``not yet done'' in the middle of a
+        skill, and deciding at what granularity to monitor.
+  \item \textbf{Representing failed states.} A slipped grasp, a half-inserted peg, or an object dropped between
+        regions cannot be expressed today.
+  \item \textbf{Response choice.} Retry, switch controller, switch strategy, swap arm roles, or replan from
+        scratch. Each has a different cost and risk.
+  \item \textbf{Keeping progress.} Repairing without undoing completed sub-goals, and without breaking a
+        coupled two-arm action halfway through.
+  \item \textbf{Reaction time versus plan quality.} A recovery decision is needed within the time scale of the
+        disturbance, while the other arm may still be moving.
+  \item \textbf{Opportunism.} Using the new state when it helps (for example, an object dropped closer to the
+        other arm), not just restoring the old plan.
+\end{enumerate}
+
+\paragraph{Evaluation.}
+\begin{enumerate}[resume]
+  \item \textbf{Benchmarks without disturbances.} None of the reviewed papers measures recovery. A fair test
+        needs scripted drops, displacements, removals and unreachable objects.
+  \item \textbf{Metric.} Step count, makespan, distance, success under disturbance and planning latency
+        disagree. Which one defines better coordination?
+\end{enumerate}
+
+\section{Proposed Direction 1: Constraint Programming and Optimisation over Skill Silos}
+
+The idea is to treat each skill-silo instance (Table~1 of the problem statement) as a timed activity and to
+solve arm assignment, strategy choice, ordering and synchronisation in one constraint-programming model
+(CP-SAT), instead of deciding them one after another as in~\cite{pan2021,gao2024,hatmabadi2027}.
+
+\paragraph{Interval model.}
+Every silo instance $k$ is an interval variable $I_k = [s_k, e_k]$ with duration $d_k$, estimated from motion
+or learned. Possible arm assignments are \emph{optional} intervals, of which exactly one is kept. Each arm is a
+resource with a no-overlap constraint, and shared workspace regions can be added as further resources.
+Coupling silos become constraints between the two arms' intervals:
+\begin{itemize}
+  \item \sk{syncMoveTo}, \sk{spatialSync}: start together and end together,
+        $s^L_k = s^R_k$, $e^L_k = e^R_k$;
+  \item \sk{handover}: the giver's and receiver's intervals meet at one shared pose;
+  \item \sk{hold/stabilize}: the hold interval contains the other arm's interval,
+        $s^{h} \le s^{a} \wedge e^{a} \le e^{h}$;
+  \item everything else: only precedence from goals and assembly order.
+\end{itemize}
+Synchronisation is therefore decided step by step, not imposed globally as lockstep.
+
+\paragraph{Alternative strategies.}
+Alternative ways to achieve one sub-goal, such as a direct place, a handover, or a push followed by a place,
+are optional sub-plans with an ``exactly one'' constraint. This is the flexible job shop with alternative
+process plans. Assignment and strategy are then chosen jointly with timing. The objective is makespan plus
+idle time, plus a risk term once controller success models exist.
+
+\paragraph{Spatial parameters.}
+With the silo skeleton fixed, the continuous parameters (grasp, handover pose, place pose) can be optimised
+jointly in the style of logic-geometric programming. For example, the handover pose can be chosen to minimise
+the longer of the two arms' durations. Feasibility (cached inverse kinematics or a learned model) enters as
+constraints. Geometric failures become new constraints in the CP model, as in~\cite{pan2021}.
+
+\paragraph{Long horizons and repair.}
+Large neighbourhood search (LNS) repeatedly releases a small part of the schedule (a few objects, one arm's
+role, one handover) and re-solves it. This improves the plan over time, scales to long assembly sequences, and
+also serves as repair after a failure, starting from the current schedule. For assembly, precedence and the
+need for a hold step can be generated automatically by assembly-by-disassembly and stability checks.
+
+\paragraph{Execution.}
+The schedule is executed as a flexible temporal network, a simple temporal network (STN) dispatched online.
+Synchronisation is enforced only at coupling silos, and other steps start as soon as they are ready.
+Time-optimal path parameterisation and two-arm velocity tuning give the final asynchronous trajectories.
+
+\section{Proposed Direction 2: MCTS, Reinforcement Learning and Expert Iteration in an Abstract Simulator}
+
+\paragraph{Idea.}
+Learn a policy--value network that outputs the next silo, arm(s), object and discretised parameter, and
+improve it with Monte Carlo tree search (MCTS) in the style of AlphaZero. Training uses a fast
+\emph{abstract} simulator, a symbolic state with durations, success probabilities and a feasibility model,
+not the physics simulator.
+
+\paragraph{Decision process.}
+Decisions are event-driven (a semi-Markov decision process): a decision is made whenever an arm becomes free,
+so asynchronous arms are handled naturally. The state is a set of entities (objects, regions, arms, and the
+silo running on each arm with its remaining time). The action is chosen in stages (silo, then arm, then
+object, then parameter), and infeasible choices are masked. The reward is the negative makespan with a
+penalty for failure. Because this is single-agent optimisation with no win/loss signal, returns are
+normalised against the solver's makespan or against the policy's own recent results (ranked reward).
+
+\paragraph{Learning loop (expert iteration).}
+\begin{enumerate}
+  \item \textbf{Warm start.} Imitate optimal plans from the Z3 or CP-SAT planner, rather than learning from
+        scratch.
+  \item \textbf{Search.} Run MCTS guided by the network. Gumbel AlphaZero is efficient at small simulation
+        budgets, and chance nodes (as in Stochastic MuZero) represent skill success, failure and duration
+        noise.
+  \item \textbf{Distil.} Train the policy towards the search's visit distribution and the value towards the
+        observed return.
+  \item \textbf{Repeat,} with a curriculum over object count and task family.
+\end{enumerate}
+
+\paragraph{How it could learn.}
+Imitation gives the network allocation and synchronisation patterns that are already optimal in the
+deterministic case. Search then finds better choices where the solver's assumptions break: under stochastic
+outcomes, where a slower but safer route can beat a faster but riskier handover, and where costs come from
+learned feasibility. The value head learns the expected remaining makespan of a partial schedule, which makes
+search tractable over long horizons. A transformer or graph network over entities lets one policy handle
+different numbers of objects. The trained network then decides in milliseconds, which online recovery needs.
+
+\paragraph{Where it should and should not help.}
+For deterministic, in-vocabulary allocation, the solver is already optimal; our own tests showed no gain from
+MCTS guided by Z3 there. The learned planner should be judged against Z3 with event-based replanning on
+stochastic, held-out and larger instances, on expected makespan, success rate and decision time.
+
+\begin{thebibliography}{9}
+\bibitem{pan2021} T.~Pan, A.~M.~Wells, R.~Shome, L.~E.~Kavraki. A general task and motion planning framework
+  for multiple manipulators. \emph{IROS}, 2021.
+\bibitem{behrens2019} J.~K.~Behrens, R.~Lange, M.~Mansouri. A constraint programming approach to simultaneous
+  task allocation and motion scheduling for industrial dual-arm manipulation tasks. \emph{ICRA}, 2019.
+\bibitem{chen2022} J.~Chen, J.~Li, Y.~Huang, C.~Garrett, D.~Sun, C.~Fan, A.~Hofmann, C.~Mueller, S.~Koenig,
+  B.~C.~Williams. Cooperative task and motion planning for multi-arm assembly systems. arXiv:2203.02475, 2022.
+\bibitem{shome2021} R.~Shome, K.~Solovey, J.~Yu, K.~Bekris, D.~Halperin. Fast, high-quality dual-arm
+  rearrangement in synchronous, monotone tabletop setups. \emph{WAFR} 2018; \emph{IEEE T-ASE}, 2021.
+\bibitem{zhang2023} Z.~Zhang et al. Multi-robot geometric task-and-motion planning for collaborative
+  manipulation tasks. \emph{Autonomous Robots} 47, 2023.
+\bibitem{gao2024} K.~Gao, Z.~Ye, D.~Zhang, B.~Huang, J.~Yu. Toward holistic planning and control optimization
+  for dual-arm rearrangement. arXiv:2404.06758, 2024.
+\bibitem{zhang2025} D.~Zhang, B.~Huang, J.~Yu. High-performance dual-arm task and motion planning for tabletop
+  rearrangement. arXiv:2512.08206, 2025.
+\bibitem{hatmabadi2027} M.~R.~Hatmabadi, G.~Liu, M.~Omer, H.~Firouzipouyaei, A.~Nowé, B.~Vanderborght.
+  Parallelizing task and motion planning in heterogeneous dual-robot systems using satisfiability solver.
+  \emph{Robotics and Autonomous Systems} 207, 2027.
+\end{thebibliography}
+
+\end{document}

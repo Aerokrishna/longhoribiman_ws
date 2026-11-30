@@ -1,0 +1,3 @@
+tray-drawer-0              items  3  atoms   65  actions   219  T*  12     2.3 s  kept
+tray-drawer-1              items  3  atoms   64  actions   197  T*  15     2.5 s  kept
+tray-drawer-2              items  3  atoms   65  actions   219  T*  16     7.3 s  kept

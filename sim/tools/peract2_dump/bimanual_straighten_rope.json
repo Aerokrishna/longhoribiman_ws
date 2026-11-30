@@ -1,0 +1,2409 @@
+{
+ "task": "bimanual_straighten_rope",
+ "objects": [
+  {
+   "handle": 125,
+   "alias": "/bimanual_straighten_rope",
+   "name": "bimanual_straighten_rope",
+   "type": "dummy",
+   "parent": -1,
+   "pose": [
+    0.25,
+    0.0,
+    0.7519998550415039,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 126,
+   "alias": "/bimanual_straighten_rope/tail",
+   "name": "tail",
+   "type": "shape",
+   "parent": 125,
+   "pose": [
+    0.20254766941070557,
+    0.08262859284877777,
+    0.7543802857398987,
+    0.0,
+    0.7071159006385467,
+    0.0,
+    0.7070976616169348
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.001570796244777739,
+   "inertia": [
+    6.217734668968662e-08,
+    0.0,
+    0.0,
+    0.0,
+    6.217734668968662e-08,
+    0.0,
+    0.0,
+    0.0,
+    1.9634952563701103e-08
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 126,
+     "alias": "/bimanual_straighten_rope/tail",
+     "pose": [
+      0.20254766941070557,
+      0.08262859284877777,
+      0.7543802857398987,
+      0.0,
+      0.7071159006385467,
+      0.0,
+      0.7070976616169348
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.25,
+      0.25
+     ],
+     "mesh": "m0",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 165,
+   "alias": "/bimanual_straighten_rope/success_tail",
+   "name": "success_tail",
+   "type": "proximity_sensor",
+   "parent": 125,
+   "pose": [
+    0.12299990653991699,
+    0.09499994665384293,
+    0.7699999809265137,
+    -0.7071067811865462,
+    0.7071067811865462,
+    -3.7658765175896445e-13,
+    -6.181686569236653e-08
+   ],
+   "bbox": [
+    -0.004999999888241291,
+    -0.004999999888241291,
+    -0.004999999888241291,
+    0.004999999888241291,
+    0.004999999888241291,
+    0.004999999888241291
+   ]
+  },
+  {
+   "handle": 168,
+   "alias": "/bimanual_straighten_rope/success_head",
+   "name": "success_head",
+   "type": "proximity_sensor",
+   "parent": 125,
+   "pose": [
+    0.12299990653991699,
+    -0.29300013184547424,
+    0.7699999809265137,
+    0.7071067811865456,
+    -0.7071067811865456,
+    5.3385075881792266e-08,
+    5.3385075881792266e-08
+   ],
+   "bbox": [
+    -0.004999999888241291,
+    -0.004999999888241291,
+    -0.004999999888241291,
+    0.004999999888241291,
+    0.004999999888241291,
+    0.004999999888241291
+   ]
+  },
+  {
+   "handle": 127,
+   "alias": "/bimanual_straighten_rope/tail/Joint16",
+   "name": "Joint16",
+   "type": "joint",
+   "parent": 126,
+   "pose": [
+    0.19129776954717634,
+    0.08262859284877777,
+    0.7543804567090832,
+    0.0,
+    0.7071159006385467,
+    0.0,
+    0.7070976616169348
+   ],
+   "joint_type": 12,
+   "cyclic": true,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "position": 0.0,
+   "mode": 5,
+   "dyn_ctrl": 0,
+   "dyn_ctrl_spherical": true,
+   "spherical_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 163,
+   "alias": "/bimanual_straighten_rope/tail/waypoint0",
+   "name": "waypoint0",
+   "type": "dummy",
+   "parent": 126,
+   "pose": [
+    0.20300263171038987,
+    0.08199992775917048,
+    0.7850002529195697,
+    0.0,
+    0.9999999999999964,
+    0.0,
+    -8.429369857676505e-08
+   ]
+  },
+  {
+   "handle": 166,
+   "alias": "/bimanual_straighten_rope/success_tail/head_target",
+   "name": "head_target",
+   "type": "shape",
+   "parent": 165,
+   "pose": [
+    0.12299617222558339,
+    -0.29299863585224806,
+    0.7520015578917996,
+    4.371196766469244e-08,
+    4.37108522711296e-08,
+    8.429368753004596e-08,
+    -0.9999999999999947
+   ],
+   "static": true,
+   "respondable": false,
+   "respondable_mask": 65535,
+   "mass": 0.005000000819563866,
+   "inertia": [
+    2.0833338707841012e-06,
+    0.0,
+    0.0,
+    0.0,
+    4.1666677415682024e-06,
+    0.0,
+    0.0,
+    0.0,
+    4.1666677415682024e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 166,
+     "alias": "/bimanual_straighten_rope/success_tail/head_target",
+     "pose": [
+      0.12299617222558339,
+      -0.29299863585224806,
+      0.7520015578917996,
+      4.371196766469244e-08,
+      4.37108522711296e-08,
+      8.429368753004596e-08,
+      -0.9999999999999947
+     ],
+     "pure": true,
+     "convex": false,
+     "primitive": 1,
+     "dims": [
+      0.10000000149011612,
+      0.05000000074505806,
+      9.999999747378752e-05,
+      0.0
+     ],
+     "rgb": [
+      0.20000000298023224,
+      0.5,
+      0.20000000298023224
+     ],
+     "mesh": "m2",
+     "bbox": [
+      -0.05000000074505806,
+      -0.02500000037252903,
+      -0.0,
+      0.05000000074505806,
+      0.02500000037252903,
+      0.0
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 169,
+   "alias": "/bimanual_straighten_rope/success_head/head_tail",
+   "name": "head_tail",
+   "type": "shape",
+   "parent": 168,
+   "pose": [
+    0.12299989163875577,
+    0.09499999609020238,
+    0.7520014057805242,
+    -1.3234889800848443e-23,
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "static": true,
+   "respondable": false,
+   "respondable_mask": 65535,
+   "mass": 0.005000000819563866,
+   "inertia": [
+    2.0833338707841012e-06,
+    0.0,
+    0.0,
+    0.0,
+    4.1666677415682024e-06,
+    0.0,
+    0.0,
+    0.0,
+    4.1666677415682024e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 169,
+     "alias": "/bimanual_straighten_rope/success_head/head_tail",
+     "pose": [
+      0.12299989163875577,
+      0.09499999609020238,
+      0.7520014057805242,
+      -1.3234889800848443e-23,
+      0.0,
+      0.0,
+      -1.0
+     ],
+     "pure": true,
+     "convex": false,
+     "primitive": 1,
+     "dims": [
+      0.10000000149011612,
+      0.05000000074505806,
+      9.999999747378752e-05,
+      0.0
+     ],
+     "rgb": [
+      0.20000000298023224,
+      0.699999988079071,
+      0.20000000298023224
+     ],
+     "mesh": "m4",
+     "bbox": [
+      -0.05000000074505806,
+      -0.02500000037252903,
+      -0.0,
+      0.05000000074505806,
+      0.02500000037252903,
+      0.0
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 128,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16",
+   "name": "Cylinder16",
+   "type": "shape",
+   "parent": 127,
+   "pose": [
+    0.18004626028444184,
+    0.08062861859798431,
+    0.7543777666968301,
+    -0.09229478154237085,
+    0.7010664504862074,
+    0.09229719813717664,
+    0.7010483096896697
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.025132739916443825,
+   "inertia": [
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.513273928153741e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 128,
+     "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16",
+     "pose": [
+      0.18004626028444184,
+      0.08062861859798431,
+      0.7543777666968301,
+      -0.09229478154237085,
+      0.7010664504862074,
+      0.09229719813717664,
+      0.7010483096896697
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.25,
+      0.25
+     ],
+     "mesh": "m6",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 164,
+   "alias": "/bimanual_straighten_rope/tail/waypoint0/waypoint1",
+   "name": "waypoint1",
+   "type": "dummy",
+   "parent": 163,
+   "pose": [
+    0.2030000333449493,
+    0.08199992775917048,
+    0.752000200944757,
+    0.0,
+    0.9999999999999964,
+    0.0,
+    -8.429369857676505e-08
+   ]
+  },
+  {
+   "handle": 167,
+   "alias": "/bimanual_straighten_rope/success_tail/head_target/waypoint5",
+   "name": "waypoint5",
+   "type": "dummy",
+   "parent": 166,
+   "pose": [
+    0.11899994639794001,
+    -0.3080001109022419,
+    0.753000115467853,
+    0.7071071686161209,
+    0.7071063937567608,
+    -3.090780366046482e-08,
+    -3.0908638069835166e-08
+   ]
+  },
+  {
+   "handle": 170,
+   "alias": "/bimanual_straighten_rope/success_head/head_tail/waypoint2",
+   "name": "waypoint2",
+   "type": "dummy",
+   "parent": 169,
+   "pose": [
+    0.14300002902746198,
+    0.09699997034099583,
+    0.7520002136876287,
+    -0.7071067811865464,
+    0.7071067811865464,
+    4.214685206360741e-08,
+    -4.214589283097856e-08
+   ]
+  },
+  {
+   "handle": 129,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15",
+   "name": "Joint15",
+   "type": "joint",
+   "parent": 128,
+   "pose": [
+    0.16917957630515057,
+    0.07771689945480945,
+    0.7543780482815047,
+    -0.09229478154237085,
+    0.7010664504862074,
+    0.09229719813717664,
+    0.7010483096896697
+   ],
+   "joint_type": 12,
+   "cyclic": true,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "position": 0.0,
+   "mode": 5,
+   "dyn_ctrl": 0,
+   "dyn_ctrl_spherical": true,
+   "spherical_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 130,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15",
+   "name": "Cylinder15",
+   "type": "shape",
+   "parent": 129,
+   "pose": [
+    0.15882706972535182,
+    0.07287242686092545,
+    0.7543747397495498,
+    -0.1830103726080053,
+    0.6830215500639204,
+    0.18301516444897897,
+    0.6830038178867464
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.025132739916443825,
+   "inertia": [
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.513273928153741e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 130,
+     "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15",
+     "pose": [
+      0.15882706972535182,
+      0.07287242686092545,
+      0.7543747397495498,
+      -0.1830103726080053,
+      0.6830215500639204,
+      0.18301516444897897,
+      0.6830038178867464
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.25,
+      0.25
+     ],
+     "mesh": "m8",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 131,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14",
+   "name": "Joint14",
+   "type": "joint",
+   "parent": 130,
+   "pose": [
+    0.1490842679405608,
+    0.06724741641898345,
+    0.7543749929760061,
+    -0.1830103726080053,
+    0.6830215500639204,
+    0.18301516444897897,
+    0.6830038178867464
+   ],
+   "joint_type": 12,
+   "cyclic": true,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "position": 0.0,
+   "mode": 5,
+   "dyn_ctrl": 0,
+   "dyn_ctrl_spherical": true,
+   "spherical_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 132,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14",
+   "name": "Cylinder14",
+   "type": "shape",
+   "parent": 131,
+   "pose": [
+    0.14084676866466428,
+    0.059027335597662565,
+    0.7543691268290126,
+    -0.281954505743738,
+    0.6484680446602111,
+    0.28196172489887583,
+    0.6484507980081585
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.025132739916443825,
+   "inertia": [
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.513273928153741e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 132,
+     "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14",
+     "pose": [
+      0.14084676866466428,
+      0.059027335597662565,
+      0.7543691268290126,
+      -0.281954505743738,
+      0.6484680446602111,
+      0.28196172489887583,
+      0.6484507980081585
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.25,
+      0.25
+     ],
+     "mesh": "m10",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 133,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13",
+   "name": "Joint13",
+   "type": "joint",
+   "parent": 132,
+   "pose": [
+    0.13317427186435635,
+    0.050799594597818375,
+    0.7543693331186141,
+    -0.281954505743738,
+    0.6484680446602111,
+    0.28196172489887583,
+    0.6484507980081585
+   ],
+   "joint_type": 12,
+   "cyclic": true,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "position": 0.0,
+   "mode": 5,
+   "dyn_ctrl": 0,
+   "dyn_ctrl_spherical": true,
+   "spherical_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 134,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13",
+   "name": "Cylinder13",
+   "type": "shape",
+   "parent": 133,
+   "pose": [
+    0.12696448449960465,
+    0.04120789519984886,
+    0.7543668781736186,
+    -0.3694574690672354,
+    0.6029157095299214,
+    0.3694670105295771,
+    0.602899621730518
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.025132739916443825,
+   "inertia": [
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.513273928153741e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 134,
+     "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13",
+     "pose": [
+      0.12696448449960465,
+      0.04120789519984886,
+      0.7543668781736186,
+      -0.3694574690672354,
+      0.6029157095299214,
+      0.3694670105295771,
+      0.602899621730518
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.25,
+      0.25
+     ],
+     "mesh": "m12",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 135,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12",
+   "name": "Joint12",
+   "type": "joint",
+   "parent": 134,
+   "pose": [
+    0.12185708041695542,
+    0.03118405598171898,
+    0.7543670175479519,
+    -0.3694574690672354,
+    0.6029157095299214,
+    0.3694670105295771,
+    0.602899621730518
+   ],
+   "joint_type": 12,
+   "cyclic": true,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "position": 0.0,
+   "mode": 5,
+   "dyn_ctrl": 0,
+   "dyn_ctrl_spherical": true,
+   "spherical_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 136,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12",
+   "name": "Cylinder12",
+   "type": "shape",
+   "parent": 135,
+   "pose": [
+    0.11942324350014236,
+    0.019799337120805456,
+    0.7543623179035633,
+    -0.4685371003555078,
+    0.5295988164676079,
+    0.4685492049557892,
+    0.529584480250186
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.025132739916443825,
+   "inertia": [
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.513273928153741e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 136,
+     "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12",
+     "pose": [
+      0.11942324350014236,
+      0.019799337120805456,
+      0.7543623179035633,
+      -0.4685371003555078,
+      0.5295988164676079,
+      0.4685492049557892,
+      0.529584480250186
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.25,
+      0.25
+     ],
+     "mesh": "m14",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 137,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11",
+   "name": "Joint11",
+   "type": "joint",
+   "parent": 136,
+   "pose": [
+    0.11805221090165438,
+    0.008633174003342799,
+    0.7543623615754704,
+    -0.4685371003555078,
+    0.5295988164676079,
+    0.4685492049557892,
+    0.529584480250186
+   ],
+   "joint_type": 12,
+   "cyclic": true,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "position": 0.0,
+   "mode": 5,
+   "dyn_ctrl": 0,
+   "dyn_ctrl_spherical": true,
+   "spherical_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 138,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11",
+   "name": "Cylinder11",
+   "type": "shape",
+   "parent": 137,
+   "pose": [
+    0.11965904515321996,
+    -0.002896673238602619,
+    0.7543585113235811,
+    -0.5533804514213662,
+    0.44019031155434174,
+    0.5533947513669805,
+    0.44017816251814934
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.025132739916443825,
+   "inertia": [
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.513273928153741e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 138,
+     "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11",
+     "pose": [
+      0.11965904515321996,
+      -0.002896673238602619,
+      0.7543585113235811,
+      -0.5533804514213662,
+      0.44019031155434174,
+      0.5533947513669805,
+      0.44017816251814934
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.25,
+      0.25
+     ],
+     "mesh": "m16",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 139,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10",
+   "name": "Joint10",
+   "type": "joint",
+   "parent": 138,
+   "pose": [
+    0.12218975100650264,
+    -0.013858354543707506,
+    0.7543584540510511,
+    -0.5533804514213662,
+    0.44019031155434174,
+    0.5533947513669805,
+    0.44017816251814934
+   ],
+   "joint_type": 12,
+   "cyclic": true,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "position": 0.0,
+   "mode": 5,
+   "dyn_ctrl": 0,
+   "dyn_ctrl_spherical": true,
+   "spherical_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 140,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10",
+   "name": "Cylinder10",
+   "type": "shape",
+   "parent": 139,
+   "pose": [
+    0.12764282633299914,
+    -0.024141345962899595,
+    0.7543583182349527,
+    -0.621409466907536,
+    0.33740689289406317,
+    0.6214256616750488,
+    0.3373974067431375
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.025132739916443825,
+   "inertia": [
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.513273928153741e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 140,
+     "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10",
+     "pose": [
+      0.12764282633299914,
+      -0.024141345962899595,
+      0.7543583182349527,
+      -0.621409466907536,
+      0.33740689289406317,
+      0.6214256616750488,
+      0.3373974067431375
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.25,
+      0.25
+     ],
+     "mesh": "m18",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 141,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9",
+   "name": "Joint9",
+   "type": "joint",
+   "parent": 140,
+   "pose": [
+    0.1337700262717902,
+    -0.033576405583282475,
+    0.7543581642692498,
+    -0.621409466907536,
+    0.33740689289406317,
+    0.6214256616750488,
+    0.3373974067431375
+   ],
+   "joint_type": 12,
+   "cyclic": true,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "position": 0.0,
+   "mode": 5,
+   "dyn_ctrl": 0,
+   "dyn_ctrl_spherical": true,
+   "spherical_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 142,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9",
+   "name": "Cylinder9",
+   "type": "shape",
+   "parent": 141,
+   "pose": [
+    0.14157451409241137,
+    -0.04192215029831083,
+    0.7543579048107373,
+    -0.6601324507384778,
+    0.253408002152927,
+    0.6601497114838888,
+    0.2534006518433051
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.025132739916443825,
+   "inertia": [
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.513273928153741e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 142,
+     "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9",
+     "pose": [
+      0.14157451409241137,
+      -0.04192215029831083,
+      0.7543579048107373,
+      -0.6601324507384778,
+      0.253408002152927,
+      0.6601497114838888,
+      0.2534006518433051
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.25,
+      0.25
+     ],
+     "mesh": "m20",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 143,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8",
+   "name": "Joint8",
+   "type": "joint",
+   "parent": 142,
+   "pose": [
+    0.14993490861128284,
+    -0.04944988120455537,
+    0.7543576907955415,
+    -0.6601324507384778,
+    0.253408002152927,
+    0.6601497114838888,
+    0.2534006518433051
+   ],
+   "joint_type": 12,
+   "cyclic": true,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "position": 0.0,
+   "mode": 5,
+   "dyn_ctrl": 0,
+   "dyn_ctrl_spherical": true,
+   "spherical_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 144,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8",
+   "name": "Cylinder8",
+   "type": "shape",
+   "parent": 143,
+   "pose": [
+    0.15829528252226976,
+    -0.05697759045927577,
+    0.7543574758738689,
+    -0.6601324507384778,
+    0.253408002152927,
+    0.6601497114838888,
+    0.2534006518433051
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.025132739916443825,
+   "inertia": [
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.513273928153741e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 144,
+     "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8",
+     "pose": [
+      0.15829528252226976,
+      -0.05697759045927577,
+      0.7543574758738689,
+      -0.6601324507384778,
+      0.253408002152927,
+      0.6601497114838888,
+      0.2534006518433051
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.25,
+      0.25
+     ],
+     "mesh": "m22",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 145,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7",
+   "name": "Joint7",
+   "type": "joint",
+   "parent": 144,
+   "pose": [
+    0.16665567704114123,
+    -0.06450532136552031,
+    0.7543572618586731,
+    -0.6601324507384778,
+    0.253408002152927,
+    0.6601497114838888,
+    0.2534006518433051
+   ],
+   "joint_type": 12,
+   "cyclic": true,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "position": 0.0,
+   "mode": 5,
+   "dyn_ctrl": 0,
+   "dyn_ctrl_spherical": true,
+   "spherical_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 146,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7",
+   "name": "Cylinder7",
+   "type": "shape",
+   "parent": 145,
+   "pose": [
+    0.17367680992602313,
+    -0.07351840494231973,
+    0.7543570843203702,
+    -0.6214094613494912,
+    0.3374068907605892,
+    0.6214256672329478,
+    0.337397408876673
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.025132739916443825,
+   "inertia": [
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.513273928153741e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 146,
+     "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7",
+     "pose": [
+      0.17367680992602313,
+      -0.07351840494231973,
+      0.7543570843203702,
+      -0.6214094613494912,
+      0.3374068907605892,
+      0.6214256672329478,
+      0.337397408876673
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.25,
+      0.25
+     ],
+     "mesh": "m24",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 147,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6",
+   "name": "Joint6",
+   "type": "joint",
+   "parent": 146,
+   "pose": [
+    0.1798040098648092,
+    -0.08295346456270283,
+    0.7543569301668519,
+    -0.6214094613494912,
+    0.3374068907605892,
+    0.6214256672329478,
+    0.337397408876673
+   ],
+   "joint_type": 12,
+   "cyclic": true,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "position": 0.0,
+   "mode": 5,
+   "dyn_ctrl": 0,
+   "dyn_ctrl_spherical": true,
+   "spherical_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 148,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6",
+   "name": "Cylinder6",
+   "type": "shape",
+   "parent": 147,
+   "pose": [
+    0.18341437134362876,
+    -0.09402109529500832,
+    0.7543537442997632,
+    -0.5533804397193184,
+    0.4401904549782743,
+    0.5533945989282579,
+    0.4401782254486317
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.025132739916443825,
+   "inertia": [
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.513273928153741e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 148,
+     "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6",
+     "pose": [
+      0.18341437134362876,
+      -0.09402109529500832,
+      0.7543537442997632,
+      -0.5533804397193184,
+      0.4401904549782743,
+      0.5533945989282579,
+      0.4401782254486317
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.25,
+      0.25
+     ],
+     "mesh": "m26",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 149,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5",
+   "name": "Joint5",
+   "type": "joint",
+   "parent": 148,
+   "pose": [
+    0.18594507310942068,
+    -0.104982777543798,
+    0.7543536895768542,
+    -0.5533804397193184,
+    0.4401904549782743,
+    0.5533945989282579,
+    0.4401782254486317
+   ],
+   "joint_type": 12,
+   "cyclic": true,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "position": 0.0,
+   "mode": 5,
+   "dyn_ctrl": 0,
+   "dyn_ctrl_spherical": true,
+   "spherical_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 150,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5",
+   "name": "Cylinder5",
+   "type": "shape",
+   "parent": 149,
+   "pose": [
+    0.18555132231558238,
+    -0.11661292426268124,
+    0.7543537124310824,
+    -0.46853721276054017,
+    0.5295990385091627,
+    0.4685488950740346,
+    0.5295844329223208
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.025132739916443825,
+   "inertia": [
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.513273928153741e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 150,
+     "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5",
+     "pose": [
+      0.18555132231558238,
+      -0.11661292426268124,
+      0.7543537124310824,
+      -0.46853721276054017,
+      0.5295990385091627,
+      0.4685488950740346,
+      0.5295844329223208
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.25,
+      0.25
+     ],
+     "mesh": "m28",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 151,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4",
+   "name": "Joint4",
+   "type": "joint",
+   "parent": 150,
+   "pose": [
+    0.18418028736948802,
+    -0.12777907207879435,
+    0.7543537637645856,
+    -0.46853721276054017,
+    0.5295990385091627,
+    0.4685488950740346,
+    0.5295844329223208
+   ],
+   "joint_type": 12,
+   "cyclic": true,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "position": 0.0,
+   "mode": 5,
+   "dyn_ctrl": 0,
+   "dyn_ctrl_spherical": true,
+   "spherical_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 152,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4",
+   "name": "Cylinder4",
+   "type": "shape",
+   "parent": 151,
+   "pose": [
+    0.17983151735156852,
+    -0.1385807251198059,
+    0.754353892829823,
+    -0.36945770216397383,
+    0.60291600344247,
+    0.3694665526204023,
+    0.6028994655823404
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.025132739916443825,
+   "inertia": [
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.513273928153741e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 152,
+     "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4",
+     "pose": [
+      0.17983151735156852,
+      -0.1385807251198059,
+      0.754353892829823,
+      -0.36945770216397383,
+      0.60291600344247,
+      0.3694665526204023,
+      0.6028994655823404
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.25,
+      0.25
+     ],
+     "mesh": "m30",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 153,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3",
+   "name": "Joint3",
+   "type": "joint",
+   "parent": 152,
+   "pose": [
+    0.1747241196788805,
+    -0.1486045425178542,
+    0.7543540440534515,
+    -0.36945770216397383,
+    0.60291600344247,
+    0.3694665526204023,
+    0.6028994655823404
+   ],
+   "joint_type": 12,
+   "cyclic": true,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "position": 0.0,
+   "mode": 5,
+   "dyn_ctrl": 0,
+   "dyn_ctrl_spherical": true,
+   "spherical_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 154,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3",
+   "name": "Cylinder3",
+   "type": "shape",
+   "parent": 153,
+   "pose": [
+    0.16694420195712456,
+    -0.1572654956597633,
+    0.7543542634857182,
+    -0.2591523924271801,
+    0.6579136481574375,
+    0.25915814210957155,
+    0.65789568051915
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.025132739916443825,
+   "inertia": [
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.513273928153741e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 154,
+     "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3",
+     "pose": [
+      0.16694420195712456,
+      -0.1572654956597633,
+      0.7543542634857182,
+      -0.2591523924271801,
+      0.6579136481574375,
+      0.25915814210957155,
+      0.65789568051915
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.25,
+      0.25
+     ],
+     "mesh": "m32",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 155,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2",
+   "name": "Joint2",
+   "type": "joint",
+   "parent": 154,
+   "pose": [
+    0.1587164689386206,
+    -0.1649379682443505,
+    0.7543544963851538,
+    -0.2591523924271801,
+    0.6579136481574375,
+    0.25915814210957155,
+    0.65789568051915
+   ],
+   "joint_type": 12,
+   "cyclic": true,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "position": 0.0,
+   "mode": 5,
+   "dyn_ctrl": 0,
+   "dyn_ctrl_spherical": true,
+   "spherical_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 156,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2",
+   "name": "Cylinder2",
+   "type": "shape",
+   "parent": 155,
+   "pose": [
+    0.14776645115837078,
+    -0.16967981510174396,
+    0.7543444845797229,
+    -0.11061479069331026,
+    0.6984108536668463,
+    0.11061628129773642,
+    0.6983914989975769
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.025132739916443825,
+   "inertia": [
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.513273928153741e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 156,
+     "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2",
+     "pose": [
+      0.14776645115837078,
+      -0.16967981510174396,
+      0.7543444845797229,
+      -0.11061479069331026,
+      0.6984108536668463,
+      0.11061628129773642,
+      0.6983914989975769
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.25,
+      0.25
+     ],
+     "mesh": "m34",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 157,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1",
+   "name": "Joint1",
+   "type": "joint",
+   "parent": 156,
+   "pose": [
+    0.1370670647810618,
+    -0.1731562439155971,
+    0.754344785463039,
+    -0.11061479069331026,
+    0.6984108536668463,
+    0.11061628129773642,
+    0.6983914989975769
+   ],
+   "joint_type": 12,
+   "cyclic": true,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "position": 0.0,
+   "mode": 5,
+   "dyn_ctrl": 0,
+   "dyn_ctrl_spherical": true,
+   "spherical_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 158,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1/Cylinder1",
+   "name": "Cylinder1",
+   "type": "shape",
+   "parent": 157,
+   "pose": [
+    0.12514479315631144,
+    -0.17282428137995945,
+    0.7543451109787919,
+    0.0431668618329969,
+    0.70579776927336,
+    -0.04316970097340153,
+    0.7057779451400469
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.025132739916443825,
+   "inertia": [
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.513273928153741e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 158,
+     "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1/Cylinder1",
+     "pose": [
+      0.12514479315631144,
+      -0.17282428137995945,
+      0.7543451109787919,
+      0.0431668618329969,
+      0.70579776927336,
+      -0.04316970097340153,
+      0.7057779451400469
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.25,
+      0.25
+     ],
+     "mesh": "m36",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 159,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1/Cylinder1/Joint0",
+   "name": "Joint0",
+   "type": "joint",
+   "parent": 158,
+   "pose": [
+    0.11397865777566007,
+    -0.1714532368936002,
+    0.7543454234862069,
+    0.0431668618329969,
+    0.70579776927336,
+    -0.04316970097340153,
+    0.7057779451400469
+   ],
+   "joint_type": 12,
+   "cyclic": true,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "position": 0.0,
+   "mode": 5,
+   "dyn_ctrl": 0,
+   "dyn_ctrl_spherical": true,
+   "spherical_quat": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 160,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1/Cylinder1/Joint0/head",
+   "name": "head",
+   "type": "shape",
+   "parent": 159,
+   "pose": [
+    0.10330495310465994,
+    -0.1661126990706532,
+    0.7543457125251865,
+    0.1650681908633953,
+    0.6875788437191739,
+    -0.16507442405753084,
+    0.6875596414544445
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.025132739916443825,
+   "inertia": [
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    7.958700376279888e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.513273928153741e-06
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 160,
+     "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1/Cylinder1/Joint0/head",
+     "pose": [
+      0.10330495310465994,
+      -0.1661126990706532,
+      0.7543457125251865,
+      0.1650681908633953,
+      0.6875788437191739,
+      -0.16507442405753084,
+      0.6875596414544445
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.009999999776482582,
+      0.009999999776482582,
+      0.019999999552965164,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "mesh": "m38",
+     "bbox": [
+      -0.005000000819563866,
+      -0.005000000819563866,
+      -0.010000049602240324,
+      0.005000000819563866,
+      0.005000000819563866,
+      0.010000049602240324
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 161,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1/Cylinder1/Joint0/head/waypoint4",
+   "name": "waypoint4",
+   "type": "dummy",
+   "parent": 160,
+   "pose": [
+    0.10100000755709813,
+    -0.1639999985246229,
+    0.7530005561881996,
+    0.9762959905477515,
+    -0.21643968869016988,
+    -2.1672424826979503e-07,
+    2.0045569669446811e-07
+   ]
+  },
+  {
+   "handle": 162,
+   "alias": "/bimanual_straighten_rope/tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1/Cylinder1/Joint0/head/waypoint3",
+   "name": "waypoint3",
+   "type": "dummy",
+   "parent": 160,
+   "pose": [
+    0.1010003669199789,
+    -0.16399993011901237,
+    0.8120005714606545,
+    0.9762959911178053,
+    -0.21643968611882436,
+    -2.167242597606034e-07,
+    2.0045566095916456e-07
+   ]
+  }
+ ]
+}

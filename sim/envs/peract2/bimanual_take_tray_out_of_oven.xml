@@ -1,0 +1,242 @@
+<mujoco model="bimanual_take_tray_out_of_oven">
+  <!-- PerAct^2 / bimanual RLBench task 'bimanual_take_tray_out_of_oven', converted from CoppeliaSim by sim/tools/import_peract2.py.
+       World frame = RLBench's; the dual Panda in RLBench's layout. -->
+  <compiler autolimits="true" angle="radian" meshdir="../../assets" texturedir="../../assets" balanceinertia="true"/>
+  <include file="../../assets/robots/franka_panda/dual_panda_peract2.xml"/>
+  <option timestep="0.002" impratio="10" integrator="implicitfast" noslip_iterations="3">
+    <flag multiccd="enable"/>
+  </option>
+  <size memory="50M"/>
+  <visual>
+    <global azimuth="180" elevation="-25"/>
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.6 0.6 0.6" specular="0 0 0"/>
+  </visual>
+  <statistic extent="1.8" center="0.3 0 1"/>
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture name="groundplane" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" mark="edge"
+             markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texrepeat="5 5" texuniform="true" reflectance="0.2"/>
+    <mesh name="arena/mesh_ed4410df04" file="props/peract2/arena/ed4410df04.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_5c6104b115" file="props/peract2/bimanual_take_tray_out_of_oven/5c6104b115.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_8ec3b5af34" file="props/peract2/bimanual_take_tray_out_of_oven/8ec3b5af34.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_e0990cb431" file="props/peract2/bimanual_take_tray_out_of_oven/e0990cb431.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_86c141d24e" file="props/peract2/bimanual_take_tray_out_of_oven/86c141d24e.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_d6de5ce51a" file="props/peract2/bimanual_take_tray_out_of_oven/d6de5ce51a.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_9af5536d2e" file="props/peract2/bimanual_take_tray_out_of_oven/9af5536d2e.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_1058cfc87d" file="props/peract2/bimanual_take_tray_out_of_oven/1058cfc87d.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_e0ed7989a8" file="props/peract2/bimanual_take_tray_out_of_oven/e0ed7989a8.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_843b8b7703" file="props/peract2/bimanual_take_tray_out_of_oven/843b8b7703.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_be42759dfe" file="props/peract2/bimanual_take_tray_out_of_oven/be42759dfe.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_bb420a1715" file="props/peract2/bimanual_take_tray_out_of_oven/bb420a1715.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_c9a2e848c2" file="props/peract2/bimanual_take_tray_out_of_oven/c9a2e848c2.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_df1ed501cc" file="props/peract2/bimanual_take_tray_out_of_oven/df1ed501cc.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_dd985f297d" file="props/peract2/bimanual_take_tray_out_of_oven/dd985f297d.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_8968b64648" file="props/peract2/bimanual_take_tray_out_of_oven/8968b64648.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_22b38eb1d7" file="props/peract2/bimanual_take_tray_out_of_oven/22b38eb1d7.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_cda4b73da2" file="props/peract2/bimanual_take_tray_out_of_oven/cda4b73da2.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_4c3965e710" file="props/peract2/bimanual_take_tray_out_of_oven/4c3965e710.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_999a1bef46" file="props/peract2/bimanual_take_tray_out_of_oven/999a1bef46.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_142fe7116e" file="props/peract2/bimanual_take_tray_out_of_oven/142fe7116e.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_92f2bc92ed" file="props/peract2/bimanual_take_tray_out_of_oven/92f2bc92ed.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_e8ba8a4c98" file="props/peract2/bimanual_take_tray_out_of_oven/e8ba8a4c98.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_50c2adb3d8" file="props/peract2/bimanual_take_tray_out_of_oven/50c2adb3d8.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_2bca4bc7ad" file="props/peract2/bimanual_take_tray_out_of_oven/2bca4bc7ad.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_b1d069b18a" file="props/peract2/bimanual_take_tray_out_of_oven/b1d069b18a.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_5a99c12bb8" file="props/peract2/bimanual_take_tray_out_of_oven/5a99c12bb8.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_decf094bbe" file="props/peract2/bimanual_take_tray_out_of_oven/decf094bbe.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_aaf45c8cfd" file="props/peract2/bimanual_take_tray_out_of_oven/aaf45c8cfd.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_5e5ed79646" file="props/peract2/bimanual_take_tray_out_of_oven/5e5ed79646.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_4d6b3bfead" file="props/peract2/bimanual_take_tray_out_of_oven/4d6b3bfead.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_8a2bb89557" file="props/peract2/bimanual_take_tray_out_of_oven/8a2bb89557.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_5f115b9b25" file="props/peract2/bimanual_take_tray_out_of_oven/5f115b9b25.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_4826d98013" file="props/peract2/bimanual_take_tray_out_of_oven/4826d98013.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_413f0f9971" file="props/peract2/bimanual_take_tray_out_of_oven/413f0f9971.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_00c6a91ccb" file="props/peract2/bimanual_take_tray_out_of_oven/00c6a91ccb.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_25075659fd" file="props/peract2/bimanual_take_tray_out_of_oven/25075659fd.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_75135aef7d" file="props/peract2/bimanual_take_tray_out_of_oven/75135aef7d.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_4e62e78ba8" file="props/peract2/bimanual_take_tray_out_of_oven/4e62e78ba8.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_60a1a4157f" file="props/peract2/bimanual_take_tray_out_of_oven/60a1a4157f.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_30f20b0d43" file="props/peract2/bimanual_take_tray_out_of_oven/30f20b0d43.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_1990fcc40b" file="props/peract2/bimanual_take_tray_out_of_oven/1990fcc40b.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_58d3166c56" file="props/peract2/bimanual_take_tray_out_of_oven/58d3166c56.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_b956cfaac3" file="props/peract2/bimanual_take_tray_out_of_oven/b956cfaac3.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_be3a4df3ba" file="props/peract2/bimanual_take_tray_out_of_oven/be3a4df3ba.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_6f0e9210ea" file="props/peract2/bimanual_take_tray_out_of_oven/6f0e9210ea.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_a828e4ba2a" file="props/peract2/bimanual_take_tray_out_of_oven/a828e4ba2a.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_c483a8dd11" file="props/peract2/bimanual_take_tray_out_of_oven/c483a8dd11.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_462d6a7fba" file="props/peract2/bimanual_take_tray_out_of_oven/462d6a7fba.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_f6003463b0" file="props/peract2/bimanual_take_tray_out_of_oven/f6003463b0.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_01a9a02ba9" file="props/peract2/bimanual_take_tray_out_of_oven/01a9a02ba9.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_2d11d5a29f" file="props/peract2/bimanual_take_tray_out_of_oven/2d11d5a29f.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_21c349830e" file="props/peract2/bimanual_take_tray_out_of_oven/21c349830e.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_84005d9f22" file="props/peract2/bimanual_take_tray_out_of_oven/84005d9f22.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_00bc847fb9" file="props/peract2/bimanual_take_tray_out_of_oven/00bc847fb9.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_18576c0650" file="props/peract2/bimanual_take_tray_out_of_oven/18576c0650.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_93e83cd1f7" file="props/peract2/bimanual_take_tray_out_of_oven/93e83cd1f7.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_7732d41660" file="props/peract2/bimanual_take_tray_out_of_oven/7732d41660.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_de6b84164a" file="props/peract2/bimanual_take_tray_out_of_oven/de6b84164a.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_7a46fee3e9" file="props/peract2/bimanual_take_tray_out_of_oven/7a46fee3e9.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_0fc4e54577" file="props/peract2/bimanual_take_tray_out_of_oven/0fc4e54577.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_4799ea2265" file="props/peract2/bimanual_take_tray_out_of_oven/4799ea2265.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_f2eb06d246" file="props/peract2/bimanual_take_tray_out_of_oven/f2eb06d246.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_eeab0ab9e0" file="props/peract2/bimanual_take_tray_out_of_oven/eeab0ab9e0.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_d0760b49f3" file="props/peract2/bimanual_take_tray_out_of_oven/d0760b49f3.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_1c79703484" file="props/peract2/bimanual_take_tray_out_of_oven/1c79703484.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_e6050a2fb6" file="props/peract2/bimanual_take_tray_out_of_oven/e6050a2fb6.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_63619e74f5" file="props/peract2/bimanual_take_tray_out_of_oven/63619e74f5.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_882dbaeafc" file="props/peract2/bimanual_take_tray_out_of_oven/882dbaeafc.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_fd1907d4f0" file="props/peract2/bimanual_take_tray_out_of_oven/fd1907d4f0.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_51b7917890" file="props/peract2/bimanual_take_tray_out_of_oven/51b7917890.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_8a6d43feb4" file="props/peract2/bimanual_take_tray_out_of_oven/8a6d43feb4.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_2d267b6606" file="props/peract2/bimanual_take_tray_out_of_oven/2d267b6606.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_19af0b83af" file="props/peract2/bimanual_take_tray_out_of_oven/19af0b83af.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_1d640928eb" file="props/peract2/bimanual_take_tray_out_of_oven/1d640928eb.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_7c0e992d96" file="props/peract2/bimanual_take_tray_out_of_oven/7c0e992d96.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_5f01b2c99f" file="props/peract2/bimanual_take_tray_out_of_oven/5f01b2c99f.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_2969f6f741" file="props/peract2/bimanual_take_tray_out_of_oven/2969f6f741.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_41f6b2c3f1" file="props/peract2/bimanual_take_tray_out_of_oven/41f6b2c3f1.obj" inertia="shell"/>
+    <mesh name="bimanual_take_tray_out_of_oven/mesh_687cb22785" file="props/peract2/bimanual_take_tray_out_of_oven/687cb22785.obj" inertia="shell"/>
+  </asset>
+  <contact>
+    <exclude body1="world" body2="oven_boundary_root/oven/oven_base/oven_door_joint/oven_door"/>
+    <exclude body1="world" body2="oven_boundary_root/oven/oven_base/oven_knob_joint/oven_knob"/>
+    <exclude body1="world" body2="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray"/>
+  </contact>
+  <worldbody>
+    <light directional="true" pos="0 0 3.5" dir="0 0 -1"/>
+    <geom name="floor_visual" type="plane" size="0 0 0.05" material="groundplane" group="2" contype="0" conaffinity="0"/>
+    <geom name="ResizableFloor_5_25/ResizableFloor_5_25_element" type="box" size="2.5 2.5 0.02" pos="0 0 -0.0200001" quat="1 0 0 0" group="3" rgba="1 0.8033 1 1"/>
+    <geom name="workspace" type="box" size="0.325 0.455 0.0005" pos="0.25 0 0.752" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.81 1 1 1"/>
+    <geom name="diningTable_0" type="box" size="0.0150002 0.55 0.800001" pos="0.29999 8.15555e-08 0.735" quat="0.707097 -9.49949e-08 -0.707116 6.51926e-08" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_1" type="box" size="0.0200004 0.0200189 0.360001" pos="1.05 -0.5 0.36002" quat="1 -2.64287e-05 -1.30655e-05 -1.11438e-07" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_2" type="box" size="0.0200001 0.0200205 0.360002" pos="1.05 0.5 0.36002" quat="1 -2.84553e-05 -1.35713e-05 1.58871e-08" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_3" type="box" size="0.0200004 0.020019 0.360001" pos="-0.45 0.5 0.35998" quat="1 -2.63393e-05 -1.30655e-05 -1.11439e-07" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_4" type="box" size="0.0200001 0.0200806 0.360005" pos="-0.45 -0.5 0.35998" quat="0.707107 8.86927e-05 -8.87686e-05 -0.707107" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable/diningTable_visible" type="mesh" mesh="arena/mesh_ed4410df04" pos="0.3 1.04394e-12 0.375" quat="1 -1.1327e-07 -1.3487e-05 -2.10734e-08" group="2" contype="0" conaffinity="0" rgba="0.9971 0.9819 0.6188 1"/>
+    <geom name="oven_boundary_root" type="box" size="0.15 0.275 0.0005" pos="0.275 0.064 0.752" quat="0.896486 0 0 0.443071" group="2" contype="0" conaffinity="0" rgba="1 1 1 1"/>
+    <site name="oven_boundary_root/oven" size="0.005" pos="0.507945 0.357735 1.08648" quat="0.320601 0 0 0.947214" group="4" rgba="0 0.6 1 0.5"/>
+    <geom name="oven_boundary_root/oven/oven_frame0_0" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_5c6104b115" pos="0.631815 0.534944 1.03251" quat="0.896481 1.24433e-05 -2.52435e-05 0.443082" group="2" contype="0" conaffinity="0" rgba="1 1 1 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0_1" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_8ec3b5af34" pos="0.517022 0.372331 0.755921" quat="0.226699 0.669782 -0.226699 0.669782" group="2" contype="0" conaffinity="0" rgba="1 1 1 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0_2" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_e0990cb431" pos="0.633195 0.52223 1.37077" quat="0.633916 -0.633899 -0.313325 0.313289" group="2" contype="0" conaffinity="0" rgba="1 1 1 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0_3" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_86c141d24e" pos="0.743399 0.20611 1.03262" quat="0.947214 3.15524e-05 -1.25672e-05 -0.320601" group="2" contype="0" conaffinity="0" rgba="0.04706 0.04706 0.04706 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0_4" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_d6de5ce51a" pos="0.383682 0.485138 1.30226" quat="0.636624 0.312013 -0.631104 0.314746" group="2" contype="0" conaffinity="0" rgba="1 1 1 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0_5" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_9af5536d2e" pos="0.665706 0.269506 1.30045" quat="0.637354 0.313077 -0.630527 0.313366" group="2" contype="0" conaffinity="0" rgba="1 1 1 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0_6" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_1058cfc87d" pos="0.527559 0.373577 1.3" quat="0.637354 0.313077 -0.630527 0.313366" group="2" contype="0" conaffinity="0" rgba="1 1 1 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0_7" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_e0ed7989a8" pos="0.399768 0.216597 0.794422" quat="0.633916 -0.633899 -0.313325 0.313289" group="2" contype="0" conaffinity="0" rgba="0.04706 0.04706 0.04706 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0_8" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_843b8b7703" pos="0.299426 0.544599 1.03339" quat="0.320598 -1.02851e-05 -2.82494e-05 0.947215" group="2" contype="0" conaffinity="0" rgba="0.04706 0.04706 0.04706 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0_9" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_be42759dfe" pos="0.3933 0.207884 1.25674" quat="0.633916 -0.633899 -0.313325 0.313289" group="2" contype="0" conaffinity="0" rgba="1 1 1 1"/>
+    <geom name="oven_boundary_root/oven/oven_base_0" type="box" size="0.186 0.192 0.00600002" pos="0.303168 0.545877 1.01814" quat="0.226696 0.669785 -0.226719 0.669773" group="3" rgba="0.85 0.85 1 1"/>
+    <geom name="oven_boundary_root/oven/oven_base_1" type="box" size="0.186 0.192 0.00600005" pos="0.744862 0.208176 1.01813" quat="0.226696 0.669785 -0.226719 0.669773" group="3" rgba="0.85 0.85 1 1"/>
+    <geom name="oven_boundary_root/oven/oven_base_2" type="box" size="0.275 0.192 0.00600006" pos="0.63795 0.5165 1.01814" quat="0.226705 0.2267 0.669777 0.669783" group="3" rgba="0.85 0.85 1 1"/>
+    <geom name="oven_boundary_root/oven/oven_base_3" type="box" size="0.275 0.025 0.065" pos="0.401871 0.206075 1.26393" quat="0.320601 -1.30366e-05 -9.36515e-06 0.947214" group="3" rgba="0.85 0.85 1 1"/>
+    <geom name="oven_boundary_root/oven/oven_base_4" type="box" size="0.275 0.192 0.065" pos="0.528617 0.373503 1.28294" quat="0.320601 -1.31088e-05 -9.48813e-06 0.947214" group="3" rgba="0.85 0.85 1 1"/>
+    <geom name="oven_boundary_root/oven/oven_base_5" type="box" size="0.275 0.192 0.048" pos="0.528625 0.373509 0.794935" quat="0.320601 -1.31088e-05 -9.48813e-06 0.947214" group="3" rgba="0.85 0.85 1 1"/>
+    <site name="oven_boundary_root/oven/waypoint0" size="0.005" pos="0.339396 -0.111288 1.1455" quat="0.226699 0.226705 0.66978 0.669782" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="oven_boundary_root/oven/waypoint6" size="0.005" pos="0.244259 0.0377726 1.08846" quat="0.22671 0.226705 0.669769 0.669789" group="4" rgba="0 0.6 1 0.5"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_knob_8_0" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_bb420a1715" pos="0.336799 0.220221 1.2407" quat="0.841048 0.310371 0.153368 0.415676" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_knob_8_1" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_c9a2e848c2" pos="0.331283 0.213076 1.24126" quat="0.647962 -0.251433 -0.689826 -0.20265" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_stove_top0_0" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_df1ed501cc" pos="0.57966 0.172933 1.34153" quat="-0.326344 0.606387 0.299702 0.660283" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_stove_top0_1" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_dd985f297d" pos="0.734664 0.37568 1.33999" quat="-0.2267 0.226698 0.669782 -0.669781" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_stove_top0_2" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_8968b64648" pos="0.601593 0.201622 1.33087" quat="0.633908 0.313308 -0.633907 0.313305" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_stove_top0_3" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_22b38eb1d7" pos="0.332027 0.407709 1.33087" quat="0.633908 0.313308 -0.633907 0.313305" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_stove_top0_4" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_cda4b73da2" pos="0.443246 0.553184 1.33087" quat="0.633908 0.313308 -0.633907 0.313305" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_stove_top0_5" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_4c3965e710" pos="0.467066 0.304469 1.33087" quat="0.633908 0.313308 -0.633907 0.313305" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_stove_top0_6" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_999a1bef46" pos="0.578284 0.449945 1.33087" quat="0.633908 0.313308 -0.633907 0.313305" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_stove_top0_7" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_142fe7116e" pos="0.712811 0.347097 1.33087" quat="0.633908 0.313308 -0.633907 0.313305" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_stove_top0_8" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_92f2bc92ed" pos="0.465098 0.581768 1.33999" quat="-0.2267 0.226698 0.669782 -0.669781" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_stove_top0_9" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_e8ba8a4c98" pos="0.600136 0.478529 1.33999" quat="-0.2267 0.226698 0.669782 -0.669781" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_stove_top0_10" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_50c2adb3d8" pos="0.310094 0.37902 1.34153" quat="-0.326344 0.606387 0.299702 0.660283" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_stove_top0_11" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_2bca4bc7ad" pos="0.445133 0.275781 1.34153" quat="-0.326344 0.606387 0.299702 0.660283" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_0" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_b1d069b18a" pos="0.465168 0.299114 1.29711" quat="0.303891 0.638475 -0.303892 0.638475" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_1" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_5a99c12bb8" pos="0.338548 0.409938 1.31402" quat="0.353021 0.61268 -0.353021 0.61268" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_2" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_decf094bbe" pos="0.338548 0.409938 1.30897" quat="0.200271 0.678153 -0.200271 0.678153" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_3" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_aaf45c8cfd" pos="0.338547 0.409938 1.30191" quat="0.200271 0.678153 -0.200271 0.678153" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_4" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_5e5ed79646" pos="0.445373 0.553061 1.31228" quat="0.560631 0.43092 -0.560632 0.43092" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_5" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_4d6b3bfead" pos="0.445374 0.553061 1.30723" quat="0.666354 0.236586 -0.666354 0.236586" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_6" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_8a2bb89557" pos="0.445374 0.55306 1.30017" quat="0.69516 0.129432 -0.69516 0.129432" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_7" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_5f115b9b25" pos="0.578139 0.449117 1.30795" quat="0.62114 0.337914 -0.62114 0.337913" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_8" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_4826d98013" pos="0.578139 0.449117 1.3029" quat="0.486318 0.513317 -0.486318 0.513317" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_9" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_413f0f9971" pos="0.578139 0.449117 1.29584" quat="0.69516 0.129432 -0.69516 0.129432" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_10" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_00c6a91ccb" pos="0.712492 0.340403 1.30846" quat="0.200271 0.678153 -0.200271 0.678153" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_11" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_25075659fd" pos="0.712492 0.340403 1.30341" quat="0.486318 0.513317 -0.486318 0.513317" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_12" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_75135aef7d" pos="0.712492 0.340403 1.29635" quat="0.695152 0.129476 -0.695152 0.129476" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_13" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_4e62e78ba8" pos="0.602251 0.196413 1.29797" quat="0.200271 0.678153 -0.200271 0.678153" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_14" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_60a1a4157f" pos="0.602251 0.196413 1.30504" quat="0.200271 0.678153 -0.200271 0.678153" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_15" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_30f20b0d43" pos="0.602251 0.196413 1.31008" quat="0.486318 0.513317 -0.486318 0.513317" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_16" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_1990fcc40b" pos="0.465168 0.299113 1.30417" quat="0.592684 0.385649 -0.592684 0.385649" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_gas_source0_17" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_58d3166c56" pos="0.465168 0.299113 1.30922" quat="0.303891 0.638475 -0.303892 0.638475" group="2" contype="0" conaffinity="0" rgba="0.2275 0.2275 0.2275 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_knob_10_0" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_b956cfaac3" pos="0.456175 0.128957 1.22283" quat="0.862845 0.243271 0.120202 0.426462" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_knob_10_1" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_be3a4df3ba" pos="0.450658 0.121811 1.22227" quat="0.20265 0.689826 -0.251433 0.647962" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_knob_11_0" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_6f0e9210ea" pos="0.399719 0.171644 1.24155" quat="0.879263 0.174874 0.0863975 0.434569" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_knob_11_1" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_a828e4ba2a" pos="0.39427 0.164446 1.241" quat="0.637841 -0.219224 -0.700728 -0.232552" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_knob_12_0" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_c483a8dd11" pos="0.266116 0.262896 1.24266" quat="0.232551 0.700728 -0.219223 0.637841" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_knob_12_1" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_462d6a7fba" pos="0.271566 0.270094 1.2421" quat="0.879258 -0.174848 -0.0864504 0.43458" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_knob_13_0" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_f6003463b0" pos="0.558075 0.0416135 1.24164" quat="0.647962 -0.251433 -0.689826 -0.20265" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_knob_13_1" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_01a9a02ba9" pos="0.563591 0.048759 1.24109" quat="0.782136 0.438127 0.216509 0.386564" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_knob_14_0" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_2d11d5a29f" pos="0.498719 0.0812738 1.24233" quat="0.647962 -0.251433 -0.689826 -0.20265" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <geom name="oven_boundary_root/oven/oven_frame0/oven_knob_14_1" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_21c349830e" pos="0.504236 0.0884189 1.24178" quat="0.782147 -0.438111 -0.216545 0.38654" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    <site name="oven_boundary_root/oven/waypoint0/waypoint1" size="0.005" pos="0.49671 0.0944586 1.1455" quat="0.226708 0.226707 0.669779 0.669779" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="oven_boundary_root/oven/waypoint6/waypoint7" size="0.005" pos="0.244266 0.0377748 1.35646" quat="0.22671 0.226705 0.669769 0.669789" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="oven_boundary_root/oven/waypoint0/waypoint2/waypoint3" size="0.005" pos="0.26484 -0.402507 1.08609" quat="0.220407 -0.547346 0.586352 0.554999" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="oven_boundary_root/oven/waypoint6/waypoint7/waypoint8" size="0.005" pos="0.345094 0.169645 1.35646" quat="0.22671 0.226705 0.669769 0.669789" group="4" rgba="0 0.6 1 0.5"/>
+    <body name="oven_boundary_root/oven/tray" pos="0.517506 0.278273 1.04748" quat="0.896486 7.56142e-06 -1.35596e-05 0.443071">
+      <freejoint name="oven_boundary_root/oven/tray"/>
+      <inertial pos="0 0 0" mass="0.315" fullinertia="0.00118158 0.00057914 0.0033075 0 0 0"/>
+      <geom name="oven_boundary_root/oven/tray_2" type="box" size="0.105 0.15 0.0025" pos="0 2.77556e-17 0" quat="1 7.41154e-22 0 3.23117e-27" group="3" rgba="0.85 0.85 1 1"/>
+      <site name="oven_boundary_root/oven/tray/waypoint4" size="0.005" pos="-0.362807 0.0833146 0.140443" quat="0.298836 0.640857 0.640856 0.298836" group="4" rgba="0 0.6 1 0.5"/>
+      <geom name="oven_boundary_root/oven/tray/tray_visual" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_84005d9f22" pos="-1.4782e-05 5.30481e-06 0.00100005" quat="0.499082 -0.500591 0.499408 0.500917" group="2" contype="0" conaffinity="0" rgba="0.5 0.5 0.5 1"/>
+      <site name="oven_boundary_root/oven/tray/waypoint5" size="0.005" pos="-0.0830162 0.106997 -2.6226e-05" quat="0.499999 0.500001 0.500001 0.499999" group="4" rgba="0 0.6 1 0.5"/>
+    </body>
+    <body name="oven_boundary_root/oven/oven_base/oven_door_joint/oven_door" pos="0.381157 0.188872 1.02044" quat="0.633874 -0.633943 -0.313334 0.313276">
+      <joint name="oven_boundary_root/oven/oven_base/oven_door_joint" type="hinge" pos="0.0264561 0.167967 0.020108" axis="1.04909e-05 -6.368e-05 1" ref="1.5708" armature="0.01" range="0 1.5708" frictionloss="1" damping="0.1"/>
+      <inertial pos="0.0191868 -0.0225049 -0.00414426" mass="0.1" fullinertia="0.00372837 0.00267305 0.00111335 -7.97653e-05 3.05107e-06 9.52073e-06"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_door_joint/oven_door_0" type="box" size="0.275 0.174 0.00600006" pos="0.0264766 2.38419e-07 -0.00499628" quat="-3.12682e-05 0.707108 -2.99811e-05 0.707106" group="3" rgba="0.85 0.85 1 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_door_joint/oven_door_1" type="box" size="0.27 0.0135002 0.0135002" pos="-0.0189573 -0.131927 -1.78535e-06" quat="-0.499956 -0.500008 0.500073 -0.499964" group="3" rgba="0.85 0.85 1 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_door_joint/oven_door_2" type="box" size="0.0135001 0.0270001 0.0135002" pos="-0.00277805 -0.131972 0.27" quat="-0.499956 -0.500008 0.500073 -0.499964" group="3" rgba="0.85 0.85 1 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_door_joint/oven_door_3" type="box" size="0.0135001 0.0270001 0.0135002" pos="-0.00273794 -0.131886 -0.27" quat="-0.499956 -0.500008 0.500073 -0.499964" group="3" rgba="0.85 0.85 1 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_door_joint/oven_door/oven_door_visual_0" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_00bc847fb9" pos="0.00118304 -0.125397 0.000951238" quat="0.672554 4.32887e-05 4.42505e-05 -0.740048" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_door_joint/oven_door/oven_door_visual_1" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_18576c0650" pos="0.0168576 -0.00506448 -0.00269507" quat="1 6.18845e-05 -2.35439e-06 -1.31875e-05" group="2" contype="0" conaffinity="0" rgba="1 1 1 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_door_joint/oven_door/oven_door_visual_2" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_93e83cd1f7" pos="0.0168576 -0.00506448 -0.00269507" quat="1 6.18845e-05 -2.35439e-06 -1.31875e-05" group="2" contype="0" conaffinity="0" rgba="0 0 0 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_door_joint/oven_door/oven_door_visual_3" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_7732d41660" pos="0.0173595 -0.00506411 -0.00269483" quat="1 6.18398e-05 -2.32458e-06 -1.32024e-05" group="2" contype="0" conaffinity="0" rgba="0.502 0.502 0.502 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_door_joint/oven_door/oven_door_visual_4" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_de6b84164a" pos="0.0262572 0.000423512 0.00237181" quat="1 6.18845e-05 -2.35438e-06 -1.32471e-05" group="2" contype="0" conaffinity="0" rgba="0.04706 0.04706 0.04706 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_door_joint/oven_door/oven_door_visual_5" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_7a46fee3e9" pos="0.0134243 0.16826 0.00233362" quat="1 6.18398e-05 -2.32458e-06 -1.32024e-05" group="2" contype="0" conaffinity="0" rgba="1 1 1 1"/>
+    </body>
+    <body name="oven_boundary_root/oven/oven_base/oven_knob_joint/oven_knob" pos="0.193552 0.316795 1.24318" quat="0.633911 0.313299 -0.633912 0.313299">
+      <joint name="oven_boundary_root/oven/oven_base/oven_knob_joint" type="hinge" pos="-2.38419e-07 -8.19564e-08 -1.78814e-07" axis="1 1.89522e-08 -2.52881e-07" ref="-5.66772e-14" armature="0.01" damping="0.1"/>
+      <inertial pos="0 0 0" mass="0.00836292" fullinertia="5.90283e-07 5.90283e-07 5.05957e-07 0 0 0"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_knob_joint/oven_knob_2" type="cylinder" size="0.011 0.011" pos="-2.22045e-16 2.08167e-17 0" quat="1 1.38778e-17 2.64698e-23 2.64698e-23" group="3" rgba="0.85 0.85 1 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_knob_joint/oven_knob/oven_knob_visual_0" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_0fc4e54577" pos="-0.00055079 4.22457e-05 -5.00106e-05" quat="0.706975 0.705776 -0.04404 -0.0112549" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_knob_joint/oven_knob/oven_knob_visual_1" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_4799ea2265" pos="7.11902e-06 -1.74408e-07 -0.00907778" quat="0.70222 -0.0831573 0.702177 0.083184" group="2" contype="0" conaffinity="0" rgba="0.6667 0.6667 0.6667 1"/>
+    </body>
+    <body name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray" pos="0.527887 0.378277 1.03999" quat="0.896486 4.96061e-06 -7.64669e-06 0.443071">
+      <joint name="oven_boundary_root/oven/oven_base/oven_tray_joint" type="slide" pos="-1.44507e-12 7.45006e-09 -2.38419e-07" axis="-1 2.44126e-07 6.06915e-06" ref="0" armature="0.01" range="0 0.3" frictionloss="0.1" damping="0.1"/>
+      <inertial pos="0 0 0" mass="1.363" fullinertia="0.012551 0.00478186 0.0309628 0 0 0"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray_2" type="box" size="0.145 0.235 0.005" pos="1.11022e-16 -5.55112e-17 0" quat="1 -3.17637e-22 0 -1.38778e-17" group="3" rgba="0.85 0.85 1 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_0" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_f2eb06d246" pos="-0.000702323 -0.179256 -0.00190766" quat="-0.0134254 0.691349 -0.0130081 0.722279" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_1" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_eeab0ab9e0" pos="-0.000702827 -0.14944 -0.00190746" quat="0.691349 -0.0134067 -0.722279 0.0130258" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_2" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_d0760b49f3" pos="-0.000701315 -0.209138 -0.00190753" quat="-0.0134254 0.691349 -0.0130081 0.722279" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_3" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_1c79703484" pos="0.00116433 -2.98118e-07 -0.00149384" quat="-0.496725 0.496711 0.503267 0.503254" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_4" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_e6050a2fb6" pos="0.016549 0.05973 -0.00182041" quat="0.688608 -0.0320114 -0.723776 0.0306862" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_5" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_63619e74f5" pos="-0.000709091 0.0896779 -0.00190727" quat="-0.0134255 0.691349 -0.013008 0.722279" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_6" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_882dbaeafc" pos="0.0165501 0.0299165 -0.00182093" quat="-0.0320296 0.688609 -0.0306695 0.723776" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_7" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_fd1907d4f0" pos="-0.000711341 0.179257 -0.00190744" quat="0.691349 -0.0134065 -0.722279 0.0130259" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_8" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_51b7917890" pos="-0.00071078 0.149376 -0.00190735" quat="0.691349 -0.0134065 -0.722279 0.0130259" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_9" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_8a6d43feb4" pos="-0.000710158 0.119494 -0.00190734" quat="0.691349 -0.0134065 -0.722279 0.0130259" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_10" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_2d267b6606" pos="0.0165506 -3.36373e-05 -0.00182036" quat="0.688608 -0.0320114 -0.723776 0.0306862" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_11" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_19af0b83af" pos="-0.000712503 0.209204 -0.00190737" quat="-0.0134255 0.691349 -0.013008 0.722279" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_12" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_1d640928eb" pos="0.0908519 2.01553e-06 -0.00586732" quat="0.499993 0.500007 -0.499993 0.500006" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_13" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_7c0e992d96" pos="-0.101767 -2.95556e-06 -0.0058676" quat="0.499993 0.500007 -0.499993 0.500006" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_14" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_5f01b2c99f" pos="0.0165517 -0.0597961 -0.00182074" quat="0.688608 -0.0320115 -0.723776 0.0306863" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_15" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_2969f6f741" pos="-0.000704822 -0.0896118 -0.00190724" quat="-0.0134254 0.691349 -0.013008 0.722279" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_16" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_41f6b2c3f1" pos="0.0165511 -0.0298461 -0.0018206" quat="-0.0320297 0.688609 -0.0306694 0.723776" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <geom name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/oven_tray_visual_17" type="mesh" mesh="bimanual_take_tray_out_of_oven/mesh_687cb22785" pos="-0.000703541 -0.119558 -0.00190731" quat="0.691349 -0.0134066 -0.722279 0.0130259" group="2" contype="0" conaffinity="0" rgba="0.4118 0.4118 0.4118 1"/>
+      <site name="oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray/success" type="box" size="0.005 0.005 0.005" pos="1.49012e-06 2.22027e-06 -1.41859e-05" quat="1 4.30217e-08 5.56534e-06 1.43314e-13" group="4" rgba="1 0.5 0 0.2"/>
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="init"
+      qpos="3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 0.04 0.04 3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 0.04 0.04 0.517506 0.278273 1.04748 0.896486 7.56142e-06 -1.35596e-05 0.443071 1.5708 -5.66772e-14 0"
+      ctrl="3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 255 3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 255"/>
+  </keyframe>
+</mujoco>

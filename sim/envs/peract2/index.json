@@ -1,0 +1,182 @@
+{
+  "bimanual_dual_push_buttons": {
+    "source": "PerAct^2 (markusgrotz/RLBench) rlbench/task_ttms",
+    "free_bodies": [],
+    "articulated_bodies": [
+      "push_buttons_target0/target_button_joint0/target_button_topPlate0",
+      "push_buttons_target1/target_button_joint1/target_button_topPlate1",
+      "push_buttons_target2/target_button_joint2/target_button_topPlate2"
+    ],
+    "variants": {}
+  },
+  "bimanual_handover_item": {
+    "source": "PerAct^2 (markusgrotz/RLBench) rlbench/task_ttms",
+    "free_bodies": [
+      "handover_item_boundary0/handover_item_boundary/item1",
+      "handover_item_boundary0/handover_item_boundary/item2",
+      "handover_item_boundary0/handover_item_boundary/item3",
+      "handover_item_boundary0/handover_item_boundary/item4",
+      "handover_item_boundary0/handover_item_boundary/item0"
+    ],
+    "articulated_bodies": [],
+    "variants": {}
+  },
+  "bimanual_push_box": {
+    "source": "PerAct^2 (markusgrotz/RLBench) rlbench/task_ttms",
+    "free_bodies": [
+      "cube"
+    ],
+    "articulated_bodies": [],
+    "variants": {}
+  },
+  "bimanual_put_bottle_in_fridge": {
+    "source": "PerAct^2 (markusgrotz/RLBench) rlbench/task_ttms",
+    "free_bodies": [
+      "fridge_root/bottle"
+    ],
+    "articulated_bodies": [
+      "fridge_base/bottom_joint/door_bottom",
+      "fridge_base/top_joint/door_top"
+    ],
+    "variants": {}
+  },
+  "bimanual_set_the_table": {
+    "source": "PerAct^2 (markusgrotz/RLBench) rlbench/task_ttms",
+    "free_bodies": [
+      "spoon",
+      "fork",
+      "knife",
+      "glass",
+      "holder",
+      "plate"
+    ],
+    "articulated_bodies": [],
+    "variants": {}
+  },
+  "bimanual_straighten_rope": {
+    "source": "PerAct^2 (markusgrotz/RLBench) rlbench/task_ttms",
+    "free_bodies": [
+      "tail"
+    ],
+    "articulated_bodies": [
+      "tail/Joint16/Cylinder16",
+      "tail/Joint16/Cylinder16/Joint15/Cylinder15",
+      "tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14",
+      "tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13",
+      "tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12",
+      "tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11",
+      "tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10",
+      "tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9",
+      "tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8",
+      "tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7",
+      "tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6",
+      "tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5",
+      "tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4",
+      "tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3",
+      "tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2",
+      "tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1/Cylinder1",
+      "tail/Joint16/Cylinder16/Joint15/Cylinder15/Joint14/Cylinder14/Joint13/Cylinder13/Joint12/Cylinder12/Joint11/Cylinder11/Joint10/Cylinder10/Joint9/Cylinder9/Joint8/Cylinder8/Joint7/Cylinder7/Joint6/Cylinder6/Joint5/Cylinder5/Joint4/Cylinder4/Joint3/Cylinder3/Joint2/Cylinder2/Joint1/Cylinder1/Joint0/head"
+    ],
+    "variants": {}
+  },
+  "bimanual_sweep_to_dustpan": {
+    "source": "PerAct^2 (markusgrotz/RLBench) rlbench/task_ttms",
+    "free_bodies": [
+      "Dustpan_4",
+      "broom_holder",
+      "broom_holder/broom",
+      "dirt_boundary/dirt0",
+      "dirt_boundary/dirt0/dirt1",
+      "dirt_boundary/dirt0/dirt2",
+      "dirt_boundary/dirt0/dirt3",
+      "dirt_boundary/dirt0/dirt4"
+    ],
+    "articulated_bodies": [],
+    "variants": {}
+  },
+  "bimanual_take_tray_out_of_oven": {
+    "source": "PerAct^2 (markusgrotz/RLBench) rlbench/task_ttms",
+    "free_bodies": [
+      "oven_boundary_root/oven/tray"
+    ],
+    "articulated_bodies": [
+      "oven_boundary_root/oven/oven_base/oven_door_joint/oven_door",
+      "oven_boundary_root/oven/oven_base/oven_knob_joint/oven_knob",
+      "oven_boundary_root/oven/oven_base/oven_tray_joint/oven_tray"
+    ],
+    "variants": {}
+  },
+  "coordinated_close_jar": {
+    "source": "PerAct^2 (markusgrotz/RLBench) rlbench/task_ttms",
+    "free_bodies": [
+      "jar0",
+      "jar_lid0",
+      "handover"
+    ],
+    "articulated_bodies": [],
+    "variants": {}
+  },
+  "coordinated_put_item_in_drawer_right": {
+    "source": "PerAct^2 (markusgrotz/RLBench) rlbench/task_ttms",
+    "free_bodies": [
+      "item"
+    ],
+    "articulated_bodies": [
+      "drawer_frame/drawer_joint_bottom/drawer_bottom",
+      "drawer_frame/drawer_joint_middle/drawer_middle",
+      "drawer_frame/drawer_joint_top/drawer_top"
+    ],
+    "variants": {}
+  },
+  "coordinated_take_shoes_out_of_box": {
+    "source": "PerAct^2 (markusgrotz/RLBench) rlbench/task_ttms",
+    "free_bodies": [
+      "shoe1",
+      "shoe2"
+    ],
+    "articulated_bodies": [
+      "box_base_0_/box_joint/box_lid"
+    ],
+    "variants": {}
+  },
+  "left_open_drawer": {
+    "source": "PerAct^2 (markusgrotz/RLBench) rlbench/task_ttms",
+    "free_bodies": [],
+    "articulated_bodies": [
+      "drawer_frame/drawer_joint_bottom/drawer_bottom",
+      "drawer_frame/drawer_joint_middle/drawer_middle",
+      "drawer_frame/drawer_joint_top/drawer_top"
+    ],
+    "variants": {}
+  },
+  "right_open_drawer": {
+    "source": "PerAct^2 (markusgrotz/RLBench) rlbench/task_ttms",
+    "free_bodies": [],
+    "articulated_bodies": [
+      "drawer_frame/drawer_joint_bottom/drawer_bottom",
+      "drawer_frame/drawer_joint_middle/drawer_middle",
+      "drawer_frame/drawer_joint_top/drawer_top"
+    ],
+    "variants": {}
+  },
+  "unimanual_push_single_button_left": {
+    "source": "PerAct^2 (markusgrotz/RLBench) rlbench/task_ttms",
+    "free_bodies": [],
+    "articulated_bodies": [
+      "push_buttons_target0/target_button_joint0/target_button_topPlate0",
+      "push_buttons_target1/target_button_joint1/target_button_topPlate1",
+      "push_buttons_target2/target_button_joint2/target_button_topPlate2"
+    ],
+    "variants": {}
+  },
+  "unimanual_push_single_button_right": {
+    "source": "PerAct^2 (markusgrotz/RLBench) rlbench/task_ttms",
+    "free_bodies": [],
+    "articulated_bodies": [
+      "push_buttons_target0/target_button_joint0/target_button_topPlate0",
+      "push_buttons_target1/target_button_joint1/target_button_topPlate1",
+      "push_buttons_target2/target_button_joint2/target_button_topPlate2"
+    ],
+    "variants": {}
+  }
+}

@@ -1,0 +1,239 @@
+{
+ "env": "optimality_benchmark/env4_towers_bridge",
+ "problem": "pddl/tasks/env4_towers_bridge.pddl",
+ "arms": [
+  "left",
+  "right"
+ ],
+ "items": {
+  "l1": {
+   "body": "l1",
+   "shape": "cube",
+   "half": [
+    0.025,
+    0.025,
+    0.02
+   ],
+   "long_axis": null,
+   "heavy": false
+  },
+  "l2": {
+   "body": "l2",
+   "shape": "cube",
+   "half": [
+    0.025,
+    0.025,
+    0.02
+   ],
+   "long_axis": null,
+   "heavy": false
+  },
+  "l3": {
+   "body": "l3",
+   "shape": "cube",
+   "half": [
+    0.025,
+    0.025,
+    0.02
+   ],
+   "long_axis": null,
+   "heavy": false
+  },
+  "r1": {
+   "body": "r1",
+   "shape": "cube",
+   "half": [
+    0.025,
+    0.025,
+    0.02
+   ],
+   "long_axis": null,
+   "heavy": false
+  },
+  "r2": {
+   "body": "r2",
+   "shape": "cube",
+   "half": [
+    0.025,
+    0.025,
+    0.02
+   ],
+   "long_axis": null,
+   "heavy": false
+  },
+  "r3": {
+   "body": "r3",
+   "shape": "cube",
+   "half": [
+    0.025,
+    0.025,
+    0.02
+   ],
+   "long_axis": null,
+   "heavy": false
+  }
+ },
+ "bodies": {
+  "bridge": {
+   "body": "bridge",
+   "type": "tray",
+   "movable": true
+  }
+ },
+ "regions": {
+  "home-l": {
+   "kind": "home",
+   "arm": "left"
+  },
+  "home-r": {
+   "kind": "home",
+   "arm": "right"
+  },
+  "sl1": {
+   "kind": "surface",
+   "site": "sl1",
+   "pos": [
+    0.38,
+    0.45,
+    0.95
+   ]
+  },
+  "sl2": {
+   "kind": "surface",
+   "site": "sl2",
+   "pos": [
+    0.5,
+    0.45,
+    0.95
+   ]
+  },
+  "sl3": {
+   "kind": "surface",
+   "site": "sl3",
+   "pos": [
+    0.62,
+    0.45,
+    0.95
+   ]
+  },
+  "sr1": {
+   "kind": "surface",
+   "site": "sr1",
+   "pos": [
+    0.38,
+    -0.45,
+    0.95
+   ]
+  },
+  "sr2": {
+   "kind": "surface",
+   "site": "sr2",
+   "pos": [
+    0.5,
+    -0.45,
+    0.95
+   ]
+  },
+  "sr3": {
+   "kind": "surface",
+   "site": "sr3",
+   "pos": [
+    0.62,
+    -0.45,
+    0.95
+   ]
+  },
+  "tl1": {
+   "kind": "surface",
+   "site": "tl1",
+   "pos": [
+    0.6,
+    0.16,
+    0.95
+   ]
+  },
+  "tl2": {
+   "kind": "surface",
+   "site": "tl2",
+   "pos": [
+    0.6,
+    0.16,
+    0.99
+   ]
+  },
+  "tr1": {
+   "kind": "surface",
+   "site": "tr1",
+   "pos": [
+    0.6,
+    -0.16,
+    0.95
+   ]
+  },
+  "tr2": {
+   "kind": "surface",
+   "site": "tr2",
+   "pos": [
+    0.6,
+    -0.16,
+    0.99
+   ]
+  },
+  "hb-l": {
+   "kind": "handle",
+   "body": "bridge",
+   "site": "hb-l",
+   "pos": [
+    0.36,
+    0.245,
+    1.015
+   ]
+  },
+  "hb-r": {
+   "kind": "handle",
+   "body": "bridge",
+   "site": "hb-r",
+   "pos": [
+    0.36,
+    -0.245,
+    1.015
+   ]
+  },
+  "spot-b": {
+   "kind": "spot",
+   "site": "spot-b",
+   "pos": [
+    0.36,
+    0.0,
+    0.95
+   ]
+  },
+  "top": {
+   "kind": "spot",
+   "site": "top",
+   "pos": [
+    0.6,
+    0.0,
+    1.07
+   ]
+  },
+  "tl3": {
+   "kind": "surface",
+   "site": "tl3",
+   "pos": [
+    0.6,
+    0.16,
+    1.03
+   ]
+  },
+  "tr3": {
+   "kind": "surface",
+   "site": "tr3",
+   "pos": [
+    0.6,
+    -0.16,
+    1.03
+   ]
+  }
+ }
+}

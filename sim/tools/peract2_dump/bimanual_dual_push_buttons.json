@@ -1,0 +1,1198 @@
+{
+ "task": "bimanual_dual_push_buttons",
+ "objects": [
+  {
+   "handle": 125,
+   "alias": "/bimanual_dual_push_buttons",
+   "name": "bimanual_dual_push_buttons",
+   "type": "dummy",
+   "parent": -1,
+   "pose": [
+    0.25,
+    0.0,
+    0.7519998550415039,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "handle": 126,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_boundary",
+   "name": "push_buttons_boundary",
+   "type": "shape",
+   "parent": 125,
+   "pose": [
+    0.2499999701976776,
+    0.0,
+    0.7519998550415039,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "static": true,
+   "respondable": false,
+   "respondable_mask": 65535,
+   "mass": 0.34984806180000305,
+   "inertia": [
+    0.001976641612509697,
+    0.0,
+    0.0,
+    0.0,
+    0.001504346879739507,
+    0.0,
+    0.0,
+    0.0,
+    0.02039894265315567
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 126,
+     "alias": "/bimanual_dual_push_buttons/push_buttons_boundary",
+     "pose": [
+      0.2499999701976776,
+      0.0,
+      0.7519998550415039,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pure": true,
+     "convex": false,
+     "primitive": 1,
+     "dims": [
+      0.5160000324249268,
+      0.6779999732971191,
+      9.999999747378752e-05,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesh": "m0",
+     "bbox": [
+      -0.2580000162124634,
+      -0.33899998664855957,
+      -0.0,
+      0.2580000162124634,
+      0.33899998664855957,
+      0.0
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 127,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_target0",
+   "name": "push_buttons_target0",
+   "type": "shape",
+   "parent": 125,
+   "pose": [
+    0.2499999701976776,
+    -0.20000000298023224,
+    0.7605000138282776,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "static": true,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.21000011265277863,
+   "inertia": [
+    0.0019110022771514218,
+    0.0,
+    0.0,
+    0.0,
+    0.0019110022771514218,
+    0.0,
+    0.0,
+    0.0,
+    0.0035000004954628683
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 127,
+     "alias": "/bimanual_dual_push_buttons/push_buttons_target0",
+     "pose": [
+      0.2499999701976776,
+      -0.20000000298023224,
+      0.7605000138282776,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 3,
+     "dims": [
+      0.09999997913837433,
+      0.09999997913837433,
+      0.02100002020597458,
+      0.0
+     ],
+     "rgb": [
+      0.5,
+      0.5,
+      0.0
+     ],
+     "mesh": "m2",
+     "bbox": [
+      -0.05000000074505806,
+      -0.05000000074505806,
+      -0.010499999858438969,
+      0.05000000074505806,
+      0.05000000074505806,
+      0.010499999858438969
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 133,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_target1",
+   "name": "push_buttons_target1",
+   "type": "shape",
+   "parent": 125,
+   "pose": [
+    0.2499999701976776,
+    0.0,
+    0.7605000138282776,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "static": true,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.2100002020597458,
+   "inertia": [
+    0.0019110036774891426,
+    0.0,
+    0.0,
+    0.0,
+    0.0019110036774891426,
+    0.0,
+    0.0,
+    0.0,
+    0.00350000355020183
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 133,
+     "alias": "/bimanual_dual_push_buttons/push_buttons_target1",
+     "pose": [
+      0.2499999701976776,
+      0.0,
+      0.7605000138282776,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 3,
+     "dims": [
+      0.10000000149011612,
+      0.10000000149011612,
+      0.02100002020597458,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.5,
+      0.0
+     ],
+     "mesh": "m4",
+     "bbox": [
+      -0.050000011920928955,
+      -0.050000011920928955,
+      -0.010499999858438969,
+      0.050000011920928955,
+      0.050000011920928955,
+      0.010499999858438969
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 139,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_target2",
+   "name": "push_buttons_target2",
+   "type": "shape",
+   "parent": 125,
+   "pose": [
+    0.2499999701976776,
+    0.20000000298023224,
+    0.7605000138282776,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "static": true,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.2100002020597458,
+   "inertia": [
+    0.0019110036774891426,
+    0.0,
+    0.0,
+    0.0,
+    0.0019110036774891426,
+    0.0,
+    0.0,
+    0.0,
+    0.00350000355020183
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 139,
+     "alias": "/bimanual_dual_push_buttons/push_buttons_target2",
+     "pose": [
+      0.2499999701976776,
+      0.20000000298023224,
+      0.7605000138282776,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 3,
+     "dims": [
+      0.10000000149011612,
+      0.10000000149011612,
+      0.02100002020597458,
+      0.0
+     ],
+     "rgb": [
+      0.0,
+      0.5,
+      1.0
+     ],
+     "mesh": "m6",
+     "bbox": [
+      -0.050000011920928955,
+      -0.050000011920928955,
+      -0.010499999858438969,
+      0.050000011920928955,
+      0.050000011920928955,
+      0.010499999858438969
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 143,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_boundary_right",
+   "name": "push_buttons_boundary_right",
+   "type": "shape",
+   "parent": 125,
+   "pose": [
+    0.2499999701976776,
+    -0.19999998807907104,
+    0.7519998550415039,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "static": true,
+   "respondable": false,
+   "respondable_mask": 65535,
+   "mass": 0.2099088430404663,
+   "inertia": [
+    0.0007115910202587505,
+    0.0,
+    0.0,
+    0.0,
+    0.0009026081534737052,
+    0.0,
+    0.0,
+    0.0,
+    0.007343619876450269
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 143,
+     "alias": "/bimanual_dual_push_buttons/push_buttons_boundary_right",
+     "pose": [
+      0.2499999701976776,
+      -0.19999998807907104,
+      0.7519998550415039,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pure": true,
+     "convex": false,
+     "primitive": 1,
+     "dims": [
+      0.5160000324249268,
+      0.4068000018596649,
+      9.999999747378752e-05,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesh": "m8",
+     "bbox": [
+      -0.2580000162124634,
+      -0.20340000092983246,
+      -0.0,
+      0.2580000162124634,
+      0.20340000092983246,
+      0.0
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 144,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_boundary_left",
+   "name": "push_buttons_boundary_left",
+   "type": "shape",
+   "parent": 125,
+   "pose": [
+    0.2499999701976776,
+    0.22499999403953552,
+    0.7519998550415039,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "static": true,
+   "respondable": false,
+   "respondable_mask": 65535,
+   "mass": 0.2099088430404663,
+   "inertia": [
+    0.0007115910202587505,
+    0.0,
+    0.0,
+    0.0,
+    0.0009026081534737052,
+    0.0,
+    0.0,
+    0.0,
+    0.007343619876450269
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 144,
+     "alias": "/bimanual_dual_push_buttons/push_buttons_boundary_left",
+     "pose": [
+      0.2499999701976776,
+      0.22499999403953552,
+      0.7519998550415039,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pure": true,
+     "convex": false,
+     "primitive": 1,
+     "dims": [
+      0.5160000324249268,
+      0.4068000018596649,
+      9.999999747378752e-05,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "mesh": "m10",
+     "bbox": [
+      -0.2580000162124634,
+      -0.20340000092983246,
+      -0.0,
+      0.2580000162124634,
+      0.20340000092983246,
+      0.0
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 128,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_target0/waypoint0",
+   "name": "waypoint0",
+   "type": "dummy",
+   "parent": 127,
+   "pose": [
+    0.2499999701976776,
+    -0.19999992847442627,
+    0.8435008525848389,
+    7.54979012640429e-08,
+    -0.9999999999999943,
+    7.54979012640429e-08,
+    5.699933306244174e-15
+   ]
+  },
+  {
+   "handle": 130,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_target0/target_button_joint0",
+   "name": "target_button_joint0",
+   "type": "joint",
+   "parent": 127,
+   "pose": [
+    0.2499999701976776,
+    -0.20000000298023224,
+    0.7394808530807495,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "joint_type": 11,
+   "cyclic": false,
+   "interval": [
+    -0.007000000216066837,
+    0.009999999776482582
+   ],
+   "position": 0.0029999995604157448,
+   "mode": 5,
+   "dyn_ctrl": 13,
+   "motor_enabled": true,
+   "kc_k": 250.0,
+   "kc_c": 6.25,
+   "max_force": 250.0,
+   "target_velocity": 100.0,
+   "target_position": 0.003000000026077032
+  },
+  {
+   "handle": 134,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_target1/target_button_joint1",
+   "name": "target_button_joint1",
+   "type": "joint",
+   "parent": 133,
+   "pose": [
+    0.2499999701976776,
+    0.0,
+    0.7394808530807495,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "joint_type": 11,
+   "cyclic": false,
+   "interval": [
+    -0.007000000216066837,
+    0.009999999776482582
+   ],
+   "position": 0.0029999995604157448,
+   "mode": 5,
+   "dyn_ctrl": 13,
+   "motor_enabled": true,
+   "kc_k": 250.0,
+   "kc_c": 6.25,
+   "max_force": 250.0,
+   "target_velocity": 100.0,
+   "target_position": 0.003000000026077032
+  },
+  {
+   "handle": 137,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_target1/waypoint1",
+   "name": "waypoint1",
+   "type": "dummy",
+   "parent": 133,
+   "pose": [
+    0.2499999701976776,
+    -0.015999997034668922,
+    0.8435008525848389,
+    -7.54979012640429e-08,
+    0.9999999999999943,
+    -7.54979012640429e-08,
+    -5.699933306244174e-15
+   ]
+  },
+  {
+   "handle": 140,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_target2/target_button_joint2",
+   "name": "target_button_joint2",
+   "type": "joint",
+   "parent": 139,
+   "pose": [
+    0.2499999701976776,
+    0.20000000298023224,
+    0.7394808530807495,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "joint_type": 11,
+   "cyclic": false,
+   "interval": [
+    -0.007000000216066837,
+    0.009999999776482582
+   ],
+   "position": 0.0029999995604157448,
+   "mode": 5,
+   "dyn_ctrl": 13,
+   "motor_enabled": true,
+   "kc_k": 250.0,
+   "kc_c": 6.25,
+   "max_force": 250.0,
+   "target_velocity": 100.0,
+   "target_position": 0.009999999776482582
+  },
+  {
+   "handle": 129,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_target0/waypoint0/waypoint2",
+   "name": "waypoint2",
+   "type": "dummy",
+   "parent": 128,
+   "pose": [
+    0.24999997019769563,
+    -0.20000005902669632,
+    0.7683796882629583,
+    -7.54979012640429e-08,
+    0.9999999999999943,
+    -7.54979012640429e-08,
+    -5.699933306244174e-15
+   ]
+  },
+  {
+   "handle": 131,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_target0/target_button_joint0/target_button_topPlate0",
+   "name": "target_button_topPlate0",
+   "type": "shape",
+   "parent": 130,
+   "pose": [
+    0.2499999701976776,
+    -0.20000000298023224,
+    0.7804306531324983,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.06852196902036667,
+   "inertia": [
+    1.3361750093066583e-05,
+    -1.7668542498803973e-21,
+    9.968051207423708e-14,
+    -1.7668542498803973e-21,
+    1.3361752087318351e-05,
+    -1.9742168545735876e-13,
+    9.968051207423708e-14,
+    -1.9742168545735876e-13,
+    2.668858083765919e-05
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    8.382752131330662e-11,
+    0.0,
+    1.0,
+    0.0,
+    1.5207216041979166e-10,
+    0.0,
+    0.0,
+    1.0,
+    1.5089697931398516e-21
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 131,
+     "alias": "/bimanual_dual_push_buttons/push_buttons_target0/target_button_joint0/target_button_topPlate0",
+     "pose": [
+      0.2499999701976776,
+      -0.20000000298023224,
+      0.7804306531324983,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.0560000017285347,
+      0.0560000017285347,
+      0.0017499999376013875,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "mesh": "m12",
+     "bbox": [
+      -0.02800000086426735,
+      -0.02800000086426735,
+      -0.0008749999688006938,
+      0.02800000086426735,
+      0.02800000086426735,
+      0.0008749999688006938
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 135,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_target1/target_button_joint1/target_button_topPlate1",
+   "name": "target_button_topPlate1",
+   "type": "shape",
+   "parent": 134,
+   "pose": [
+    0.2499999701976776,
+    0.0,
+    0.7804306531324983,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.06852196902036667,
+   "inertia": [
+    1.3361750093066583e-05,
+    -1.7668542498803973e-21,
+    9.968051207423708e-14,
+    -1.7668542498803973e-21,
+    1.3361752087318351e-05,
+    -1.9742168545735876e-13,
+    9.968051207423708e-14,
+    -1.9742168545735876e-13,
+    2.668858083765919e-05
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    8.382752131330662e-11,
+    0.0,
+    1.0,
+    0.0,
+    1.5207216041979166e-10,
+    0.0,
+    0.0,
+    1.0,
+    1.5089697931398516e-21
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 135,
+     "alias": "/bimanual_dual_push_buttons/push_buttons_target1/target_button_joint1/target_button_topPlate1",
+     "pose": [
+      0.2499999701976776,
+      0.0,
+      0.7804306531324983,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.0560000017285347,
+      0.0560000017285347,
+      0.0017499999376013875,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "mesh": "m14",
+     "bbox": [
+      -0.02800000086426735,
+      -0.02800000086426735,
+      -0.0008749999688006938,
+      0.02800000086426735,
+      0.02800000086426735,
+      0.0008749999688006938
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 138,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_target1/waypoint1/waypoint3",
+   "name": "waypoint3",
+   "type": "dummy",
+   "parent": 137,
+   "pose": [
+    0.24999997019769787,
+    -0.01600014248810016,
+    0.7683796882629605,
+    7.54979012640429e-08,
+    -0.9999999999999943,
+    7.54979012640429e-08,
+    5.699933306244174e-15
+   ]
+  },
+  {
+   "handle": 141,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_target2/target_button_joint2/target_button_topPlate2",
+   "name": "target_button_topPlate2",
+   "type": "shape",
+   "parent": 140,
+   "pose": [
+    0.2499999701976776,
+    0.20000000298023224,
+    0.7804306531324983,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "static": false,
+   "respondable": true,
+   "respondable_mask": 65535,
+   "mass": 0.06852196902036667,
+   "inertia": [
+    1.3361750093066583e-05,
+    -1.7668542498803973e-21,
+    9.968051207423708e-14,
+    -1.7668542498803973e-21,
+    1.3361752087318351e-05,
+    -1.9742168545735876e-13,
+    9.968051207423708e-14,
+    -1.9742168545735876e-13,
+    2.668858083765919e-05
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    8.382752131330662e-11,
+    0.0,
+    1.0,
+    0.0,
+    1.5207216041979166e-10,
+    0.0,
+    0.0,
+    1.0,
+    1.5089697931398516e-21
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 141,
+     "alias": "/bimanual_dual_push_buttons/push_buttons_target2/target_button_joint2/target_button_topPlate2",
+     "pose": [
+      0.2499999701976776,
+      0.20000000298023224,
+      0.7804306531324983,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.0560000017285347,
+      0.0560000017285347,
+      0.0017499999376013875,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "mesh": "m16",
+     "bbox": [
+      -0.02800000086426735,
+      -0.02800000086426735,
+      -0.0008749999688006938,
+      0.02800000086426735,
+      0.02800000086426735,
+      0.0008749999688006938
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 132,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_target0/target_button_joint0/target_button_topPlate0/target_button_wrap0",
+   "name": "target_button_wrap0",
+   "type": "shape",
+   "parent": 131,
+   "pose": [
+    0.2499999701976776,
+    -0.20000000298022994,
+    0.7773998761549592,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "static": true,
+   "respondable": false,
+   "respondable_mask": 65535,
+   "mass": 0.049000006169080734,
+   "inertia": [
+    0.0001486219152261074,
+    0.0,
+    0.0,
+    0.0,
+    0.0001486219152261074,
+    0.0,
+    0.0,
+    0.0,
+    0.0004002467348303805
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 132,
+     "alias": "/bimanual_dual_push_buttons/push_buttons_target0/target_button_joint0/target_button_topPlate0/target_button_wrap0",
+     "pose": [
+      0.2499999701976776,
+      -0.20000000298022994,
+      0.7773998761549592,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.0560000017285347,
+      0.0560000017285347,
+      0.009999999776482582,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "mesh": "m18",
+     "bbox": [
+      -0.02800000086426735,
+      -0.02800000086426735,
+      -0.004999999888241291,
+      0.02800000086426735,
+      0.02800000086426735,
+      0.004999999888241291
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 136,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_target1/target_button_joint1/target_button_topPlate1/target_button_wrap1",
+   "name": "target_button_wrap1",
+   "type": "shape",
+   "parent": 135,
+   "pose": [
+    0.2499999701976776,
+    2.3092640182752677e-15,
+    0.7773998761549592,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "static": true,
+   "respondable": false,
+   "respondable_mask": 65535,
+   "mass": 0.049000006169080734,
+   "inertia": [
+    0.0001486219152261074,
+    0.0,
+    0.0,
+    0.0,
+    0.0001486219152261074,
+    0.0,
+    0.0,
+    0.0,
+    0.0004002467348303805
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 136,
+     "alias": "/bimanual_dual_push_buttons/push_buttons_target1/target_button_joint1/target_button_topPlate1/target_button_wrap1",
+     "pose": [
+      0.2499999701976776,
+      2.3092640182752677e-15,
+      0.7773998761549592,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.0560000017285347,
+      0.0560000017285347,
+      0.009999999776482582,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "mesh": "m20",
+     "bbox": [
+      -0.02800000086426735,
+      -0.02800000086426735,
+      -0.004999999888241291,
+      0.02800000086426735,
+      0.02800000086426735,
+      0.004999999888241291
+     ],
+     "visible_layers": 1
+    }
+   ]
+  },
+  {
+   "handle": 142,
+   "alias": "/bimanual_dual_push_buttons/push_buttons_target2/target_button_joint2/target_button_topPlate2/target_button_wrap2",
+   "name": "target_button_wrap2",
+   "type": "shape",
+   "parent": 141,
+   "pose": [
+    0.2499999701976776,
+    0.20000000298023454,
+    0.7773998761549592,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ],
+   "static": true,
+   "respondable": false,
+   "respondable_mask": 65535,
+   "mass": 0.049000002443790436,
+   "inertia": [
+    0.00014862190392692966,
+    0.0,
+    0.0,
+    0.0,
+    0.00014862190392692966,
+    0.0,
+    0.0,
+    0.0,
+    0.00040024670440109295
+   ],
+   "inertia_frame": [
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "compound": false,
+   "parts": [
+    {
+     "handle": 142,
+     "alias": "/bimanual_dual_push_buttons/push_buttons_target2/target_button_joint2/target_button_topPlate2/target_button_wrap2",
+     "pose": [
+      0.2499999701976776,
+      0.20000000298023454,
+      0.7773998761549592,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     "pure": true,
+     "convex": true,
+     "primitive": 5,
+     "dims": [
+      0.0560000017285347,
+      0.0560000017285347,
+      0.009999999776482582,
+      0.0
+     ],
+     "rgb": [
+      1.0,
+      0.0,
+      0.0
+     ],
+     "mesh": "m22",
+     "bbox": [
+      -0.02800000086426735,
+      -0.02800000086426735,
+      -0.004999999888241291,
+      0.02800000086426735,
+      0.02800000086426735,
+      0.004999999888241291
+     ],
+     "visible_layers": 1
+    }
+   ]
+  }
+ ]
+}

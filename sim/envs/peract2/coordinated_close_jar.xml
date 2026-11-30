@@ -1,0 +1,81 @@
+<mujoco model="coordinated_close_jar">
+  <!-- PerAct^2 / bimanual RLBench task 'coordinated_close_jar', converted from CoppeliaSim by sim/tools/import_peract2.py.
+       World frame = RLBench's; the dual Panda in RLBench's layout. -->
+  <compiler autolimits="true" angle="radian" meshdir="../../assets" texturedir="../../assets" balanceinertia="true"/>
+  <include file="../../assets/robots/franka_panda/dual_panda_peract2.xml"/>
+  <option timestep="0.002" impratio="10" integrator="implicitfast" noslip_iterations="3">
+    <flag multiccd="enable"/>
+  </option>
+  <size memory="50M"/>
+  <visual>
+    <global azimuth="180" elevation="-25"/>
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.6 0.6 0.6" specular="0 0 0"/>
+  </visual>
+  <statistic extent="1.8" center="0.3 0 1"/>
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture name="groundplane" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" mark="edge"
+             markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texrepeat="5 5" texuniform="true" reflectance="0.2"/>
+    <mesh name="arena/mesh_ed4410df04" file="props/peract2/arena/ed4410df04.obj" inertia="shell"/>
+    <mesh name="coordinated_close_jar/mesh_a5baad0927" file="props/peract2/coordinated_close_jar/a5baad0927.obj" inertia="shell"/>
+    <mesh name="coordinated_close_jar/mesh_173af1a50b" file="props/peract2/coordinated_close_jar/173af1a50b.obj" inertia="shell"/>
+    <mesh name="coordinated_close_jar/mesh_92abf47895" file="props/peract2/coordinated_close_jar/92abf47895.obj" inertia="shell"/>
+    <mesh name="coordinated_close_jar/mesh_bd987eb54b" file="props/peract2/coordinated_close_jar/bd987eb54b.obj" inertia="shell"/>
+    <mesh name="coordinated_close_jar/mesh_c58098d8b0" file="props/peract2/coordinated_close_jar/c58098d8b0.obj" inertia="shell"/>
+    <mesh name="coordinated_close_jar/mesh_3d9c6855bb" file="props/peract2/coordinated_close_jar/3d9c6855bb.obj" inertia="shell"/>
+  </asset>
+  <worldbody>
+    <light directional="true" pos="0 0 3.5" dir="0 0 -1"/>
+    <geom name="floor_visual" type="plane" size="0 0 0.05" material="groundplane" group="2" contype="0" conaffinity="0"/>
+    <geom name="ResizableFloor_5_25/ResizableFloor_5_25_element" type="box" size="2.5 2.5 0.02" pos="0 0 -0.0200001" quat="1 0 0 0" group="3" rgba="1 0.8033 1 1"/>
+    <geom name="workspace" type="box" size="0.325 0.455 0.0005" pos="0.25 0 0.752" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.81 1 1 1"/>
+    <geom name="diningTable_0" type="box" size="0.0150002 0.55 0.800001" pos="0.29999 8.15555e-08 0.735" quat="0.707097 -9.49949e-08 -0.707116 6.51926e-08" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_1" type="box" size="0.0200004 0.0200189 0.360001" pos="1.05 -0.5 0.36002" quat="1 -2.64287e-05 -1.30655e-05 -1.11438e-07" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_2" type="box" size="0.0200001 0.0200205 0.360002" pos="1.05 0.5 0.36002" quat="1 -2.84553e-05 -1.35713e-05 1.58871e-08" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_3" type="box" size="0.0200004 0.020019 0.360001" pos="-0.45 0.5 0.35998" quat="1 -2.63393e-05 -1.30655e-05 -1.11439e-07" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_4" type="box" size="0.0200001 0.0200806 0.360005" pos="-0.45 -0.5 0.35998" quat="0.707107 8.86927e-05 -8.87686e-05 -0.707107" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable/diningTable_visible" type="mesh" mesh="arena/mesh_ed4410df04" pos="0.3 1.04394e-12 0.375" quat="1 -1.1327e-07 -1.3487e-05 -2.10734e-08" group="2" contype="0" conaffinity="0" rgba="0.9971 0.9819 0.6188 1"/>
+    <site name="waypoint10" size="0.005" pos="0.422869 -0.00564945 0.928953" quat="-2.00413e-10 0.00261855 0.999997 7.55004e-08" group="4" rgba="0 0.6 1 0.5"/>
+    <geom name="spawn_boundary" type="box" size="0.1664 0.186368 0.0005" pos="0.25 -0.089 0.752" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.81 1 1 1"/>
+    <site name="waypoint10/waypoint11" size="0.005" pos="0.42287 -0.00564865 0.867934" quat="-1.98349e-10 0.00261844 0.999997 7.54998e-08" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="spawn_boundary/success" type="box" size="0.005 0.005 0.005" pos="0.25 -0.0136487 0.853417" quat="0.705253 4.03308e-08 1.27912e-07 -0.708956" group="4" rgba="1 0.5 0 0.2"/>
+    <site name="spawn_boundary/waypoint14" size="0.005" pos="0.24321 0.252286 0.928953" quat="-1.98335e-10 0.00261856 0.999997 7.54998e-08" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint10/waypoint11/waypoint13" size="0.005" pos="0.422864 -0.00564535 0.867934" quat="-5.33865e-08 0.707107 0.707107 5.33858e-08" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="waypoint10/waypoint11/waypoint12" size="0.005" pos="0.42287 -0.00564865 0.867934" quat="-1.98349e-10 0.00261844 0.999997 7.54998e-08" group="4" rgba="0 0.6 1 0.5"/>
+    <body name="jar0" pos="0.250868 -0.0136486 0.789648" quat="1 0 0 0">
+      <freejoint name="jar0"/>
+      <inertial pos="0.0113032 -0.0215713 0.0113276" mass="0.25" fullinertia="0.00013468 0.000134241 0.000126016 0 0 0"/>
+      <geom name="jar0_0" type="mesh" mesh="coordinated_close_jar/mesh_a5baad0927" pos="0.0239005 -0.0225302 0.00578517" quat="0.914096 0.193537 -0.105908 -0.340229" group="0" rgba="1 0 0 1"/>
+      <geom name="jar0_1" type="mesh" mesh="coordinated_close_jar/mesh_173af1a50b" pos="-0.000651084 -0.0329864 -0.00285968" quat="0.691858 -0.0928855 0.0853824 -0.710925" group="0" rgba="1 0 0 1"/>
+      <geom name="jar0_2" type="mesh" mesh="coordinated_close_jar/mesh_92abf47895" pos="-0.000117727 0.000867597 -0.00137705" quat="0.536275 0.461219 -0.534766 0.46229" group="0" rgba="1 0 0 1"/>
+      <geom name="jar0_3" type="mesh" mesh="coordinated_close_jar/mesh_bd987eb54b" pos="0.000106193 0.00109009 0.0387647" quat="0.701897 0.0889246 -0.700321 0.0947832" group="0" rgba="1 0 0 1"/>
+      <geom name="jar0_4" type="mesh" mesh="coordinated_close_jar/mesh_c58098d8b0" pos="0.0191492 -0.0273334 0.00216526" quat="0.500555 -0.738492 0.366151 -0.26459" group="0" rgba="1 0 0 1"/>
+    </body>
+    <body name="jar_lid0" pos="0.468213 0.152286 0.759321" quat="1 -2.27374e-13 -1.52767e-13 8.9407e-08">
+      <freejoint name="jar_lid0"/>
+      <inertial pos="-9.20892e-06 -2.16328e-05 7.1764e-05" mass="0.1" fullinertia="6.87195e-05 6.87195e-05 6.87195e-05 2.03288e-20 -5.75718e-21 1.49422e-20"/>
+      <geom name="jar_lid0_2" type="mesh" mesh="coordinated_close_jar/mesh_3d9c6855bb" pos="0 0 0" quat="1 0 0 0" group="0" rgba="1 1 1 1"/>
+      <site name="jar_lid0/waypoint0" size="0.005" pos="-2.86102e-06 -2.38419e-07 0.169632" quat="-1.98481e-10 0.00261865 0.999997 7.55001e-08" group="4" rgba="0 0.6 1 0.5"/>
+      <site name="jar_lid0/waypoint6" size="0.005" pos="0.0499972 0.125 0.169632" quat="-1.98481e-10 0.00261865 0.999997 7.55001e-08" group="4" rgba="0 0.6 1 0.5"/>
+      <site name="jar_lid0/waypoint0/waypoint1" size="0.005" pos="2.78808e-06 2.91674e-06 -0.000280995" quat="-1.98481e-10 0.00261865 0.999997 7.55001e-08" group="4" rgba="0 0.6 1 0.5"/>
+      <site name="jar_lid0/waypoint0/waypoint2" size="0.005" pos="-2.86102e-06 -2.38419e-07 0.169632" quat="-1.98481e-10 0.00261865 0.999997 7.55001e-08" group="4" rgba="0 0.6 1 0.5"/>
+    </body>
+    <body name="handover" pos="0.225 0.25 0.7625" quat="1 0 0 0">
+      <freejoint name="handover"/>
+      <inertial pos="0 0 0" mass="0.25" fullinertia="0.000221354 0.000221354 0.000416667 0 0 0"/>
+      <geom name="handover_2" type="box" size="0.05 0.05 0.0125" pos="0 0 0" quat="1 0 0 0" group="0" rgba="0.85 0.85 1 1"/>
+      <site name="handover/waypoint3" size="0.005" pos="0.0182101 0.00228611 0.166453" quat="-1.98335e-10 0.00261856 0.999997 7.54998e-08" group="4" rgba="0 0.6 1 0.5"/>
+      <site name="handover/waypoint3/waypoint4" size="0.005" pos="0.00421827 0.00229229 0.0145557" quat="-1.98335e-10 0.00261856 0.999997 7.54998e-08" group="4" rgba="0 0.6 1 0.5"/>
+      <site name="handover/waypoint3/waypoint5" size="0.005" pos="0.0182101 0.00228608 0.166453" quat="-1.98335e-10 0.00261856 0.999997 7.54998e-08" group="4" rgba="0 0.6 1 0.5"/>
+      <site name="handover/waypoint3/waypoint7" size="0.005" pos="0.0182101 0.00228611 0.166453" quat="-1.98335e-10 0.00261856 0.999997 7.54998e-08" group="4" rgba="0 0.6 1 0.5"/>
+      <site name="handover/waypoint3/waypoint7/waypoint8" size="0.005" pos="0.00421818 0.0022917 -0.00344872" quat="-1.98335e-10 0.00261856 0.999997 7.54998e-08" group="4" rgba="0 0.6 1 0.5"/>
+      <site name="handover/waypoint3/waypoint7/waypoint9" size="0.005" pos="0.0182101 0.00228608 0.166453" quat="-1.98335e-10 0.00261856 0.999997 7.54998e-08" group="4" rgba="0 0.6 1 0.5"/>
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="init"
+      qpos="3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 0.04 0.04 3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 0.04 0.04 0.250868 -0.0136486 0.789648 1 0 0 0 0.468213 0.152286 0.759321 1 -2.27374e-13 -1.52767e-13 8.9407e-08 0.225 0.25 0.7625 1 0 0 0"
+      ctrl="3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 255 3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 255"/>
+  </keyframe>
+</mujoco>

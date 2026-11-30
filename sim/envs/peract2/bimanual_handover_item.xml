@@ -1,0 +1,73 @@
+<mujoco model="bimanual_handover_item">
+  <!-- PerAct^2 / bimanual RLBench task 'bimanual_handover_item', converted from CoppeliaSim by sim/tools/import_peract2.py.
+       World frame = RLBench's; the dual Panda in RLBench's layout. -->
+  <compiler autolimits="true" angle="radian" meshdir="../../assets" texturedir="../../assets" balanceinertia="true"/>
+  <include file="../../assets/robots/franka_panda/dual_panda_peract2.xml"/>
+  <option timestep="0.002" impratio="10" integrator="implicitfast" noslip_iterations="3">
+    <flag multiccd="enable"/>
+  </option>
+  <size memory="50M"/>
+  <visual>
+    <global azimuth="180" elevation="-25"/>
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.6 0.6 0.6" specular="0 0 0"/>
+  </visual>
+  <statistic extent="1.8" center="0.3 0 1"/>
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture name="groundplane" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" mark="edge"
+             markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texrepeat="5 5" texuniform="true" reflectance="0.2"/>
+    <mesh name="arena/mesh_ed4410df04" file="props/peract2/arena/ed4410df04.obj" inertia="shell"/>
+  </asset>
+  <worldbody>
+    <light directional="true" pos="0 0 3.5" dir="0 0 -1"/>
+    <geom name="floor_visual" type="plane" size="0 0 0.05" material="groundplane" group="2" contype="0" conaffinity="0"/>
+    <geom name="ResizableFloor_5_25/ResizableFloor_5_25_element" type="box" size="2.5 2.5 0.02" pos="0 0 -0.0200001" quat="1 0 0 0" group="3" rgba="1 0.8033 1 1"/>
+    <geom name="workspace" type="box" size="0.325 0.455 0.0005" pos="0.25 0 0.752" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.81 1 1 1"/>
+    <geom name="diningTable_0" type="box" size="0.0150002 0.55 0.800001" pos="0.29999 8.15555e-08 0.735" quat="0.707097 -9.49949e-08 -0.707116 6.51926e-08" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_1" type="box" size="0.0200004 0.0200189 0.360001" pos="1.05 -0.5 0.36002" quat="1 -2.64287e-05 -1.30655e-05 -1.11438e-07" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_2" type="box" size="0.0200001 0.0200205 0.360002" pos="1.05 0.5 0.36002" quat="1 -2.84553e-05 -1.35713e-05 1.58871e-08" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_3" type="box" size="0.0200004 0.020019 0.360001" pos="-0.45 0.5 0.35998" quat="1 -2.63393e-05 -1.30655e-05 -1.11439e-07" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_4" type="box" size="0.0200001 0.0200806 0.360005" pos="-0.45 -0.5 0.35998" quat="0.707107 8.86927e-05 -8.87686e-05 -0.707107" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable/diningTable_visible" type="mesh" mesh="arena/mesh_ed4410df04" pos="0.3 1.04394e-12 0.375" quat="1 -1.1327e-07 -1.3487e-05 -2.10734e-08" group="2" contype="0" conaffinity="0" rgba="0.9971 0.9819 0.6188 1"/>
+    <geom name="handover_item_boundary0" type="box" size="0.258 0.339 0.0005" pos="0.25 0.075 0.752" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="1 1 1 1"/>
+    <site name="handover_item_boundary0/waypoint0" size="0.005" pos="0.224936 -0.19514 1.1725" quat="0.560841 -0.430478 0.430648 0.560971" group="4" rgba="0 0.6 1 0.5"/>
+    <geom name="handover_item_boundary0/handover_item_boundary" type="box" size="0.2322 0.15255 0.0005" pos="0.25 0.225 0.752" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="1 1 1 1"/>
+    <site name="handover_item_boundary0/waypoint0/waypoint4" size="0.005" pos="0.224945 -0.0381419 1.21452" quat="-0.000120619 -9.25474e-05 0.793241 -0.608908" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="handover_item_boundary0/waypoint0/waypoint4/waypoint6" size="0.005" pos="0.224956 0.0826008 1.24687" quat="-0.000120619 -9.25474e-05 0.793241 -0.608908" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="handover_item_boundary0/waypoint0/waypoint4/waypoint5" size="0.005" pos="0.224904 -0.0260897 1.21775" quat="0.560841 -0.430478 0.430648 0.560971" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="handover_item_boundary0/waypoint0/waypoint4/waypoint3" size="0.005" pos="0.224959 0.171465 1.22565" quat="9.25902e-05 0.000120683 -0.608614 0.793466" group="4" rgba="0 0.6 1 0.5"/>
+    <body name="handover_item_boundary0/handover_item_boundary/item1" pos="0.299831 0.250133 0.769964" quat="0.707105 -1.65648e-05 -2.39542e-06 0.707108">
+      <freejoint name="handover_item_boundary0/handover_item_boundary/item1"/>
+      <inertial pos="0 0 0" mass="0.064" fullinertia="1.70667e-05 1.70667e-05 1.70667e-05 0 0 0"/>
+      <geom name="handover_item_boundary0/handover_item_boundary/item1_2" type="box" size="0.02 0.02 0.02" pos="5.55112e-17 -5.55112e-17 0" quat="1 8.47033e-22 1.69407e-21 2.1181e-22" group="0" rgba="1 1 0 1"/>
+    </body>
+    <body name="handover_item_boundary0/handover_item_boundary/item2" pos="0.149831 0.250133 0.76996" quat="0.707105 -1.6772e-05 -2.56807e-06 0.707108">
+      <freejoint name="handover_item_boundary0/handover_item_boundary/item2"/>
+      <inertial pos="0 0 0" mass="0.064" fullinertia="1.70667e-05 1.70667e-05 1.70667e-05 0 0 0"/>
+      <geom name="handover_item_boundary0/handover_item_boundary/item2_2" type="box" size="0.02 0.02 0.02" pos="0 -2.77556e-17 0" quat="1 -1.69407e-21 -8.47033e-22 -4.23542e-22" group="0" rgba="0.5 0 0.5 1"/>
+    </body>
+    <body name="handover_item_boundary0/handover_item_boundary/item3" pos="0.374831 0.250133 0.769966" quat="0.707105 -1.63117e-05 -2.4273e-06 0.707108">
+      <freejoint name="handover_item_boundary0/handover_item_boundary/item3"/>
+      <inertial pos="0 0 0" mass="0.064" fullinertia="1.70667e-05 1.70667e-05 1.70667e-05 0 0 0"/>
+      <geom name="handover_item_boundary0/handover_item_boundary/item3_2" type="box" size="0.02 0.02 0.02" pos="5.55112e-17 5.55112e-17 -1.11022e-16" quat="1 1.69407e-21 -8.47033e-22 -4.23568e-22" group="0" rgba="1 0 0 1"/>
+    </body>
+    <body name="handover_item_boundary0/handover_item_boundary/item4" pos="0.0748314 0.250133 0.769958" quat="0.707105 -1.6905e-05 -2.79443e-06 0.707108">
+      <freejoint name="handover_item_boundary0/handover_item_boundary/item4"/>
+      <inertial pos="0 0 0" mass="0.064" fullinertia="1.70667e-05 1.70667e-05 1.70667e-05 0 0 0"/>
+      <geom name="handover_item_boundary0/handover_item_boundary/item4_2" type="box" size="0.02 0.02 0.02" pos="5.55112e-17 0 -1.11022e-16" quat="1 1.69407e-21 -8.47033e-22 4.23465e-22" group="0" rgba="0 1 0 1"/>
+    </body>
+    <body name="handover_item_boundary0/handover_item_boundary/item0" pos="0.224831 0.250133 0.769962" quat="0.707105 -1.65735e-05 -2.83268e-06 0.707108">
+      <freejoint name="handover_item_boundary0/handover_item_boundary/item0"/>
+      <inertial pos="0 0 0" mass="0.064" fullinertia="1.70667e-05 1.70667e-05 1.70667e-05 0 0 0"/>
+      <geom name="handover_item_boundary0/handover_item_boundary/item0_2" type="box" size="0.02 0.02 0.02" pos="-1.11022e-16 0 0" quat="1 8.47033e-22 0 -7.75482e-26" group="0" rgba="0 0 1 1"/>
+      <site name="handover_item_boundary0/handover_item_boundary/item0/waypoint2" size="0.005" pos="8.52346e-06 2.10106e-06 -0.00511414" quat="-1.29186e-05 3.27826e-07 1 -8.09209e-06" group="4" rgba="0 0.6 1 0.5"/>
+      <site name="handover_item_boundary0/handover_item_boundary/item0/waypoint2/waypoint1" size="0.005" pos="-1.66371e-06 -1.99504e-06 0.15888" quat="-1.29188e-05 3.27826e-07 1 -8.09231e-06" group="4" rgba="0 0.6 1 0.5"/>
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="init"
+      qpos="3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 0.04 0.04 3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 0.04 0.04 0.299831 0.250133 0.769964 0.707105 -1.65648e-05 -2.39542e-06 0.707108 0.149831 0.250133 0.76996 0.707105 -1.6772e-05 -2.56807e-06 0.707108 0.374831 0.250133 0.769966 0.707105 -1.63117e-05 -2.4273e-06 0.707108 0.0748314 0.250133 0.769958 0.707105 -1.6905e-05 -2.79443e-06 0.707108 0.224831 0.250133 0.769962 0.707105 -1.65735e-05 -2.83268e-06 0.707108"
+      ctrl="3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 255 3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 255"/>
+  </keyframe>
+</mujoco>

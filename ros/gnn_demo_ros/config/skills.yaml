@@ -1,0 +1,54 @@
+# Skill settings, safety limits and the binding of plan nodes to taught poses (names in teach_list.yaml).
+
+motion:
+  hover_dz: 0.15          # hover / pre-pose height above every taught pose [m]
+  travel_speed: 0.10      # [m/s] (dls_ik max_lin_vel is 0.1 by default)
+  approach_speed: 0.04    # last approach down to a taught pose
+  push_speed: 0.04
+  carry_speed: 0.05
+  carry_lift: 0.12        # carry: lift, translate, lower [m]
+  set_down: 0.004         # the basket is lowered to this far above the taught handle_right height [m]
+  ang_speed: 0.5          # [rad/s]
+  min_duration: 0.4       # [s] per line
+  speed_factor: 0.5       # scales every speed; start low on the robot
+  max_peak_speed: 0.09    # hard cap on the streamed reference's peak speed; below dls_ik max_lin_vel (0.1) [m/s]
+
+safety:
+  max_track_err: 0.10     # measured TCP this far from the streamed reference -> stop both arms [m]
+  settle_tol: 0.005       # a line is done when the measured TCP is this close to its end [m]
+  settle_tol_slow: 0.003  # ... for approaches / pushes / set-downs
+  settle_timeout: 4.0     # give up settling after this long (warn, continue) [s]
+  state_timeout: 0.2      # current pose older than this -> stop [s]
+  grasp_min_width: 0.003  # a grasp holds something if the fingers stop wider than this [m]
+
+# Every streamed target must lie in its arm's box (base frame, [x, y, z] min / max) or nothing moves.
+# PLACEHOLDER values: set them from the real cell (z min = table top + 1-2 cm at the fingertips).
+workspace:
+  left:  {min: [0.20, -0.60, 0.15], max: [0.80, 0.60, 0.80]}
+  right: {min: [0.20, -0.60, 0.15], max: [0.80, 0.60, 0.80]}
+
+binding:
+  # move(arm, node): the taught pose; mode approach = hover then down to it, hover = stop above it.
+  # A list: the k-th move of that arm to the node uses the k-th pose (the right arm drops two fruits).
+  moves:
+    left:
+      l1:      {pose: apple_l1,   mode: approach}
+      bk-home: {pose: push_start, mode: hover}      # empty hand "to the basket" at home: above the push start
+      bk-mid:  {pose: handle_mid, mode: hover}      # the redundant move of step 8: above its handle
+      bk-in:   {pose: [drop_L],   mode: approach}
+      bk-gl:   {pose: handle_mid, mode: approach}
+    right:
+      r1:      {pose: orange_r1,  mode: approach}
+      r2:      {pose: lemon_r2,   mode: approach}
+      bk-mid:  {pose: handle_mid, mode: hover}
+      bk-in:   {pose: [drop_R1, drop_R2], mode: approach}
+      bk-gr:   {pose: handle_mid, mode: approach}
+  # push(arm, obj, target): "obj->target": start / end poses (fingers closed)
+  push:
+    left:
+      basket->bk-mid: {start: push_start, end: push_end}
+  # carry(obj, target): per arm [pose at the start spot, pose at the target spot]; each arm moves by its own delta
+  carry:
+    basket->bk-right:
+      left:  [handle_mid, handle_right]
+      right: [handle_mid, handle_right]

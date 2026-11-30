@@ -1,0 +1,72 @@
+<mujoco model="bimanual_dual_push_buttons">
+  <!-- PerAct^2 / bimanual RLBench task 'bimanual_dual_push_buttons', converted from CoppeliaSim by sim/tools/import_peract2.py.
+       World frame = RLBench's; the dual Panda in RLBench's layout. -->
+  <compiler autolimits="true" angle="radian" meshdir="../../assets" texturedir="../../assets" balanceinertia="true"/>
+  <include file="../../assets/robots/franka_panda/dual_panda_peract2.xml"/>
+  <option timestep="0.002" impratio="10" integrator="implicitfast" noslip_iterations="3">
+    <flag multiccd="enable"/>
+  </option>
+  <size memory="50M"/>
+  <visual>
+    <global azimuth="180" elevation="-25"/>
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.6 0.6 0.6" specular="0 0 0"/>
+  </visual>
+  <statistic extent="1.8" center="0.3 0 1"/>
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072"/>
+    <texture name="groundplane" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" mark="edge"
+             markrgb="0.8 0.8 0.8" width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texrepeat="5 5" texuniform="true" reflectance="0.2"/>
+    <mesh name="arena/mesh_ed4410df04" file="props/peract2/arena/ed4410df04.obj" inertia="shell"/>
+  </asset>
+  <contact>
+    <exclude body1="world" body2="push_buttons_target0/target_button_joint0/target_button_topPlate0"/>
+    <exclude body1="world" body2="push_buttons_target1/target_button_joint1/target_button_topPlate1"/>
+    <exclude body1="world" body2="push_buttons_target2/target_button_joint2/target_button_topPlate2"/>
+  </contact>
+  <worldbody>
+    <light directional="true" pos="0 0 3.5" dir="0 0 -1"/>
+    <geom name="floor_visual" type="plane" size="0 0 0.05" material="groundplane" group="2" contype="0" conaffinity="0"/>
+    <geom name="ResizableFloor_5_25/ResizableFloor_5_25_element" type="box" size="2.5 2.5 0.02" pos="0 0 -0.0200001" quat="1 0 0 0" group="3" rgba="1 0.8033 1 1"/>
+    <geom name="workspace" type="box" size="0.325 0.455 0.0005" pos="0.25 0 0.752" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="0.81 1 1 1"/>
+    <geom name="diningTable_0" type="box" size="0.0150002 0.55 0.800001" pos="0.29999 8.15555e-08 0.735" quat="0.707097 -9.49949e-08 -0.707116 6.51926e-08" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_1" type="box" size="0.0200004 0.0200189 0.360001" pos="1.05 -0.5 0.36002" quat="1 -2.64287e-05 -1.30655e-05 -1.11438e-07" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_2" type="box" size="0.0200001 0.0200205 0.360002" pos="1.05 0.5 0.36002" quat="1 -2.84553e-05 -1.35713e-05 1.58871e-08" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_3" type="box" size="0.0200004 0.020019 0.360001" pos="-0.45 0.5 0.35998" quat="1 -2.63393e-05 -1.30655e-05 -1.11439e-07" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable_4" type="box" size="0.0200001 0.0200806 0.360005" pos="-0.45 -0.5 0.35998" quat="0.707107 8.86927e-05 -8.87686e-05 -0.707107" group="3" rgba="0.2 0.2 1 1"/>
+    <geom name="diningTable/diningTable_visible" type="mesh" mesh="arena/mesh_ed4410df04" pos="0.3 1.04394e-12 0.375" quat="1 -1.1327e-07 -1.3487e-05 -2.10734e-08" group="2" contype="0" conaffinity="0" rgba="0.9971 0.9819 0.6188 1"/>
+    <geom name="push_buttons_boundary" type="box" size="0.258 0.339 0.0005" pos="0.25 0 0.752" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="1 1 1 1"/>
+    <geom name="push_buttons_target0" type="box" size="0.05 0.05 0.0105" pos="0.25 -0.2 0.7605" quat="1 0 0 0" group="0" rgba="0.5 0.5 0 1"/>
+    <geom name="push_buttons_target1" type="box" size="0.05 0.05 0.0105" pos="0.25 0 0.7605" quat="1 0 0 0" group="0" rgba="1 0.5 0 1"/>
+    <geom name="push_buttons_target2" type="box" size="0.05 0.05 0.0105" pos="0.25 0.2 0.7605" quat="1 0 0 0" group="0" rgba="0 0.5 1 1"/>
+    <geom name="push_buttons_boundary_right" type="box" size="0.258 0.2034 0.0005" pos="0.25 -0.2 0.752" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="1 1 1 1"/>
+    <geom name="push_buttons_boundary_left" type="box" size="0.258 0.2034 0.0005" pos="0.25 0.225 0.752" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="1 1 1 1"/>
+    <site name="push_buttons_target0/waypoint0" size="0.005" pos="0.25 -0.2 0.843501" quat="-5.69993e-15 -7.54979e-08 1 -7.54979e-08" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="push_buttons_target1/waypoint1" size="0.005" pos="0.25 -0.016 0.843501" quat="-5.69993e-15 -7.54979e-08 1 -7.54979e-08" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="push_buttons_target0/waypoint0/waypoint2" size="0.005" pos="0.25 -0.2 0.76838" quat="-5.69993e-15 -7.54979e-08 1 -7.54979e-08" group="4" rgba="0 0.6 1 0.5"/>
+    <site name="push_buttons_target1/waypoint1/waypoint3" size="0.005" pos="0.25 -0.0160001 0.76838" quat="-5.69993e-15 -7.54979e-08 1 -7.54979e-08" group="4" rgba="0 0.6 1 0.5"/>
+    <body name="push_buttons_target0/target_button_joint0/target_button_topPlate0" pos="0.25 -0.2 0.780431" quat="1 0 0 0">
+      <joint name="push_buttons_target0/target_button_joint0" type="slide" pos="0 0 -0.0409498" axis="0 0 1" ref="0.003" armature="0.01" range="-0.007 0.003" damping="0.1"/>
+      <inertial pos="8.38275e-11 1.52072e-10 1.50897e-21" mass="0.068522" fullinertia="1.33618e-05 1.33618e-05 2.66886e-05 -1.76685e-21 9.96805e-14 -1.97422e-13"/>
+      <geom name="push_buttons_target0/target_button_joint0/target_button_topPlate0_2" type="cylinder" size="0.028 0.000875" pos="0 0 0" quat="1 0 0 0" group="0" rgba="1 0 0 1"/>
+      <geom name="push_buttons_target0/target_button_joint0/target_button_topPlate0/target_button_wrap0" type="cylinder" size="0.028 0.005" pos="0 2.30371e-15 -0.00303078" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="1 0 0 1"/>
+    </body>
+    <body name="push_buttons_target1/target_button_joint1/target_button_topPlate1" pos="0.25 0 0.780431" quat="1 0 0 0">
+      <joint name="push_buttons_target1/target_button_joint1" type="slide" pos="0 0 -0.0409498" axis="0 0 1" ref="0.003" armature="0.01" range="-0.007 0.003" damping="0.1"/>
+      <inertial pos="8.38275e-11 1.52072e-10 1.50897e-21" mass="0.068522" fullinertia="1.33618e-05 1.33618e-05 2.66886e-05 -1.76685e-21 9.96805e-14 -1.97422e-13"/>
+      <geom name="push_buttons_target1/target_button_joint1/target_button_topPlate1_2" type="cylinder" size="0.028 0.000875" pos="0 0 0" quat="1 0 0 0" group="0" rgba="1 0 0 1"/>
+      <geom name="push_buttons_target1/target_button_joint1/target_button_topPlate1/target_button_wrap1" type="cylinder" size="0.028 0.005" pos="0 2.30926e-15 -0.00303078" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="1 0 0 1"/>
+    </body>
+    <body name="push_buttons_target2/target_button_joint2/target_button_topPlate2" pos="0.25 0.2 0.780431" quat="1 0 0 0">
+      <joint name="push_buttons_target2/target_button_joint2" type="slide" pos="0 0 -0.0409498" axis="0 0 1" ref="0.003" armature="0.01" range="-0.007 0.003" damping="0.1"/>
+      <inertial pos="8.38275e-11 1.52072e-10 1.50897e-21" mass="0.068522" fullinertia="1.33618e-05 1.33618e-05 2.66886e-05 -1.76685e-21 9.96805e-14 -1.97422e-13"/>
+      <geom name="push_buttons_target2/target_button_joint2/target_button_topPlate2_2" type="cylinder" size="0.028 0.000875" pos="0 0 0" quat="1 0 0 0" group="0" rgba="1 0 0 1"/>
+      <geom name="push_buttons_target2/target_button_joint2/target_button_topPlate2/target_button_wrap2" type="cylinder" size="0.028 0.005" pos="0 2.30371e-15 -0.00303078" quat="1 0 0 0" group="2" contype="0" conaffinity="0" rgba="1 0 0 1"/>
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="init"
+      qpos="3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 0.04 0.04 3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 0.04 0.04 0.003 0.003 0.003"
+      ctrl="3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 255 3.57795e-09 0.174533 3.30501e-08 -0.872665 -1.14096e-07 1.22173 0.785398 255"/>
+  </keyframe>
+</mujoco>

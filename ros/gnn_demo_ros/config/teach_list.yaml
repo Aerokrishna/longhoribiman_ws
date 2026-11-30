@@ -1,0 +1,17 @@
+# The poses to teach, in order (calibrate node). Every pose: the TCP (fr3_hand_tcp) where the skill ends, gripper
+# pointing straight down. Hovers (+15 cm), the carry translation and all approach paths are derived from these.
+poses:
+  - {arm: left,  name: home,         hint: "free space above the table, gripper down, about 35 cm above the table"}
+  - {arm: right, name: home,         hint: "free space above the table, gripper down, about 35 cm above the table"}
+  - {arm: left,  name: apple_l1,     hint: "apple at l1: fingers open around the apple's centre (where it is grasped)"}
+  - {arm: right, name: orange_r1,    hint: "orange at r1: fingers open around its centre"}
+  - {arm: right, name: lemon_r2,     hint: "lemon at r2: fingers open around its centre"}
+  - {arm: left,  name: push_start,   hint: "basket at HOME. Close the gripper (c). Fingertips 2-3 cm outside the basket's outer (+y) wall, about 1/3 of the wall height, on the line through its centre towards the middle spot"}
+  - {arm: left,  name: push_end,     hint: "basket at MID, against the stop. Closed fingertips touching its outer wall, same height as push_start"}
+  - {arm: left,  name: drop_L,       hint: "basket at MID: hand above the basket's left end, a held fruit's bottom ~2 cm above the rim. Long side of the hand along x (front-back)"}
+  - {arm: right, name: drop_R1,      hint: "basket at MID: above the basket's right end (first fruit), fruit bottom ~2 cm above the rim"}
+  - {arm: right, name: drop_R2,      hint: "basket at MID: next to drop_R1 (second fruit), so the two do not land on each other"}
+  - {arm: left,  name: handle_mid,   hint: "basket at MID: top-down pinch on the LEFT handle (where it will be grasped)"}
+  - {arm: right, name: handle_mid,   hint: "basket at MID: top-down pinch on the RIGHT handle"}
+  - {arm: left,  name: handle_right, hint: "put the basket at bk-RIGHT by hand: top-down pinch on the LEFT handle"}
+  - {arm: right, name: handle_right, hint: "basket at bk-RIGHT: top-down pinch on the RIGHT handle"}

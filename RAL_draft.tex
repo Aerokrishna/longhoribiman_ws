@@ -1,0 +1,751 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%2345678901234567890123456789012345678901234567890123456789012345678901234567890
+%        1         2         3         4         5         6         7         8
+
+\documentclass[letterpaper, 10 pt, conference]{ieeeconf}  % Comment this line out if you need a4paper
+
+%\documentclass[a4paper, 10pt, conference]{ieeeconf}      % Use this line for a4 paper
+
+\IEEEoverridecommandlockouts                              % This command is only needed if
+                                                          % you want to use the \thanks command
+
+\overrideIEEEmargins                                      % Needed to meet printer requirements.
+
+%In case you encounter the following error:
+%Error 1010 The PDF file may be corrupt (unable to open PDF file) OR
+%Error 1000 An error occurred while parsing a contents stream. Unable to analyze the PDF file.
+%This is a known problem with pdfLaTeX conversion filter. The file cannot be opened with acrobat reader
+%Please use one of the alternatives below to circumvent this error by uncommenting one or the other
+%\pdfobjcompresslevel=0
+%\pdfminorversion=4
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{pifont}
+\usepackage{xcolor}
+\usepackage{cite}
+
+% Table captions in ieeeconf's layout (number on its own line, centred above the table), but "Table I" and the
+% caption text in normal case instead of capitals / small caps
+\makeatletter
+\let\@origmakecaption\@makecaption
+\def\@captypetable{table}
+\renewcommand{\tablename}{Table}
+\long\def\@makecaption#1#2{%
+  \ifx\@captype\@captypetable
+    \begin{center}\normalfont\footnotesize #1\\ #2\end{center}%
+  \else
+    \@origmakecaption{#1}{#2}%
+  \fi}
+\makeatother
+
+\newcommand{\method}{\textsc{[Name]}}                       % TODO: method name
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\cmark}{\ding{51}}
+\newcommand{\xmark}{\ding{55}}
+\newcommand{\pmark}{$\circ$}                                % partial
+\newcommand{\sk}[1]{\texttt{#1}}
+
+\title{\LARGE \bf
+Preparation of Papers for IEEE Sponsored Conferences & Symposia
+}
+% TODO: working title
+
+
+\author{Shreyas Kumar, Shashwat Gupta, Jihong Zhu, Ravi Prakash% <-this % stops a space
+\thanks{*This work was not supported by any organization}% <-this % stops a space
+\thanks{$^{1}$Albert Author is with Faculty of Electrical Engineering, Mathematics and Computer Science,
+        University of Twente, 7500 AE Enschede, The Netherlands
+        {\tt\small albert.author@papercept.net}}%
+\thanks{$^{2}$Bernard D. Researcheris with the Department of Electrical Engineering, Wright State University,
+        Dayton, OH 45435, USA
+        {\tt\small b.d.researcher@ieee.org}}%
+}
+
+
+\begin{document}
+
+
+
+\maketitle
+\thispagestyle{empty}
+\pagestyle{empty}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+
+Two arms can coordinate in distinct ways: they can act independently and asynchronously, share a workspace, one arm enables the other, or be physically coupled. A long-horizon bimanual task requires switching between these modes many
+times. We ask whether a single learned high-level policy, given a library of \emph{skill sets} (abstract
+bimanual motions that together form a near-exhaustive vocabulary), can compose them into long-horizon bimanual
+tasks. Existing planners fix the coordination mode in their formulation, build on small, task-specific skill libraries
+such as pick, place and handover, need hand-specified domains, take seconds to minutes per plan and execute open
+loop. We present \method{}, a graph neural network policy over ten primitives, derived from skill sets by
+attaching preconditions and effects. Whenever an arm becomes free or the scene changes, it selects the next joint
+step of both arms within milliseconds, and all five coordination modes emerge from this composition rather than
+being built into the skills. A generator of task contexts and a CP-SAT (constrained programming satisfiability) based teacher, which labels any state,
+including disturbed and asynchronous ones, with all of its step-optimal next joint steps, supervise the policy
+through behaviour cloning and DAgger. In simulation and on a real dual-arm robot, one policy solves rearrangement, articulated and contact-rich assembly tasks, generalises to unseen task
+compositions, unseen container types and scenes larger than the teacher can solve, and recovers from drops,
+displacements and joint disturbances during execution, deciding \todo{X}$\times$ faster than replanning with the
+teacher at \todo{Y}\% of its plan quality.
+
+\end{abstract}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{INTRODUCTION}
+
+% TODO: introduction
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{RELATED WORK}
+\label{sec:related}
+
+We characterise bimanual coordination with five classes~\cite{krebs2022,smith2012}: \emph{independent--asynchronous} (A), the arms perform unrelated actions at their own pace;
+\emph{independent with spatial coordination} (B), unrelated actions that must avoid each other in a shared
+workspace; \emph{independent--synchronous} (C), unrelated actions executed in time with each other;
+\emph{dependent--asynchronous} (D), one arm's action enables the other's under a precedence constraint, for
+example repositioning an object into the other arm's reach; and \emph{dependent--synchronous} (E), physically or
+functionally coupled actions, for example one arm holding a part while the other inserts a peg.
+Fig.~\ref{fig:taxonomy} arranges the classes along three dimensions, spatial coordination, temporal coordination
+and task or physical dependency: A lies outside all three, B and C are spatial and temporal coordination without
+dependency, D is dependency without synchrony, and E is dependency with synchrony. For each approach we ask which
+of these classes it can produce, and from which skill vocabulary.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{coordination_venn.pdf}
+  \caption{Bimanual coordination along three dimensions. Badges give the coordination classes A--E; each region
+  shows an example and the primitives of Table~\ref{tab:primitives} that produce it ($\parallel$: in the same joint
+  step; $\rightarrow$: in consecutive steps). Class A lies outside all three sets.}
+  \label{fig:taxonomy}
+\end{figure}
+
+\subsection{Classical Task Planning for Multi-Arm Manipulation}
+
+\textit{Logic- and constraint-based planners.} Pan \textit{et al.}~\cite{pan2021} encode multi-arm task planning
+as a satisfiability-modulo-theories(SMT) problem with one action per robot per step, and grow the horizon until the
+problem is satisfiable, which yields plans with the fewest synchronous steps; a scheduler and a sampling-based
+motion planner ground the plan, and motion failures are fed back to the solver as constraints. The lockstep
+formulation imposes C on actions that could run as A, and handover is the only coupled interaction. Behrens
+\textit{et al.}~\cite{behrens2019} solve task allocation, ordering and timed motion jointly with constraint
+programming over ordered visiting constraints and precomputed roadmaps, producing asynchronous, makespan-optimised
+schedules for up to 200 objects in under three minutes; they produce A and B, but the decomposition of the task
+into actions, and hence every D relation, is given as input. Hatmabadi \textit{et al.}~\cite{hatmabadi2027} parallelise a sequential PDDLStream plan for two
+heterogeneous robots with a SAT solver that interleaves action groups under handover-adjacency and assembly-order
+constraints, reducing execution time by 20--25\%; A is added after the fact, while arm roles, handovers, grasps
+and the D relations (handover adjacency, assembly order) remain fixed by the sequential plan.
+
+\textit{Optimisation-based planners.} Chen \textit{et al.}~\cite{chen2022} combine a mixed-integer program (MIP) for task
+assignment with priority-based multi-agent path finding for multi-arm assembly, including support tasks in which
+one arm holds a part while another attaches it, at the cost of 741--1289 CPU-hours of precomputation per structure;
+this covers A, B and a single E pattern (support-hold). Shome \textit{et al.}~\cite{shome2021} solve monotone
+two-arm rearrangement with matching and travelling-salesman formulations, minimising travel distance under strict
+synchrony, i.e.\ B executed as C. Hartmann \textit{et al.}~\cite{hartmann2023} plan
+long-horizon multi-robot construction by decomposition, optimisation and space-time sampling, but report planning
+times too long for online replanning.
+
+\textit{Search-based planners.} Toussaint and Lopes~\cite{toussaint2017} search over logic-geometric programs for
+cooperative manipulation with multi-bound tree search. Zhang \textit{et al.}~\cite{zhang2023} combine mixed-integer
+programming with Monte-Carlo tree search (MCTS) over task skeletons, using binary geometric predicates (reachability,
+occlusion, handover feasibility) and predefined handover points; arms move in lockstep and handover is the only
+coupled interaction. MODAP~\cite{gao2024} couples heuristic task search with per-arm asynchronous execution,
+GPU-accelerated motion generation and time-optimal path parameterisation, shortening execution by 29--44\%; it
+produces A and B, with handover as the only form of D/E. SDAR~\cite{zhang2025} decomposes non-monotone
+rearrangement through a dependency graph and selects feasible candidates with batched inverse kinematics, at about
+5\,s per step and with synchronous arm motion.
+
+\textit{Planning under execution failures.} Pan \textit{et al.}~\cite{pan2022} model failing executions with
+learned per-action success beliefs and feed failures back into planning, and TAMPER~\cite{pan2024} executes task
+and motion plans on a real robot with scripted recovery behaviours; both address a single arm.
+
+Together, these methods solve sequencing and arm assignment well, often with optimality guarantees. They share
+five properties: each covers a fixed subset of the coordination classes, set by its formulation rather than by the
+task; the domain abstraction (reachability regions, grasp sets, handover points, roadmaps, rule orders) is
+specified by hand for each scene; each instance is solved from scratch, in seconds to minutes or after hours of
+precomputation; execution is open loop, with replanning limited to planning-time feedback or motion-level
+fallbacks; and the skill vocabulary is essentially pick, place, handover and buffer. This vocabulary covers A, B
+and the handover form of D/E, but contains no joint carrying, holding, pushing, insertion or
+joint actuation, so most of E cannot be expressed, and every new task family needs new operators.
+
+\subsection{Learned High-Level Policies over Skills}
+
+Wan \textit{et al.}~\cite{wan2025} train single-arm and bimanual skills with reinforcement learning (pushing,
+rotating, bimanual pick-and-place) and learn a Transformer that schedules them from a dataset of skill
+compositions, producing parallel, sequential and coordinated behaviour. The skill library is chosen for the tasks
+studied and contains no handover, holding, joint carrying or insertion; only successful rollouts are used for
+training, and execution is neither monitored nor replanned.
+
+ARCH~\cite{sun2024} addresses long-horizon, high-precision assembly with a hierarchy of parameterised primitives,
+implemented by motion planning or reinforcement learning, and a high-level policy learned by imitation from a few
+demonstrations. It is single-armed, its four primitives are specific to assembly, and robustness comes only from
+the recoveries present in the demonstrations.
+
+Hierarchical planning with black-box skills~\cite{blackbox2025} wraps heterogeneous existing skills (motion-planned,
+learned, force-controlled) as composable primitives with kinematic envelopes and connects them through motion
+plans under a symbolic planner with backtracking. Its skills are tied to particular objects and tasks, the high
+level is a classical planner that learns nothing from experience, arm usage is fixed inside each skill, and only
+pose noise is handled online.
+
+In all three, the skill library is chosen for the tasks studied: it is neither complete with respect to bimanual
+motion nor reusable across task families. Coordination is either absent~\cite{sun2024}, limited to what the
+skills provide~\cite{wan2025}, or fixed inside each skill~\cite{blackbox2025}, so the high level cannot choose
+the coordination class.
+
+\subsection{End-to-End Bimanual Policies}
+
+\todo{ACT / ALOHA, Mobile ALOHA, RDT-1B, $\pi_0$ and other VLA policies for bimanual manipulation; bimanual
+benchmarks (RoboTwin, BiGym).}
+
+\todo{Learned planning and scheduling with graph neural networks: Wang and Gombolay (RA-L 2020), PLOI, Kim and
+Shimanuki (relational value functions for TAMP), ASNets.}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{LIMITATIONS OF EXISTING APPROACHES AND PROBLEM STATEMENT}
+
+Table~\ref{tab:comparison} summarises the reviewed approaches along the capabilities required for generalist
+bimanual manipulation. From it we derive four open problems, which this paper addresses.
+
+\begin{table*}[t]
+  \centering
+  \caption{Capabilities of task-level approaches for multi-arm manipulation. Coordination classes: A
+  independent--asynchronous, B independent with spatial coordination, C independent--synchronous, D
+  dependent--asynchronous, E dependent--synchronous. \cmark: supported; \pmark: partly supported (e.g.\ only
+  through handover, or imposed rather than chosen); \xmark: not supported; --: not applicable or not reported.}
+  \label{tab:comparison}
+  \renewcommand{\arraystretch}{1.15}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccccl ccc c@{}}
+    \toprule
+    & & \multicolumn{5}{c}{Coordination class} & & & & & \\
+    \cmidrule(lr){3-7}
+    Method & Role alloc. & A & B & C & D & E & Skill vocabulary & Artic.\ / insert. & Online recovery & Learned, transfers & Decision time \\
+    \midrule
+    Pan \textit{et al.}~\cite{pan2021}            & \cmark & \xmark & \cmark & \cmark & \pmark & \pmark & pick, place, handover & \xmark & \pmark & \xmark & 1--70\,s \\
+    Behrens \textit{et al.}~\cite{behrens2019}    & \cmark & \cmark & \cmark & \xmark & \xmark & \xmark & given action sequence & \xmark & \xmark & \xmark & $<$3\,min \\
+    Chen \textit{et al.}~\cite{chen2022}          & \cmark & \cmark & \cmark & \xmark & \pmark & \pmark & pick, place, support-hold & \pmark & \xmark & \xmark & CPU-hours \\
+    Shome \textit{et al.}~\cite{shome2021}        & \cmark & \xmark & \cmark & \cmark & \xmark & \xmark & pick, place & \xmark & \xmark & \xmark & -- \\
+    Zhang \textit{et al.}~\cite{zhang2023}        & \cmark & \xmark & \cmark & \cmark & \pmark & \pmark & pick, place, handover & \xmark & \xmark & \xmark & 20--360\,s \\
+    MODAP~\cite{gao2024}                          & \cmark & \cmark & \cmark & \xmark & \pmark & \pmark & pick, place, handover & \xmark & \xmark & \xmark & -- \\
+    SDAR~\cite{zhang2025}                         & \cmark & \xmark & \cmark & \cmark & \pmark & \xmark & pick, place, buffer & \xmark & \pmark & \xmark & $\approx$5\,s/step \\
+    Hatmabadi \textit{et al.}~\cite{hatmabadi2027}& \pmark & \pmark & \pmark & \xmark & \cmark & \pmark & pick, place, handover, insert & \pmark & \xmark & \xmark & 75--80\,s \\
+    Wan \textit{et al.}~\cite{wan2025}            & \cmark & \cmark & \pmark & \cmark & \xmark & \pmark & push, rotate, bimanual pick & \xmark & \xmark & \cmark & -- \\
+    ARCH~\cite{sun2024}                           & --     & --     & --     & --     & --     & --     & 4 assembly primitives (one arm) & \cmark & \pmark & \cmark & -- \\
+    Black-box skills~\cite{blackbox2025}          & \xmark & \xmark & \xmark & \pmark & \xmark & \pmark & task-specific, arm usage fixed & \pmark & \pmark & \xmark & -- \\
+    \midrule
+    \method{} (ours)                              & \cmark & \cmark & \pmark & \cmark & \cmark & \cmark & 10 primitives from 8 skill sets & \cmark & \cmark & \cmark & \todo{ms} \\
+    \bottomrule
+  \end{tabular}}
+\end{table*}
+% TODO: check every cell against the papers; in particular the A--E columns (inferred from the review text) and
+% whether Shome et al. include handoffs. Ours: B is partial because the policy only orders actions through the
+% joint-step rule and reach flags; collision avoidance is left to the executor.
+
+\textbf{P1: Coordination.} A bimanual system must decide, at every point of a task, which arm acts and in which
+coordination class (A--E). 
+% A long-horizon task switches between classes many times: two items are placed
+% independently (A), one arm pushes a box into the other arm's reach (D), and one arm holds a jar while the other
+% turns its lid (E). 
+Each reviewed approach covers a fixed subset of the classes, set by its formulation rather than
+by the task: lockstep planners~\cite{pan2021,shome2021,zhang2023,zhang2025} impose C on actions that could run as
+A; asynchronous schedulers~\cite{behrens2019,gao2024} produce A and B but take the D relations as
+input~\cite{behrens2019,chen2022,hatmabadi2027}; parallelism is added only after a sequential plan has fixed roles
+and handovers~\cite{hatmabadi2027}; and E appears only as handover at predefined
+points~\cite{pan2021,zhang2023,gao2024} or as a single support-hold pattern~\cite{chen2022}. The second arm is
+modelled as a resource competing for space and time, rarely as a means of enabling the other arm's action (D), and
+no approach chooses among all five classes at every step.
+
+\textbf{P2: Generalisation.} A new task, object or scene requires new operators, reachability regions, handover
+points, grasp sets, roadmaps or rule orders, and every instance is solved from scratch. Learned high-level
+policies~\cite{wan2025,sun2024} amortise planning, but are trained on small, task-specific skill libraries and do not
+transfer across task categories. No existing approach uses one policy, trained once, for rearrangement,
+articulated-object and assembly tasks, or evaluates it on task compositions, object types and scene sizes not seen
+in training.
+
+\textbf{P3: Online recovery.} All reviewed planners assume a deterministic world with full observability and
+execute open loop; replanning happens at planning time or through motion-level fallbacks. Their state
+representations cannot express off-nominal situations such as a hand that has lost its object, a two-arm object
+in the air, or an action still running on one arm, and their planning times of seconds to minutes are too long to
+react while the other arm is still moving. Learned schedulers train on successful rollouts only~\cite{wan2025} or
+recover only as demonstrated~\cite{sun2024}.
+
+\textbf{P4: Skill vocabulary.} The skills available at the task level are neither sufficient nor general.
+Multi-arm planners use pick, place, handover and buffer; learned schedulers use skills chosen for the tasks
+studied~\cite{wan2025,sun2024}; and black-box skill libraries fix arm usage inside each skill~\cite{blackbox2025}.
+Insertion appears only in~\cite{hatmabadi2027} and, for a single arm, in~\cite{sun2024}; coupled phases such as
+joint lifting or holding a part during insertion are delegated to unplanned
+controllers~\cite{behrens2019,chen2022}; and articulated objects (drawers, doors, screw lids) are not planned for.
+Without skills for joint carrying, holding, pushing, insertion and joint actuation, class E
+cannot be planned, long-horizon tasks that combine articulation, insertion and rearrangement remain
+unaddressed at the task level, and every new task family requires new skills.
+
+\textbf{This paper.} We ask whether a single high-level policy, given a fixed library of skill sets, can compose
+long-horizon bimanual tasks while addressing P1--P4. A \emph{skill set} is an abstract bimanual motion: a
+self-contained, parameterised controller that drives one arm or both arms through one kind of motion, without
+task knowledge. The library $\mathcal{S}=\{\sigma_1,\dots,\sigma_8\}$ is designed as a near-exhaustive vocabulary
+of bimanual motion. From it we derive ten \emph{primitives} $\mathcal{P}$ by attaching preconditions and effects
+over a scene graph; one skill set can yield several primitives (the gripper skill set $\sigma_2$ yields \sk{grasp},
+\sk{release} and \sk{letgo}), and the policy acts on primitives (Table~\ref{tab:primitives}). Apart from the joint
+skill sets $\sigma_3$ and $\sigma_4$, no skill set encodes coordination: which arm acts, in which class, and when
+is decided by the policy.
+For the skill vocabulary (P4), $\mathcal{S}$ spans reaching, grasping, pushing, insertion, turning of prismatic,
+revolute and screw joints, joint carrying, handover and holding, with generic rules for
+gating, assembly order and stabilisation.
+For coordination (P1), the policy chooses among all legal joint steps over $\mathcal{P}$ for both arms, so the
+classes A--E arise from composition, and it is supervised by a teacher whose plans are step-optimal in role
+allocation and parallelism.
+For generalisation (P2), every task is expressed in one scene-graph representation and the same closed set of
+primitives, and a generator of task contexts produces training tasks across rearrangement, articulated and assembly
+categories.
+For online recovery (P3), the teacher labels any state, including disturbed and asynchronous ones, the policy is
+refined with DAgger on such states, and each decision takes milliseconds.
+
+\section{METHOD}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\method{} consists of a vocabulary of skill sets and primitives with generic rules, a generator of task contexts, a
+CP-SAT teacher, a scene-graph policy trained by behaviour cloning and DAgger, and an event-driven executor
+(Fig.~\ref{fig:overview}). We describe them in this order.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{overview.pdf}
+  \caption{Overview of \method{}. (a) Offline: the task context generator produces contexts
+  $(\mathcal{O},\mathcal{R},\mathcal{G},\Phi,s_0,g)$; the CP-SAT teacher plans with the fewest joint steps
+  and labels every state $s$ along its plans, lockstep and asynchronous, with all optimal first steps $Y^*(s)$ and
+  the cost-to-go $c^*(s)$; behaviour cloning trains the GNN policy $\pi_\theta$ and value $V_\theta$, and DAgger rolls
+  out $\pi_\theta$ with asynchrony and perturbations so the teacher labels the new states. (b) Runtime: the state
+  read from the scene is turned into the legal action set $\mathcal{L}(s)$ and the scene graph $\mathcal{G}(s)$; the
+  GNN scores every joint step in $\mathcal{L}(s)$ (or, while one arm is busy, the free arm's choices in
+  $\mathcal{L}_a(s')$), and the chosen step is executed through the skill sets; the loop runs again whenever an arm
+  becomes free or the scene changes. The task facts $\Phi$ (red, dashed) are read by the teacher and, at runtime, by
+  the legal action set and the scene graph (\emph{reach} edges, $\mathit{accessible}$, $\mathit{empty}$); they come from
+  the generator in training and from a VLM and IK at deployment. Numbers are those of the drawer running example.}
+  \label{fig:overview}
+\end{figure*}
+
+\subsection{Skill Sets and Primitives}
+\label{sec:skills}
+
+\textit{Skill sets.} The motion vocabulary consists of eight skill sets, each a deterministic Cartesian controller
+with continuous parameters: $\sigma_1$ moves one arm to a pose; $\sigma_2$ opens or closes a gripper; $\sigma_3$ moves an object held by both hands while
+keeping both grasps; $\sigma_4$ hands an object from one arm to the other; $\sigma_5$ holds an arm at its current
+pose; $\sigma_6$ moves compliantly along the approach axis (insertion); $\sigma_7$ translates or rotates in the tool
+frame, optionally about a pivot (prismatic, revolute and screw joints); and $\sigma_8$ pushes an object
+non-prehensilely until a condition on it holds. Skill sets are abstract: they carry no preconditions, effects or
+task knowledge, and only $\sigma_3$ and $\sigma_4$ drive both arms.
+
+\textit{Primitives.} Tasks are composed from the ten primitives in Table~\ref{tab:primitives}, derived from the
+skill sets. Each is an action schema with symbolic parameters, preconditions and effects, defined below. Because
+preconditions and effects differ, one skill set can yield several primitives: $\sigma_2$ yields \sk{grasp},
+\sk{release} and \sk{letgo}. The primitives are types of physical interaction, not object- or task-specific skills. Coordination is not part of any
+primitive except \sk{carry} and \sk{handover}; the classes arise when the policy composes a primitive with the
+other arm's choice. Class D in particular has no primitive: it arises across steps, when one arm's effect (a release into a shared region, a push into the other
+arm's reach, an opened container) satisfies a precondition of the other arm's next primitive. 
+\begin{table*}[t]
+  \centering
+  \caption{Skill sets (abstract motions) and the primitives derived from them by attaching preconditions and
+  effects. The policy acts on primitives.}
+  \label{tab:primitives}
+  \renewcommand{\arraystretch}{1.15}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lllll@{}}
+    \toprule
+    Skill set & Motion & Primitive & Preconditions (abridged) & Effect \\
+    \midrule
+    $\sigma_1$ & reach & \sk{move}$(a,n)$ & no grasp point held; $\mathit{reach}(a,n)$ & $\mathit{at}(a)=n$ \\
+    $\sigma_2$ & gripper open / close & \sk{grasp}$(a,o)$ & hand empty, at $o$; its region accessible; nothing on $o$ & $\mathit{hold}(a)=o$ \\
+               &                      & \sk{grasp}$(a,p)$ & hand empty, at $p$; $p$ free; its object not shut in & $\mathit{hold}(a)=p$ \\
+               &                      & \sk{release}$(a,r)$ & holds $o$ admitted by $r$; at $r$; $\mathit{accessible}(r)$, $\mathit{empty}(r)$ & $\mathit{loc}(o)=r$, hand empty \\
+               &                      & \sk{letgo}$(a)$ & holds a grasp point; its object not lifted & hand empty \\
+    $\sigma_3$ & joint carry          & \sk{carry}$(L,R,o,r)$ & both hold grasp points of $o$; both reach $r$; $\mathit{accessible}(r)$, $\mathit{empty}(r)$ & $\mathit{loc}(o)=r$, with its contents \\
+    $\sigma_4$ & handover             & \sk{handover}$(a,b,h)$ & $a$ holds $o$; $b$ empty; both reach $h$ & $\mathit{hold}(b)=o$ \\
+    $\sigma_5$ & hold steady          & \sk{hold}$(a)$ & grips something, no action (a label) & none \\
+    $\sigma_6$ & compliant insertion  & \sk{insert}$(a,r)$ & as \sk{release}; $r$ a slot & as \sk{release} \\
+    $\sigma_7$ & motion about a joint axis & \sk{turn}$(a,p,q)$ & holds joint $p$; $\mathit{reach}(a,q)$; not shut in; screw: object held steady & joint at pose $q$ \\
+    $\sigma_8$ & non-prehensile push  & \sk{push}$(a,o,r)$ & hand empty, at $o$; $o$ not held; push path to $r$; both regions accessible, $\mathit{empty}(r)$ & $\mathit{loc}(o)=r$ \\
+    \bottomrule
+  \end{tabular}}
+\end{table*}
+
+\textit{Entities and state.} A scene contains two arms $\mathcal{A}=\{L,R\}$, a set of objects $\mathcal{O}$, a set
+of regions $\mathcal{R}$ and a set of grasp points $\mathcal{G}$. Each object has a kind
+$\kappa(o)\subseteq\{$one-arm, two-arm, pushable$\}$; an object with no kind is fixed (a cabinet, an assembly base,
+a fixture). Regions are the places an object can be: table surfaces, container interiors, the top of a stackable
+block, assembly slots, a handover point in free space, and the closed and open pose of each articulated joint.
+Grasp points are handles; an articulated grasp point carries a joint type (prismatic, revolute or screw). Regions
+and grasp points may be part of an object and then move with it, so containers can be nested and carried with
+their contents. The state is $s=(\mathit{at},\mathit{hold},\mathit{loc})$: the node each hand is at, what each hand
+holds (a one-arm object or a grasp point), the region of each movable object, and the pose of each articulated
+joint.
+% Each of these may be undefined ($\bot$): a hand at no node (after the node it was at was carried away, or
+% after a disturbance), an object in a hand, or a two-arm object lifted in the air, so off-nominal states are
+% ordinary states.
+A goal $g$ is a partial assignment of $\mathit{loc}$: objects to regions and joints to poses.
+
+\textit{Preconditions and effects.} A precondition is a Boolean condition over the state and three predicates,
+which are computed from $s$ and a set of task facts $\Phi$: 
+% the role and capacity of each region, assembly
+% precedence between slots, the objects each region admits, the joints that gate each region, push paths, and
+% reachability of every static node by each arm, together with per-placement reachability for nodes on movable
+% objects. 
+The predicates are $\mathit{reach}(a,n)$, arm $a$ can reach node $n$ in the current state;
+$\mathit{accessible}(r)$, an object can be put into or taken from region $r$; and $\mathit{empty}(r)$, region $r$ has
+spare capacity.
+% A region is accessible if every joint gating it is open, every slot preceding it is filled, a slot on a movable part is held steady, and the region its owner stands in
+% is itself accessible, recursively. 
+An effect assigns new values to state variables; every other variable keeps its
+value. A primitive may be executed only in a state where all its preconditions are true, and it then changes the
+state by its effects alone.
+
+\textit{Generic rules.} Through the preconditions, a small set of rules, the same for every task, produces all
+precedence:
+(R1)~\emph{gating}, a region gated by a joint is accessible only while the joint is open;
+(R2)~\emph{precedence}, a slot is accessible only once the slots before it are filled;
+(R3)~\emph{steadiness}, a slot on a movable part, or a screw joint, is usable only while the part is held by
+something other than the acting arm;
+(R4)~\emph{blocking}, an object cannot be grasped while something stands on it or on a later slot;
+(R5)~\emph{shut-in}, grasp points of an object inside an inaccessible region cannot be used;
+(R6)~\emph{holding}, nothing moves an object while an arm grips one of its grasp points, except a joint carry;
+(R7)~\emph{capacity}, a region holds at most its capacity; and
+(R8)~\emph{persistence}, a state variable changes only through an action effect.
+No action order is written for any task. 
+% An item can be placed into a drawer only while the drawer is open (R1),
+% and closing the drawer makes its interior inaccessible again; if the goal asks for a closed drawer, the order open,
+% place, close follows from R1 and the goal.
+
+\textit{Joint steps.} A decision is a joint step for both arms: one two-arm primitive (\sk{carry},
+\sk{handover}); or one single-arm primitive per arm; one single-arm primitive, the other arm idle or holding. 
+Only if provided that both are executable now, each remains executable after the other, and both orders lead to the same state.
+When one arm is still executing a primitive, its effect is applied in advance, giving $s'$, and the free arm chooses
+alone between its own executable primitives and \emph{wait}.
+\todo{$\Phi$ is specified by the generator in simulation;
+reachability will come from IK and collision checks, and the remaining facts from a VLM that constructs the scene
+symbols from perception (M1--M3). Reachability is assigned per zone rather than computed from geometry, and
+generated contexts have no physical scene (M1, M4).}
+
+\textit{Why not PDDL.} The same rules could be written in PDDL with derived predicates and conditional effects. We
+use this representation instead because (i) one domain serves all tasks: drawers, jars, trays and assemblies
+differ only in facts, not in predicates or operators; (ii) recursive properties of nested scenes (where an object
+is, what moves with a carried container, whether a region inside a container inside a drawer is accessible) are
+generic functions rather than domain-specific axioms; (iii) both arms are first-class: joint steps, two-arm
+primitives, holding and an arm that is still busy are part of the model, whereas PDDL is sequential; (iv) any
+state, including off-nominal ones, is a valid initial state, so every disturbance yields a state the teacher can
+label; (v) the state maps directly onto a fixed graph for the policy; and (vi) task facts and observable
+quantities are explicitly separated.
+
+\subsection{Task Context Generation}
+\label{sec:generator}
+
+A \emph{task context} $(\mathcal{O},\mathcal{R},\mathcal{G},\Phi,s_0,g)$ is everything needed to pose a task: the
+objects, regions and grasp points, the task facts, the initial state and the goal. The generator samples contexts
+directly in this representation. A table has three zones, reached by the left arm only, the right arm only, or
+both, with one to three surfaces each and usually a handover point in free space. Contexts are composed from
+\emph{modules} defined by interaction type rather than object class:
+\emph{items} ($k$ one-arm objects);
+\emph{heavy} (a pushable-only object);
+\emph{carry} (a two-arm object);
+\emph{container}$(j,\kappa)$, a container whose interior is gated by a joint of type $j\in\{$none, prismatic,
+revolute, screw$\}$.
+% (a drawer is (prismatic, fixed), a fridge (revolute, fixed), a jar (screw,
+% one-arm), a bin (none, pushable), a tray (none, two-arm));
+% \emph{stack} (blocks from one arrangement of towers to another);
+% \emph{assembly} (a fixed, held or fixtured base with slots in a random precedence order, parts that carry sub-parts
+% or must be tightened);
+% and \emph{nested} (a filled, closed jar placed inside a closed fridge).
+Which arm reaches which node, slot precedence and goal placements are randomised,
+so arm roles and the need for handovers vary from context to context. As a running example we use a \emph{drawer
+task}: a fixed cabinet whose handle and interior only the right arm reaches, an item on a surface only the left arm
+reaches, and the goal that the item is in the drawer and the drawer is closed.
+
+Contexts are grouped into the categories rearrangement, articulated and assembly. The training set contains 6,000
+contexts with at most five movable objects: 25\% rearrangement, 25\% articulated, 20\% assembly, 20\% two categories
+and 10\% all three; the validation set has 600 contexts with the same shares. Held-out test families contain
+container types never seen in training.
+\subsection{CP-SAT Teacher}
+\label{sec:teacher}
+
+The teacher receives a context and a start state $s$ (any valid state, not only $s_0$), optionally with an arm that
+is busy in the first step, and returns a plan of joint steps. It writes the rules of Sec.~\ref{sec:skills} as
+Boolean constraints over a horizon of $H$ joint steps: a primitive can be chosen at step $t$ only if its
+preconditions hold in the state at $t$, the state at $t{+}1$ follows from its effects, each arm takes at most one primitive per step. The predicates, including the recursive ones, are part of the encoding,
+so every plan respects all preconditions.
+
+Plans are optimised lexicographically, first for the number of joint steps and then for the number of arm actions,
+with the horizon grown until a plan exists. For labels, the teacher enumerates \emph{all} optimal first joint steps
+(up to eight) from a given state, and a context is kept only if its plan is proved optimal within the budget.
+
+\textit{Why a learned policy.}\label{sec:why} A natural alternative is to run the teacher online and replan after
+every event. We do not, for two reasons. \emph{Latency:} a CP-SAT plan takes from a fraction of a second to more
+than a minute (median 0.2--3.2\,s per single-module family; compositions of four to five modules frequently exceed a
+60\,s budget), and labelling every state of a five-object task takes about 65\,s, whereas a disturbance, or the end
+of one arm's primitive while the other arm is still moving, requires a decision on the time scale of the motion;
+the policy decides in about 3\,ms on one CPU thread. \emph{Scale:} proving optimality becomes intractable as tasks
+grow; within 60\,s, about half of the 8-object plans and almost none of the 9--10-object plans are proved, whereas
+the cost of a policy query grows with the size of the scene graph and the number of legal candidates, not with the
+planning horizon. Both use the same task facts $\Phi$: the teacher to plan to the goal, the policy only through the
+legal action set and the scene graph of the current state (Sec.~\ref{sec:repr}). We therefore use the planner where it
+is strong, offline, and distil it into a reactive policy that can be queried at every event and from any state.
+
+\subsection{Scene Graph and Legal Action Set}
+\label{sec:repr}
+
+The policy receives two inputs at every decision: a scene graph of the current state, and the set of legal joint
+steps to choose from. This subsection describes both, and how the policy deals with precedence that the legal set
+blocks.
+
+\textit{Scene graph.}\label{sec:graph} The policy observes the state as a heterogeneous graph
+$\mathcal{G}(s)=(V,X,\{E_r\})$ with one node per arm, object, region and grasp point; the drawer task has 14 nodes
+(Fig.~\ref{fig:graph}). Node features $X\in\{0,1\}^{|V|\times16}$ encode the node type (arm, object, region, grasp
+point, container), the arm side, the object kind, the joint type of grasp points (prismatic, revolute, screw, none),
+and the predicates $\mathit{accessible}$ and $\mathit{empty}$ of regions. Edges are of six relation types, each
+with its inverse (12 edge types): \emph{loc} (object to the region it stands in; joint to its current pose),
+\emph{hold} (arm to what it holds), \emph{at} (arm to its current node), \emph{reach} (arm to every node it can reach
+now), \emph{part} (region or grasp point to its object) and \emph{goal} (object or joint to its goal, only while
+the goal is unmet). The graph contains no names and no object classes. The task facts $\Phi$ are not encoded as
+nodes or features of their own, but the policy depends on them: they determine the \emph{reach} edges and the
+$\mathit{accessible}$ and $\mathit{empty}$ features, and the legal action set below, so at deployment they must be
+provided by perception (a VLM and IK, Sec.~\ref{sec:skills}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{drawer_scene.pdf}
+  \caption{The drawer task after two joint steps, the state of Table~\ref{tab:legal}. (a) The scene in simulation
+  with its nodes: the right arm $R$ holds the handle of the closed drawer, and the left hand $L$ is at the item on
+  its surface $l_1$; $h$ is the handover point. (b) Its scene graph (inverse edges omitted). The drawer interior has
+  $\mathit{accessible}=0$ because the handle is at its closed pose, and $l_1$ has $\mathit{empty}=0$; the goal edge
+  of the handle is absent because its goal (closed) is met.}
+  \label{fig:graph}
+\end{figure}
+
+\textit{Legal action set.}\label{sec:legal} Between the scene graph and the policy sits a layer that computes the
+legal action set $\mathcal{L}(s)$, the only actions the policy can choose from. It evaluates the rules of
+Sec.~\ref{sec:skills} in the current state, using $\Phi$, in three stages.
+\emph{(i) Grounding.} Once per task, every primitive of Table~\ref{tab:primitives} is instantiated with the arms,
+objects, regions and grasp points that object kinds and static reachability allow. The drawer task grounds to 26 primitives; \sk{move}$(L,\mathit{handle})$ or
+\sk{grasp}$(L,\mathit{handle})$, for example, are never grounded, since the left arm cannot reach the handle.
+\emph{(ii) Pruning.} In every state, each grounded primitive is checked against its preconditions and removed if
+one fails: the hand is empty when it should hold something or full when it should be empty, it is not at the
+object or region, the target is out of $\mathit{reach}$, or a region is not $\mathit{accessible}$ or not
+$\mathit{empty}$. The rules R1--R8 act through these checks: in the drawer task,
+\sk{release}$(R,\mathit{drawer})$ is pruned as not accessible (R1) while the handle is closed and becomes legal once
+it is open.
+\emph{(iii) Composition.} The surviving primitives are composed into joint steps as defined in
+Sec.~\ref{sec:skills}; when one arm is busy, the free arm $a$ chooses from $\mathcal{L}_a(s')$, its own legal
+primitives and \emph{wait}. 
+Table~\ref{tab:legal} shows the three stages on the drawer task. $\mathcal{L}$ is passed to the policy as an action
+mask: the policy ranks legal joint steps, and feasibility is never learned. 
+
+\begin{table}[t]
+  \centering
+  \caption{The legal action set layer on the drawer task after two joint steps: the right arm holds the handle of
+  the closed drawer, and the left hand is empty at the item's surface $l_1$. Of 26 grounded primitives, 6 survive
+  pruning and compose into 14 joint steps. $h$: handover point; $m$: shared surface.}
+  \label{tab:legal}
+  \renewcommand{\arraystretch}{1.1}
+  \resizebox{\columnwidth}{!}{%
+  \begin{tabular}{@{}ll@{}}
+    \toprule
+    \multicolumn{2}{@{}l}{\textit{(i) Not grounded}} \\
+    \sk{move}$(L,\mathit{handle})$, \sk{grasp}$(L,\mathit{handle})$, \sk{release}$(L,\mathit{drawer})$ & out of the left arm's reach \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textit{(ii) Grounded, pruned in $s$}} \\
+    \sk{grasp}$(R,\mathit{item})$ & hand not empty \\
+    \sk{release}$(R,\mathit{drawer})$, \sk{release}$(L,l_1)$ & holds no object \\
+    \sk{turn}$(R,\mathit{handle},\mathit{closed})$ & already at that pose \\
+    \sk{handover}$(L,R,h)$ & giver holds no object \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textit{(ii) Surviving primitives}} \\
+    left  & \sk{move}$(L,l_2)$, \sk{move}$(L,m)$, \sk{move}$(L,h)$, \sk{grasp}$(L,\mathit{item})$ \\
+    right & \sk{turn}$(R,\mathit{handle},\mathit{open})$, \sk{letgo}$(R)$ \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textit{(iii) Legal joint steps (14 in total), for example}} \\
+    $\{$\sk{grasp}$(L,\mathit{item})$, \sk{turn}$(R,\mathit{handle},\mathit{open})\}$ & both arms act (optimal) \\
+    $\{$\sk{grasp}$(L,\mathit{item})$, \sk{hold}$(R)\}$ & right arm keeps the handle \\
+    $\{$\sk{turn}$(R,\mathit{handle},\mathit{open})\}$ & left arm idle \\
+    $\{$\sk{letgo}$(R)$, \sk{move}$(L,h)\}$ & \\
+    \midrule
+    \multicolumn{2}{@{}l}{\textit{Gating, later in the task (right hand holds the item at the drawer)}} \\
+    \sk{release}$(R,\mathit{drawer})$ & legal if the handle is open; else pruned, not accessible \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\textit{Unlocking precedence.} The legal set states which primitives are possible now, not which primitive would
+make a blocked one possible. Choosing such an enabling step is what the policy must learn: turning the joint that
+gates a goal region, holding the part whose slot must be steady, filling an earlier slot, clearing the top of a
+stack, or pushing an object into the other arm's reach. These steps make no direct progress towards the goal, and
+they are the source of coordination class D. They are learned from the teacher's labels: in a state where a goal
+region is inaccessible, the optimal first steps are enabling ones, and the policy learns to relate a region with
+$\mathit{accessible}=0$ on its goal path to the grasp points and parts it is connected to through \emph{part}
+edges. 
+\textit{Role allocation and optimality.} No arm is assigned a role in any task. Roles follow from reachability and
+from the teacher's objective, which minimises the number of joint steps and then the number of arm actions. In the drawer task, the optimal plan has 10 joint steps: the right
+arm opens the drawer while the left arm picks up the item; the item is handed over at the free-space point, because
+only the right arm reaches the drawer; and the right arm places it and closes the drawer. Because the labels contain
+all optimal first steps, the policy learns the allocation of roles without copying the solver's arbitrary choice
+among equally good steps.
+
+\subsection{Policy Network}
+\label{sec:net}
+
+\textit{Candidate encoding.} Each legal joint step $c\in\mathcal{L}(s)$ is encoded as two slots, one per arm. A slot
+is a tuple (primitive type, arm node, object node, target node), with 12 primitive types (the primitives of
+Table~\ref{tab:primitives}, with \sk{handover} split into giving and receiving, plus \emph{idle}); a missing object
+or target is empty.
+
+\textit{Encoder.} Node features are embedded linearly, $h_v^{0}=W_\mathrm{in}x_v$, and refined by $L=5$ layers of
+relational message passing. In layer $\ell$, messages of relation $r$ are averaged over a node's incoming
+$r$-edges and summed over relations,
+\begin{equation}
+  m_v^{\ell}=\sum_{r}\frac{1}{|N_r(v)|}\sum_{u\in N_r(v)}W_r^{\ell}h_u^{\ell},\qquad
+\end{equation}
+\begin{equation}
+  h_v^{\ell+1}=\mathrm{LN}\!\left(h_v^{\ell}+\mathrm{MLP}^{\ell}\bigl([h_v^{\ell},m_v^{\ell}]\bigr)\right),
+\end{equation}
+and the graph embedding $g$ is the mean of the final node embeddings. The encoder is permutation-invariant and
+applies to graphs of any size.
+
+\textit{Policy head.} A slot is embedded as $e=E(\text{type})+W_A h_\text{arm}+W_O h_\text{object}+W_T
+h_\text{target}$, with absent nodes contributing zero, and a candidate joint step is scored by
+$f(c)=\mathrm{MLP}([e_L,e_R,g])$. The policy is the softmax over the legal set,
+\begin{equation}
+  \pi_\theta(c\mid s)=\frac{\exp f(c)}{\sum_{c'\in\mathcal{L}(s)}\exp f(c')},
+\end{equation}
+so illegal steps receive no probability mass. The same head scores the free arm's options $\mathcal{L}_a(s')$ in the
+asynchronous case.
+
+\textit{Value head.} $V_\theta(s)=\mathrm{MLP}(g)$ predicts the optimal number of remaining joint steps, scaled by
+$1/20$. It serves as an auxiliary target during training. With hidden size 128, the network has 1.37\,M
+parameters.
+
+\subsection{Training and Labels}
+\label{sec:training}
+
+\textit{Labels.} For every training context, the teacher's plan provides one \emph{lockstep} example per state along
+the plan: the state, the set $Y^*(s)$ of all optimal first joint steps, and the optimal cost-to-go $c^*(s)$. With
+probability $0.3$ per state an \emph{asynchronous} example is added: one arm's primitive of the plan step is taken
+as already running (its effect applied), the teacher replans with that arm idle in the first step, and the free
+arm's optimal choices, including waiting, form the label. The 6,000 training contexts yield 90,491 examples.
+
+\textit{Objective.} The policy is trained to place its probability mass on the set of optimal steps,
+\begin{equation}
+  \mathcal{J}(\theta)=-\log\sum_{y\in Y^*(s)}\pi_\theta(y\mid s)+\lambda\bigl(V_\theta(s)-c^*(s)/20\bigr)^2,
+\end{equation}
+with $\lambda=0.5$. Summing over $Y^*$ treats equally optimal steps as equally correct, so the policy is not forced
+to reproduce the solver's arbitrary choice among them. We train with AdamW (learning rate $10^{-3}$, weight decay
+$10^{-4}$, one-cycle schedule), batches of 64 states, gradient clipping at 1.0, for 30 epochs. At execution time the
+policy acts greedily, $c=\arg\max_{c\in\mathcal{L}(s)}\pi_\theta(c\mid s)$.
+
+
+\textit{DAgger for asynchrony and perturbations.}\label{sec:dagger} Behaviour cloning only visits states on the
+teacher's optimal plans, whereas closed-loop execution reaches states produced by the policy's own mistakes, by
+asynchronous timing and by disturbances. We therefore aggregate data over two DAgger rounds. In each round, the
+current policy is rolled out on 2,500 training contexts under the rules, with two sources of off-distribution
+states:
+\begin{itemize}
+  \item \textit{Asynchrony.} With probability $0.3$ per step, one arm's part of the chosen joint step is applied as
+  running and the other arm decides alone from $\mathcal{L}_a(s')$.
+  \item \textit{Perturbations.} With probability $0.15$ per step, the state is perturbed by one of five disturbance
+  types: an object displaced to another region (with its contents, occasionally into a wrong assembly slot), a held
+  object dropped onto the table, a joint flipped, a grasp lost, or a hand knocked off its node. In addition, two
+  states of the teacher's own plan are perturbed per context.
+\end{itemize}
+Up to eight new states per context are labelled by the teacher from that state, and the policy is fine-tuned for 12
+epochs (learning rate $5\times10^{-4}$) on all data collected so far. The two rounds add 16,932 and 16,610 labelled
+states. \todo{perturbations are symbolic and always lead to a valid state in some region; physical disturbances that
+leave an object between regions are not yet represented (M7, M8, C4).}
+
+\subsection{Execution}
+\label{sec:execution}
+
+\textit{Event-driven decisions.} Execution is closed loop and event-driven. The scene is read into a symbolic state:
+grasps from finger contacts, regions from object poses, joint poses from joint positions. When both arms are free,
+the policy selects a joint step from $\mathcal{L}(s)$. When one arm finishes while the other is still executing, the
+running primitive's effect is applied in advance and the free arm chooses from $\mathcal{L}_a(s')$, either starting
+its next primitive immediately or waiting. A two-arm primitive starts only when both arms are free. After every
+primitive the scene is observed again; a deviation from the predicted state simply yields a new state for the next
+decision, so recovery requires no separate mechanism.
+\textit{Continuous parameters.} Each primitive is executed by a sequence of skill sets
+$\sigma_1$--$\sigma_8$ (Table~\ref{tab:primitives}). Their continuous parameters are computed when the
+primitive starts, from the live object poses and a per-scene binding of symbols to geometry: target poses from the
+sites of the target nodes, grasp poses from one grasp per object, the push direction and distance from the positions
+of the source and target regions, the travel of a prismatic joint and the angle and pivot of a revolute or screw
+joint from the joint model. \todo{the binding is hand-authored per scene; grasps, articulation axes and ranges,
+placement poses and push directions will be inferred by a VLM, a grasp planner and articulation estimation (S1).}
+\todo{target poses are not yet checked for IK feasibility or collisions (M1).}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{thebibliography}{99}
+
+% TODO: verify
+\bibitem{krebs2022} F.~Krebs and T.~Asfour, ``A bimanual manipulation taxonomy,'' \textit{IEEE Robot. Autom.
+Lett.}, vol.~7, no.~4, 2022.
+
+% TODO: verify
+\bibitem{smith2012} C.~Smith, Y.~Karayiannidis, L.~Nalpantidis, X.~Gratal, P.~Qi, D.~V.~Dimarogonas, and
+D.~Kragic, ``Dual arm manipulation---A survey,'' \textit{Robot. Auton. Syst.}, vol.~60, no.~10, 2012.
+
+\bibitem{pan2021} T.~Pan, A.~M.~Wells, R.~Shome, and L.~E.~Kavraki, ``A general task and motion planning
+framework for multiple manipulators,'' in \textit{Proc. IEEE/RSJ Int. Conf. Intell. Robots Syst. (IROS)}, 2021.
+
+\bibitem{behrens2019} J.~K.~Behrens, R.~Lange, and M.~Mansouri, ``A constraint programming approach to
+simultaneous task allocation and motion scheduling for industrial dual-arm manipulation tasks,'' in
+\textit{Proc. IEEE Int. Conf. Robot. Autom. (ICRA)}, 2019.
+
+\bibitem{hatmabadi2027} M.~R.~Hatmabadi, G.~Liu, M.~Omer, H.~Firouzipouyaei, A.~Now\'e, and B.~Vanderborght,
+``Parallelizing task and motion planning in heterogeneous dual-robot systems using satisfiability solver,''
+\textit{Robot. Auton. Syst.}, vol.~207, 2027.
+
+\bibitem{chen2022} J.~Chen, J.~Li, Y.~Huang, C.~Garrett, D.~Sun, C.~Fan, A.~Hofmann, C.~Mueller, S.~Koenig, and
+B.~C.~Williams, ``Cooperative task and motion planning for multi-arm assembly systems,'' arXiv:2203.02475, 2022.
+
+\bibitem{shome2021} R.~Shome, K.~Solovey, J.~Yu, K.~Bekris, and D.~Halperin, ``Fast, high-quality two-arm
+rearrangement in synchronous, monotone tabletop setups,'' \textit{IEEE Trans. Autom. Sci. Eng.}, 2021.
+
+% TODO: verify authors
+\bibitem{hartmann2023} V.~N.~Hartmann, A.~Orthey, D.~Driess, O.~S.~Oguz, and M.~Toussaint, ``Long-horizon
+multi-robot rearrangement planning for construction assembly,'' \textit{IEEE Trans. Robot.}, 2023.
+
+\bibitem{toussaint2017} M.~Toussaint and M.~Lopes, ``Multi-bound tree search for logic-geometric programming in
+cooperative manipulation domains,'' in \textit{Proc. IEEE Int. Conf. Robot. Autom. (ICRA)}, 2017.
+
+% TODO: verify authors
+\bibitem{zhang2023} Z.~Zhang \textit{et al.}, ``Multi-robot geometric task-and-motion planning for collaborative
+manipulation tasks,'' \textit{Auton. Robots}, vol.~47, 2023.
+
+\bibitem{gao2024} K.~Gao, Z.~Ye, D.~Zhang, B.~Huang, and J.~Yu, ``Toward holistic planning and control
+optimization for dual-arm rearrangement,'' arXiv:2404.06758, 2024.
+
+\bibitem{zhang2025} D.~Zhang, B.~Huang, and J.~Yu, ``High-performance dual-arm task and motion planning for
+tabletop rearrangement,'' arXiv:2512.08206, 2025.
+
+% TODO: verify authors
+\bibitem{pan2022} T.~Pan, A.~M.~Wells, R.~Shome, and L.~E.~Kavraki, ``Failure is an option: Task and motion
+planning with failing executions,'' in \textit{Proc. IEEE Int. Conf. Robot. Autom. (ICRA)}, 2022.
+
+% TODO: verify authors
+\bibitem{pan2024} T.~Pan, R.~Shome, and L.~E.~Kavraki, ``Task and motion planning for execution in the real,''
+\textit{IEEE Trans. Robot.}, 2024.
+
+% TODO: verify authors and venue
+\bibitem{wan2025} W.~Wan, F.~Ramos, X.~Yang, and C.~Garrett, ``Learning to plan \& schedule with
+reinforcement-learned bimanual robot skills,'' arXiv, 2025.
+
+% TODO: verify authors and venue
+\bibitem{sun2024} J.~Sun, A.~Curtis, Y.~You, Y.~Xu, M.~Koehle, L.~Guibas, S.~Chitta, M.~Schwager, and H.~Li,
+``ARCH: Hierarchical hybrid learning for long-horizon contact-rich robotic assembly,'' arXiv, 2024.
+
+% TODO: authors and venue
+\bibitem{blackbox2025} \todo{authors}, ``Task and skill planning: Hierarchical robot planning with black-box
+skills,'' \todo{venue}, 2025.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,89 @@
+{
+ "env": "ycb_benchmark/env5_drawer_example",
+ "objects": {
+  "cab": {
+   "body": "drawer_unit",
+   "half": null,
+   "rest": 0.0,
+   "grasp": null
+  },
+  "strawberry": {
+   "body": "strawberry",
+   "half": [
+    0.0226,
+    0.0226,
+    0.0228
+   ],
+   "rest": 0.0228,
+   "grasp": {
+    "type": "top"
+   },
+   "ycb": "012_strawberry"
+  }
+ },
+ "regions": {
+  "l1": {
+   "kind": "surface",
+   "site": "l1",
+   "radius": 0.05
+  },
+  "l2": {
+   "kind": "surface",
+   "site": "l2",
+   "radius": 0.05
+  },
+  "m1": {
+   "kind": "surface",
+   "site": "m1",
+   "radius": 0.05
+  },
+  "r1": {
+   "kind": "surface",
+   "site": "r1",
+   "radius": 0.05
+  },
+  "r2": {
+   "kind": "surface",
+   "site": "r2",
+   "radius": 0.05
+  },
+  "mid": {
+   "kind": "air",
+   "site": "mid"
+  },
+  "drawer-in": {
+   "kind": "interior",
+   "body": "drawer",
+   "site": "drawer-in",
+   "box": [
+    [
+     0.0162,
+     0.0,
+     -0.0118
+    ],
+    [
+     0.07289999999999996,
+     0.176,
+     0.17099999999999999
+    ]
+   ],
+   "moves_with": "drawer-h",
+   "clear": 0.008
+  }
+ },
+ "grasps": {
+  "drawer-h": {
+   "site": "drawer-h",
+   "body": "drawer",
+   "style": "bar",
+   "joint": "drawer",
+   "type": "slide",
+   "travel": 0.18,
+   "open_dir": [
+    -1.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

@@ -1,0 +1,76 @@
+<mujoco model="env2_tray_lift">
+  <!-- Optimality benchmark, env 2 (pddl/tasks/env2_tray_lift.pddl): each arm puts the cube on its side into its half
+       of the tray, then both grasp the tray's end walls (handles) and lift it. Every PDDL region is a site of the
+       same name (where an item's centre rests or is released, or the pinch point on a handle); sim/tools/pddl_map.py
+       binds them. Layout as RoboEval: arm bases raised to (0, +-0.3, 0.75) (assets/robots/franka_panda/dual_panda_raised.xml) facing +x, table top at z = 0.95. -->
+  <compiler autolimits="true" angle="radian" meshdir="../../../assets" texturedir="../../../assets" />
+  <include file="../../../assets/robots/franka_panda/dual_panda_raised.xml" />
+  <option timestep="0.002" impratio="10" integrator="implicitfast" noslip_iterations="3">
+    <flag multiccd="enable" />
+  </option>
+  <size memory="50000000" />
+  <visual>
+    <global azimuth="160" elevation="-25" />
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.6 0.6 0.6" specular="0 0 0" />
+    <rgba haze="0.15 0.25 0.35 1" />
+  </visual>
+  <statistic extent="1.6" center="0.45 0 1" />
+  <default>
+    <default class="item">
+      <geom type="box" condim="3" friction="1.5 0.1 0.01" solref="0.005 1" solimp="0.95 0.99 0.001" />
+    </default>
+    <default class="tray">
+      <geom type="box" condim="3" friction="1 0.005 0.0001" solref="0.004 1" solimp="0.95 0.99 0.001" rgba="0.55 0.4 0.25 1" />
+    </default>
+    <default class="slot">
+      <site type="box" size="0.03 0.03 0.0005" rgba="0.3 0.6 0.9 0.5" />
+    </default>
+  </default>
+  <asset>
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.3 0.5 0.7" rgb2="0 0 0" width="512" height="3072" />
+    <texture name="groundplane" type="2d" builtin="checker" rgb1="0.2 0.3 0.4" rgb2="0.1 0.2 0.3" mark="edge" markrgb="0.8 0.8 0.8" width="300" height="300" />
+    <material name="groundplane" texture="groundplane" texrepeat="5 5" texuniform="true" reflectance="0.2" />
+    <material name="table" rgba="0.62 0.62 0.6 1" specular="0.3" shininess="0.5" />
+  </asset>
+  <worldbody>
+    <light name="top" directional="true" pos="0 0 3.5" dir="0 0 -1" />
+    <body name="floor">
+      <geom name="floor" type="plane" size="0 0 0.05" material="groundplane" />
+    </body>
+    <body name="table" pos="0.6 0 0.475">
+      <geom name="table" type="box" size="0.35 0.75 0.475" material="table" friction="1 0.005 0.0001" />
+    </body>
+
+    <site name="pick-l" class="slot" pos="0.45 0.4 0.95" />
+    <site name="pick-r" class="slot" pos="0.45 -0.4 0.95" />
+
+    <!-- tray: 22 x 42 cm base, 5 cm side walls, 6.6 cm end walls (the handles, pinched across their 1.2 cm) -->
+    <body name="tray" pos="0.55 0 0.95">
+      <freejoint name="tray" />
+      <geom name="tray_base" class="tray" size="0.11 0.21 0.006" pos="0 0 0.006" mass="0.2" />
+      <geom name="tray_side_f" class="tray" size="0.006 0.21 0.025" pos="0.116 0 0.031" mass="0.05" />
+      <geom name="tray_side_b" class="tray" size="0.006 0.21 0.025" pos="-0.116 0 0.031" mass="0.05" />
+      <geom name="tray_end_l" class="tray" size="0.122 0.006 0.033" pos="0 0.216 0.033" mass="0.05" />
+      <geom name="tray_end_r" class="tray" size="0.122 0.006 0.033" pos="0 -0.216 0.033" mass="0.05" />
+      <!-- release points over each half (item centre), pinch points 2 cm below the end-wall tops -->
+      <site name="tray-l" type="sphere" size="0.012" pos="0 0.1 0.04" rgba="0 0 0 0" />
+      <site name="tray-r" type="sphere" size="0.012" pos="0 -0.1 0.04" rgba="0 0 0 0" />
+      <site name="handle-l" type="sphere" size="0.01" pos="0 0.216 0.046" rgba="0 0 0 0" />
+      <site name="handle-r" type="sphere" size="0.01" pos="0 -0.216 0.046" rgba="0 0 0 0" />
+    </body>
+
+    <body name="p" pos="0.45 0.4 0.97">
+      <freejoint name="p" />
+      <geom name="p" class="item" size="0.02 0.02 0.02" mass="0.3" rgba="0.9 0.2 0.2 1" />
+    </body>
+    <body name="q" pos="0.45 -0.4 0.97">
+      <freejoint name="q" />
+      <geom name="q" class="item" size="0.02 0.02 0.02" mass="0.3" rgba="0.2 0.4 0.9 1" />
+    </body>
+  </worldbody>
+  <keyframe>
+    <key name="init"
+      qpos="0 0 0 -1.57079 0 1.57079 -0.7853 0.04 0.04 0 0 0 -1.57079 0 1.57079 -0.7853 0.04 0.04 0.55 0 0.95 1 0 0 0 0.45 0.4 0.97 1 0 0 0 0.45 -0.4 0.97 1 0 0 0"
+      ctrl="0 0 0 -1.57079 0 1.57079 -0.7853 255 0 0 0 -1.57079 0 1.57079 -0.7853 255" />
+  </keyframe>
+</mujoco>

@@ -1,0 +1,504 @@
+{
+  "lift_pot": {
+    "source": "RoboEval roboeval.envs.lift_pot",
+    "scenes": {
+      "lift_pot": [
+        "LiftPot",
+        "LiftPotPosition",
+        "LiftPotOrientation",
+        "LiftPotPositionAndOrientation"
+      ]
+    },
+    "variants": {
+      "LiftPot": {
+        "scene": "lift_pot",
+        "file": "init_states/LiftPot.npz",
+        "samples": 100,
+        "joints": [
+          "kitchenpot/"
+        ],
+        "max_spread": {
+          "kitchenpot/": 0.0
+        }
+      },
+      "LiftPotPosition": {
+        "scene": "lift_pot",
+        "file": "init_states/LiftPotPosition.npz",
+        "samples": 100,
+        "joints": [
+          "kitchenpot/"
+        ],
+        "max_spread": {
+          "kitchenpot/": 0.2968392796979626
+        }
+      },
+      "LiftPotOrientation": {
+        "scene": "lift_pot",
+        "file": "init_states/LiftPotOrientation.npz",
+        "samples": 100,
+        "joints": [
+          "kitchenpot/"
+        ],
+        "max_spread": {
+          "kitchenpot/": 0.0
+        }
+      },
+      "LiftPotPositionAndOrientation": {
+        "scene": "lift_pot",
+        "file": "init_states/LiftPotPositionAndOrientation.npz",
+        "samples": 100,
+        "joints": [
+          "kitchenpot/"
+        ],
+        "max_spread": {
+          "kitchenpot/": 0.2968392796979626
+        }
+      }
+    },
+    "props": {
+      "cabinet_1": "base_cabinet",
+      "cabinet_2": "base_cabinet",
+      "kitchenpot": "kitchen_pot"
+    },
+    "robot_base_in_roboeval_world": [
+      0.1,
+      0.0,
+      0.0
+    ]
+  },
+  "stack_two_blocks": {
+    "source": "RoboEval roboeval.envs.manipulation",
+    "scenes": {
+      "stack_two_blocks": [
+        "StackTwoBlocks",
+        "StackTwoBlocksPosition",
+        "StackTwoBlocksOrientation",
+        "StackTwoBlocksPositionAndOrientation"
+      ]
+    },
+    "variants": {
+      "StackTwoBlocks": {
+        "scene": "stack_two_blocks",
+        "file": "init_states/StackTwoBlocks.npz",
+        "samples": 100,
+        "joints": [
+          "block_0/",
+          "block_1/"
+        ],
+        "max_spread": {
+          "block_0/": 0.0,
+          "block_1/": 0.0
+        }
+      },
+      "StackTwoBlocksPosition": {
+        "scene": "stack_two_blocks",
+        "file": "init_states/StackTwoBlocksPosition.npz",
+        "samples": 100,
+        "joints": [
+          "block_0/",
+          "block_1/"
+        ],
+        "max_spread": {
+          "block_0/": 0.4,
+          "block_1/": 0.4
+        }
+      },
+      "StackTwoBlocksOrientation": {
+        "scene": "stack_two_blocks",
+        "file": "init_states/StackTwoBlocksOrientation.npz",
+        "samples": 100,
+        "joints": [
+          "block_0/",
+          "block_1/"
+        ],
+        "max_spread": {
+          "block_0/": 0.0,
+          "block_1/": 0.0
+        }
+      },
+      "StackTwoBlocksPositionAndOrientation": {
+        "scene": "stack_two_blocks",
+        "file": "init_states/StackTwoBlocksPositionAndOrientation.npz",
+        "samples": 100,
+        "joints": [
+          "block_0/",
+          "block_1/"
+        ],
+        "max_spread": {
+          "block_0/": 0.3925504322000614,
+          "block_1/": 0.39023556964879846
+        }
+      }
+    },
+    "props": {
+      "block_0": "cube",
+      "block_1": "cube",
+      "table": "table"
+    },
+    "robot_base_in_roboeval_world": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "cube_handover": {
+    "source": "RoboEval roboeval.envs.manipulation",
+    "scenes": {
+      "cube_handover": [
+        "CubeHandover",
+        "CubeHandoverPosition",
+        "CubeHandoverOrientation",
+        "CubeHandoverPositionAndOrientation",
+        "VerticalCubeHandover"
+      ]
+    },
+    "variants": {
+      "CubeHandover": {
+        "scene": "cube_handover",
+        "file": "init_states/CubeHandover.npz",
+        "samples": 100,
+        "joints": [
+          "cube/"
+        ],
+        "max_spread": {
+          "cube/": 0.0
+        }
+      },
+      "CubeHandoverPosition": {
+        "scene": "cube_handover",
+        "file": "init_states/CubeHandoverPosition.npz",
+        "samples": 100,
+        "joints": [
+          "cube/"
+        ],
+        "max_spread": {
+          "cube/": 0.3885385279389546
+        }
+      },
+      "CubeHandoverOrientation": {
+        "scene": "cube_handover",
+        "file": "init_states/CubeHandoverOrientation.npz",
+        "samples": 100,
+        "joints": [
+          "cube/"
+        ],
+        "max_spread": {
+          "cube/": 0.0
+        }
+      },
+      "CubeHandoverPositionAndOrientation": {
+        "scene": "cube_handover",
+        "file": "init_states/CubeHandoverPositionAndOrientation.npz",
+        "samples": 100,
+        "joints": [
+          "cube/"
+        ],
+        "max_spread": {
+          "cube/": 0.3885385279389546
+        }
+      },
+      "VerticalCubeHandover": {
+        "scene": "cube_handover",
+        "file": "init_states/VerticalCubeHandover.npz",
+        "samples": 100,
+        "joints": [
+          "cube/"
+        ],
+        "max_spread": {
+          "cube/": 0.3
+        }
+      }
+    },
+    "props": {
+      "cube": "rod",
+      "table": "table"
+    },
+    "robot_base_in_roboeval_world": [
+      0.1,
+      0.0,
+      0.0
+    ]
+  },
+  "rotate_valve": {
+    "source": "RoboEval roboeval.envs.rotate_utility_objects",
+    "scenes": {
+      "rotate_valve": [
+        "RotateValve",
+        "RotateValvePosition",
+        "RotateValvePositionAndOrientation"
+      ]
+    },
+    "variants": {
+      "RotateValve": {
+        "scene": "rotate_valve",
+        "file": "init_states/RotateValve.npz",
+        "samples": 100,
+        "joints": [
+          "valve_0/",
+          "valve_0/Revolute",
+          "valve_1/",
+          "valve_1/Revolute"
+        ],
+        "max_spread": {
+          "valve_0/": 0.0,
+          "valve_0/Revolute": 0.0,
+          "valve_1/": 0.0,
+          "valve_1/Revolute": 0.0
+        }
+      },
+      "RotateValvePosition": {
+        "scene": "rotate_valve",
+        "file": "init_states/RotateValvePosition.npz",
+        "samples": 100,
+        "joints": [
+          "valve_0/",
+          "valve_0/Revolute",
+          "valve_1/",
+          "valve_1/Revolute"
+        ],
+        "max_spread": {
+          "valve_0/": 0.8510630452027619,
+          "valve_0/Revolute": 0.0,
+          "valve_1/": 0.8435654090595597,
+          "valve_1/Revolute": 0.0
+        }
+      },
+      "RotateValvePositionAndOrientation": {
+        "scene": "rotate_valve",
+        "file": "init_states/RotateValvePositionAndOrientation.npz",
+        "samples": 100,
+        "joints": [
+          "valve_0/",
+          "valve_0/Revolute",
+          "valve_1/",
+          "valve_1/Revolute"
+        ],
+        "max_spread": {
+          "valve_0/": 0.8444504856653237,
+          "valve_0/Revolute": 0.0,
+          "valve_1/": 0.8555401540305436,
+          "valve_1/Revolute": 0.0
+        }
+      }
+    },
+    "props": {
+      "table": "table",
+      "valve_0": "valve",
+      "valve_1": "valve"
+    },
+    "robot_base_in_roboeval_world": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "pack_box": {
+    "source": "RoboEval roboeval.envs.pack_objects",
+    "scenes": {
+      "pack_box": [
+        "PackBox",
+        "PackBoxPosition",
+        "PackBoxOrientation",
+        "PackBoxPositionAndOrientation"
+      ]
+    },
+    "variants": {
+      "PackBox": {
+        "scene": "pack_box",
+        "file": "init_states/PackBox.npz",
+        "samples": 100,
+        "joints": [
+          "table/door_right",
+          "base_cabinet_600_1/door_left",
+          "packing_box/joint_0",
+          "packing_box/joint_1"
+        ],
+        "max_spread": {
+          "table/door_right": 0.0,
+          "base_cabinet_600_1/door_left": 0.0,
+          "packing_box/joint_0": 0.0,
+          "packing_box/joint_1": 0.0
+        }
+      },
+      "PackBoxPosition": {
+        "scene": "pack_box",
+        "file": "init_states/PackBoxPosition.npz",
+        "samples": 100,
+        "joints": [
+          "table/door_right",
+          "base_cabinet_600_1/door_left",
+          "packing_box/joint_0",
+          "packing_box/joint_1"
+        ],
+        "max_spread": {
+          "table/door_right": 0.0,
+          "base_cabinet_600_1/door_left": 0.0,
+          "packing_box/joint_0": 0.0,
+          "packing_box/joint_1": 0.0
+        }
+      },
+      "PackBoxOrientation": {
+        "scene": "pack_box",
+        "file": "init_states/PackBoxOrientation.npz",
+        "samples": 100,
+        "joints": [
+          "table/door_right",
+          "base_cabinet_600_1/door_left",
+          "packing_box/joint_0",
+          "packing_box/joint_1"
+        ],
+        "max_spread": {
+          "table/door_right": 0.0,
+          "base_cabinet_600_1/door_left": 0.0,
+          "packing_box/joint_0": 0.0,
+          "packing_box/joint_1": 0.0
+        }
+      },
+      "PackBoxPositionAndOrientation": {
+        "scene": "pack_box",
+        "file": "init_states/PackBoxPositionAndOrientation.npz",
+        "samples": 100,
+        "joints": [
+          "table/door_right",
+          "base_cabinet_600_1/door_left",
+          "packing_box/joint_0",
+          "packing_box/joint_1"
+        ],
+        "max_spread": {
+          "table/door_right": 0.0,
+          "base_cabinet_600_1/door_left": 0.0,
+          "packing_box/joint_0": 0.0,
+          "packing_box/joint_1": 0.0
+        }
+      }
+    },
+    "props": {
+      "packing_box": "package",
+      "table": "base_cabinet",
+      "base_cabinet_600_1": "base_cabinet"
+    },
+    "robot_base_in_roboeval_world": [
+      0.2,
+      0.3,
+      0.2
+    ]
+  },
+  "lift_tray": {
+    "source": "RoboEval roboeval.envs.lift_tray",
+    "scenes": {
+      "lift_tray": [
+        "LiftTray",
+        "LiftTrayPosition",
+        "LiftTrayOrientation",
+        "LiftTrayPositionAndOrientation"
+      ]
+    },
+    "variants": {
+      "LiftTray": {
+        "scene": "lift_tray",
+        "file": "init_states/LiftTray.npz",
+        "samples": 100,
+        "joints": [
+          "breakfast_tray/",
+          "table/door_right",
+          "target_table/door_left"
+        ],
+        "max_spread": {
+          "breakfast_tray/": 0.0,
+          "table/door_right": 0.0,
+          "target_table/door_left": 0.0
+        }
+      },
+      "LiftTrayPosition": {
+        "scene": "lift_tray",
+        "file": "init_states/LiftTrayPosition.npz",
+        "samples": 100,
+        "joints": [
+          "breakfast_tray/",
+          "table/door_right",
+          "target_table/door_left"
+        ],
+        "max_spread": {
+          "breakfast_tray/": 0.3099139309220134,
+          "table/door_right": 0.0,
+          "target_table/door_left": 0.0
+        }
+      },
+      "LiftTrayOrientation": {
+        "scene": "lift_tray",
+        "file": "init_states/LiftTrayOrientation.npz",
+        "samples": 100,
+        "joints": [
+          "breakfast_tray/",
+          "table/door_right",
+          "target_table/door_left"
+        ],
+        "max_spread": {
+          "breakfast_tray/": 1.998647025658329e-09,
+          "table/door_right": 0.0,
+          "target_table/door_left": 0.0
+        }
+      },
+      "LiftTrayPositionAndOrientation": {
+        "scene": "lift_tray",
+        "file": "init_states/LiftTrayPositionAndOrientation.npz",
+        "samples": 100,
+        "joints": [
+          "breakfast_tray/",
+          "table/door_right",
+          "target_table/door_left"
+        ],
+        "max_spread": {
+          "breakfast_tray/": 0.3099139309220134,
+          "table/door_right": 0.0,
+          "target_table/door_left": 0.0
+        }
+      }
+    },
+    "props": {
+      "breakfast_tray": "breakfast_tray",
+      "table": "base_cabinet",
+      "target_table": "base_cabinet"
+    },
+    "robot_base_in_roboeval_world": [
+      0.1,
+      -0.3,
+      0.0
+    ]
+  },
+  "drag_over_and_lift_tray": {
+    "source": "RoboEval roboeval.envs.lift_tray",
+    "scenes": {
+      "drag_over_and_lift_tray": [
+        "DragOverAndLiftTray"
+      ]
+    },
+    "variants": {
+      "DragOverAndLiftTray": {
+        "scene": "drag_over_and_lift_tray",
+        "file": "init_states/DragOverAndLiftTray.npz",
+        "samples": 100,
+        "joints": [
+          "breakfast_tray/",
+          "table/door_right",
+          "target_table/door_left"
+        ],
+        "max_spread": {
+          "breakfast_tray/": 0.0,
+          "table/door_right": 0.0,
+          "target_table/door_left": 0.0
+        }
+      }
+    },
+    "props": {
+      "breakfast_tray": "lighter_breakfast_tray",
+      "table": "base_cabinet",
+      "target_table": "base_cabinet"
+    },
+    "robot_base_in_roboeval_world": [
+      0.1,
+      -0.3,
+      0.0
+    ]
+  }
+}

@@ -21,9 +21,14 @@ Stages:
             Needs OR-Tools + MuJoCo (laptop: the dqn env; server: the venv).
     check   run the CP-SAT plan open loop in MuJoCo (run_sim.run_env --plan): the scene, grasps and executor work;
             optionally m3d4 in real time (--gnn). Needs MuJoCo + armos (+ torch) (laptop: armos venv; server: venv).
-    index   sim/envs/gen/index.json: the scenes that passed, split into train / eval (every 5th seed is eval).
+    index   sim/envs/gen/index.json: the scenes that passed, split into train / eval (every 5th seed is eval);
+            with --test-from N, scenes of seed >= N form a separate test split (final report only, never gated
+            or trained on). Stats by category: rearrangement (tray, pushtray, push, handover, plain), articulation
+            (drawer, cupboard), assembly; a scene can be in several.
 
     python scenegen.py make --seeds 0 200 -j 12
+    python scenegen.py make --seeds 1500 6000 --balance -j 30      # 2026-12-11: equal categories
+    python scenegen.py index --test-from 5400                         # seeds >= 5400: the test split
     MINIMAL_BLOCKED=1 python scenegen.py check --gnn -j 12
     python scenegen.py index
 """
@@ -100,6 +105,9 @@ class Layout:
         return None
 
 
+BALANCE = False   # --balance: the seed picks the scene's main category (seed % 3), see build
+
+
 def build(seed: int):
     """(scene, builder, info) of one random scene, or raises ValueError if the sampler gets stuck."""
     import build_ycb_envs as B
@@ -127,7 +135,16 @@ def build(seed: int):
         return surface(*p, goal=goal, **({"size": (0.03, 0.11)} if long else {}))
 
     # ---------------------------------------------------------------- container (at most one)
-    container = rng.choice(["none", "tray", "pushtray", "cupboard", "drawer"], p=[0.2, 0.25, 0.2, 0.15, 0.2])
+    cat = seed % 3 if BALANCE else None                 # --balance: 0 rearrangement, 1 articulation, 2 assembly
+    if cat == 0:
+        container = rng.choice(["none", "tray", "pushtray"], p=[0.25, 0.4, 0.35])
+    elif cat == 1:
+        container = rng.choice(["cupboard", "drawer"], p=[0.45, 0.55])
+    elif cat == 2:                                       # the socket needs room in the middle band
+        container = rng.choice(["none", "tray", "pushtray"], p=[0.5, 0.25, 0.25])
+    else:
+        container = rng.choice(["none", "tray", "pushtray", "cupboard", "drawer"], p=[0.2, 0.25, 0.2, 0.15, 0.2])
+    info["category"] = ["rearrangement", "articulation", "assembly"][cat] if cat is not None else None
     sinks: dict = {}                                     # interior region -> capacity left
     tray_items: list = []
     pending: list = []                                   # container code to run once its items are known
@@ -203,7 +220,8 @@ def build(seed: int):
 
     # ---------------------------------------------------------------- assembly pairs
     colours = [("0.25 0.45 0.8 1", False), ("0.85 0.55 0.15 1", True)]
-    for k in range(int(rng.choice([0, 1, 2], p=[0.6, 0.3, 0.1]))):
+    n_asm = ([0, 1], [0.85, 0.15]) if cat == 0 else ([1, 2], [0.7, 0.3]) if cat == 2 else ([0, 1, 2], [0.6, 0.3, 0.1])
+    for k in range(int(rng.choice(n_asm[0], p=n_asm[1]))):
         sock, peg = f"sock{k + 1}", f"peg{k + 1}"
         rgba, rnd = colours[k]
         peg_side = str(rng.choice(["L", "R"]))
@@ -214,6 +232,8 @@ def build(seed: int):
                 p = (x, y)
                 break
         if p is None:
+            if cat == 2 and k == 0:
+                raise ValueError("no room for the socket")
             break
         lay.take(p[0] - 0.05, p[0] + 0.05, p[1] - 0.14, p[1] + 0.14)
         m = surface(p[0], p[1], BOTH)
@@ -375,11 +395,22 @@ def check_one(spec):
     return {k: rec.get(k) for k in ("name", "steps", "plan_ok", "plan_sim_s", "gnn_ok", "gnn_sim_s", "modules")}
 
 
-def index():
+CATEGORY = {"tray": "rearrangement", "pushtray": "rearrangement", "push": "rearrangement", "handover": "rearrangement",
+            "drawer": "articulation", "cupboard": "articulation", "assembly": "assembly"}
+
+
+def categories(modules) -> set:
+    c = {CATEGORY.get(m.split()[0], "rearrangement") for m in modules}
+    return c or {"rearrangement"}                       # no module: plain pick-place
+
+
+def index(test_from=None):
     recs = [json.loads(f.read_text()) for f in sorted(GEN.glob("g*.meta.json"))]
     good = [r for r in recs if r.get("plan_ok")]
-    ev = [r["name"] for r in good if r["seed"] % 5 == 4]
-    tr = [r["name"] for r in good if r["seed"] % 5 != 4]
+    is_test = (lambda r: test_from is not None and r["seed"] >= test_from)
+    te = [r["name"] for r in good if is_test(r)]
+    ev = [r["name"] for r in good if not is_test(r) and r["seed"] % 5 == 4]
+    tr = [r["name"] for r in good if not is_test(r) and r["seed"] % 5 != 4]
     stats = {"made": len(recs), "checked": sum(r.get("stage") == "checked" for r in recs), "plan_ok": len(good),
              "gnn_ok": sum(bool(r.get("gnn_ok")) for r in good),
              "steps_mean": round(float(np.mean([r["steps"] for r in good])), 1) if good else None}
@@ -389,9 +420,19 @@ def index():
             k = m.split()[0]
             mods[k] = mods.get(k, 0) + 1
     stats["modules"] = mods
-    (GEN / "index.json").write_text(json.dumps({"train": tr, "eval": ev, "stats": stats}, indent=1))
+    cats: dict = {}
+    for r in good:
+        split = "test" if is_test(r) else ("eval" if r["seed"] % 5 == 4 else "train")
+        for c in categories(r["modules"]):
+            cats.setdefault(c, {"train": 0, "eval": 0, "test": 0})[split] += 1
+    stats["categories"] = cats
+    out = {"train": tr, "eval": ev, "stats": stats}
+    if test_from is not None:
+        out["test"] = te
+        stats["test_from_seed"] = test_from
+    (GEN / "index.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(stats, indent=1))
-    print(f"train {len(tr)}, eval {len(ev)} -> {GEN / 'index.json'}")
+    print(f"train {len(tr)}, eval {len(ev)}, test {len(te)} -> {GEN / 'index.json'}")
 
 
 def main():
@@ -403,7 +444,13 @@ def main():
     ap.add_argument("--run", default="m3d4")
     ap.add_argument("--redo", action="store_true", help="check: also scenes checked already")
     ap.add_argument("-j", type=int, default=4)
+    ap.add_argument("--test-from", type=int, default=None, help="index: seeds >= this form the test split")
+    ap.add_argument("--balance", action="store_true",
+                    help="make: seed %% 3 sets the main category (rearrangement / articulation / assembly) so the "
+                         "three are equally common (default: the original mix, about 80 / 20 / 17%%)")
     a = ap.parse_args()
+    global BALANCE
+    BALANCE = a.balance
     GEN.mkdir(parents=True, exist_ok=True)
     ctx = get_context("fork")
     if a.stage == "make":
@@ -431,9 +478,9 @@ def main():
                 n[2] += bool(r.get("gnn_ok"))
                 print(json.dumps(r), flush=True)
         print(f"== plan ok {n[1]} of {n[0]}" + (f"; {a.run} ok {n[2]}" if a.gnn else ""))
-        index()
+        index(a.test_from)
     else:
-        index()
+        index(a.test_from)
 
 
 if __name__ == "__main__":

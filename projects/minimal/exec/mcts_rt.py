@@ -20,6 +20,21 @@ Modes:
                cost / TAU over the candidates. Every state of every rollout is a value example.
     search     PUCT over the top-k candidates with the network's prior, --sims expansions per decision, value-head
                leaves; the episode takes the most visited; policy target = visit shares.
+    puct       (2026-12-10) classical PUCT: every expanded node's children are the network's top-k (default 3),
+               prior = their renormalised scores. The sim is deterministic, so a subtree with nothing left to expand
+               is skipped, and the top-1 child of a rolled-out node takes that rollout's cost (no new rollout).
+               --sims counts rollouts in the tree, kept subtree included. Selection per node: Q scaled within the node (range at least
+               Q_SCALE s), unvisited children start at the node's own mean (first-play urgency), so a sibling is
+               tried only when the visited line looks worse than average or its prior bonus wins. All root children
+               are tried once. Each simulation expands one new child and plays it out to the end with the policy
+               (greedy); the cost (sim s + lam * interaction + FAIL_PEN on failure) is backed up. The kept subtree's
+               visits count toward --sims. Edges also keep the best cost found below them (B); selection uses
+               B, and the episode plays the root child with the lowest B (deterministic sim: that path replays
+               exactly). A rollout stops early once its path costs --cut-margin s more than the root's best (it
+               can no longer change the choice or the target). Policy target (best_target): softmax(-(B - min B)
+               / TAU), children within TIE s of the best share by the prior. Trace: pi (target), visits, Q, B.
+               Memory: an episode starts only with --mem-start GB free; a decision stops simulating below
+               --mem-floor GB (counted in meta mem_limited), so a run degrades instead of running out of RAM.
     eval       the network's policy alone (greedy, no search), for the comparison.
 
 Scenes (step 3): seed 0 is the scene as built; seed > 0 moves every surface region on the table (and what stands on
@@ -65,17 +80,43 @@ D_SAFE = 0.18          # [m] hands closer than this cost interaction
 BACKOUT = 1.0          # [s] interaction cost of one executor back-out
 FAIL_PEN = 60.0        # [s] cost of a failed episode
 TAU = 1.0              # [s] temperature of the sweep's policy target
+Q_SCALE = 1.0          # [s] puct: smallest Q range a node is scaled by (sub-second gaps stay small)
+TIE = 0.5              # [s] puct target: root children within this of the best are a tie (shared by the prior)
 TICK_EVERY = 10        # proximity sampled every 10 control ticks
 WAIT_S = 1800.0        # [s wall] a child that does not report within this is taken as failed
 
 G = types.SimpleNamespace(robot=None, sc=None, running={}, inter=0.0, k=0, mode="node", conn=None, addr=None,
-                          t_mark=0.0, i_mark=0.0, net=None, rec=None, jitter=0.0, seed=0, topk=6, horizon=None)
+                          t_mark=0.0, i_mark=0.0, net=None, rec=None, jitter=0.0, seed=0, topk=6, horizon=None,
+                          bound=None, t0=0.0, i0=0.0, lam=1.0)
+
+
+def mem_free_gb() -> float:
+    """MemAvailable of the machine [GB] (Linux)."""
+    try:
+        with open("/proc/meminfo") as f:
+            for ln in f:
+                if ln.startswith("MemAvailable:"):
+                    return int(ln.split()[1]) / 1048576
+    except OSError:
+        pass
+    return float("inf")
 
 
 # ------------------------------------------------------------------------------------------------ hooks in the sim
+def cut_check():
+    """puct: a rollout stops as soon as its cost from its start passes G.bound (it can no longer be the best path;
+    it reports the cost so far, a lower bound of its true cost, as `cut`)."""
+    rb = G.robot
+    if G.mode == "free" and G.bound is not None and (rb.t - G.t0) + G.lam * (G.inter - G.i0) > G.bound:
+        G.conn.send({"kind": "rollout", "ok": False, "cut": True, "t": rb.t, "I": G.inter, "rec": []})
+        os._exit(0)
+
+
 def tick(robot, sc, running):
     G.robot, G.sc, G.running = robot, sc, running
     G.k += 1
+    if G.bound is not None and G.k % TICK_EVERY == 0:
+        cut_check()
     if G.k % TICK_EVERY:
         return
     recs = list({id(v): v for v in running.values()}.values())
@@ -214,6 +255,7 @@ def choose(args, net, st, T, s, cands, seen, joint=True):
             if G.horizon <= 0:
                 G.conn.send({"kind": "partial", "t": rb.t, "I": G.inter, "v": v})
                 os._exit(0)
+        cut_check()
         G.rec.append({"ex": ex, "t": rb.t, "I": G.inter})
         return cands[top[0]]
     G.conn.send({"kind": "node", "pid": os.getpid(), "dt": rb.t - G.t_mark, "inter": G.inter - G.i_mark,
@@ -233,6 +275,8 @@ def choose(args, net, st, T, s, cands, seen, joint=True):
             return cands[top[cmd[1]]]
         G.mode, G.rec = "free", []                      # rollout from this node (cmd[1]: decisions, None = to the end)
         G.horizon = cmd[1] if len(cmd) > 1 else None
+        G.bound = cmd[2] if len(cmd) > 2 else None
+        G.t0, G.i0 = rb.t, G.inter
         return cands[top[0]]
 
 
@@ -271,9 +315,33 @@ class Node:
         self.P = rep.get("P", np.zeros(0))
         self.n = len(self.P)
         self.N, self.W = np.zeros(self.n), np.zeros(self.n)
+        self.B = np.full(self.n, np.inf)                # puct: best (lowest) cost-to-go found through each child
         self.child: dict[int, Node] = {}
         self.v, self.ex, self.cands = rep.get("v"), rep.get("ex"), rep.get("cands", [])
         self.leaf = None                                # the leaf estimate of the remaining cost, once evaluated
+        self.done = self.terminal or self.n == 0        # puct: nothing left to expand below (deterministic sim)
+        self.R = 0                                      # puct: rollouts run in this node's subtree
+
+
+def best_target(B: np.ndarray, P: np.ndarray) -> np.ndarray:
+    """puct policy target from the best cost found through each root child: softmax(-(B - min B) / TAU); children
+    within TIE s of the best are a tie, and their total share is split by the network's prior (all tied: the prior,
+    no signal). Children never evaluated (inf) get 0."""
+    B = np.asarray(B, float)
+    ok = np.isfinite(B)
+    d = np.where(ok, B - B[ok].min(), np.inf)
+    w = np.where(ok, np.exp(-d / TAU), 0.0)
+    tie = d < TIE
+    if tie.sum() > 1:
+        pt = P[tie] / P[tie].sum()
+        w[tie] = w[tie].sum() * pt
+    return w / w.sum()
+
+
+def tdepth(n: Node) -> int:
+    """Decisions below n in the search tree (non-terminal children only)."""
+    kids = [c for c in n.child.values() if not c.terminal]
+    return 1 + max(tdepth(c) for c in kids) if kids else 0
 
 
 class Job:
@@ -287,6 +355,8 @@ class Job:
         self.lo, self.hi = np.inf, -np.inf
         self.value_ex: list = []
         self.expansions = self.rollouts = 0
+        self.reused, self.reuse_err, self.depths, self.tree_depth, self.cuts = 0, [], [], [], 0
+        self.mem_limited, self.mem_min = 0, float("inf")
 
     def cost(self, c: Node) -> float:
         return c.dt + self.a.lam * c.inter
@@ -325,20 +395,28 @@ class Job:
         self.expansions += 1
         c = self.node(rep, conn, n)
         n.child[i] = c
+        if self.a.mode == "puct" and len(n.child) == n.n and n.conn is not None:
+            n.conn.send(("kill",))                      # every child exists: n's paused process is never used again
+            n.conn.close()
+            n.conn, n.pid = None, None
         return c
 
-    def evaluate(self, c: Node) -> float:
+    def evaluate(self, c: Node, bound: float | None = None) -> float:
         if c.leaf is not None:
             return c.leaf
         if c.terminal:
             c.leaf = 0.0 if c.ok else FAIL_PEN
         elif self.a.leaf in ("rollout", "mixed"):       # to the end, or `horizon` decisions + the value head
-            c.conn.send(("rollout", None if self.a.leaf == "rollout" else self.a.horizon))
+            cmd = ("rollout", None if self.a.leaf == "rollout" else self.a.horizon)
+            c.conn.send(cmd + (bound,) if bound is not None else cmd)
             rep, conn = self.recv()
             self.rollouts += 1
             if conn is not None:
                 conn.close()
-            if rep["kind"] == "rollout":
+            if rep.get("cut"):                          # stopped early: cost so far, a lower bound above `bound`
+                self.cuts += 1
+                c.leaf = (rep["t"] - c.t) + self.a.lam * (rep["I"] - c.I)
+            elif rep["kind"] == "rollout":
                 self.add_values(rep["rec"], rep["t"], rep["I"], rep["ok"])
                 c.leaf = (rep["t"] - c.t) + self.a.lam * (rep["I"] - c.I) + (0.0 if rep["ok"] else FAIL_PEN)
             elif rep["kind"] == "partial":
@@ -385,6 +463,76 @@ class Job:
             v = self.evaluate(c)
             break
         self.backup(path, v)
+
+    # ---------------------------------------------------------------------------------------------- puct mode
+    def q_scaled(self, n: Node) -> np.ndarray:
+        """Per child, in [0, 1] (1 = cheapest), from the best cost found through it (the sim is deterministic, so a
+        found path replays exactly; a mean would punish a child for its explored bad branches). The node's visited
+        children set the range (at least Q_SCALE s); an unvisited child gets their mean (first-play urgency)."""
+        seen = n.N > 0
+        if not seen.any():
+            return np.full(n.n, 0.5)
+        Q = np.where(seen, n.B, n.B[seen].mean())
+        lo, hi = Q.min(), Q.max()
+        return (lo + max(hi - lo, Q_SCALE) - Q) / max(hi - lo, Q_SCALE)
+
+    def select_puct(self, n: Node) -> int:
+        """PUCT among the children that still have something to expand (the sim is deterministic: walking again
+        into a finished subtree, e.g. down to a terminal, adds no information)."""
+        u = self.a.c_puct * n.P * np.sqrt(n.N.sum() + 1) / (1 + n.N)
+        score = self.q_scaled(n) + u
+        for i, c in n.child.items():
+            if c.done:
+                score[i] = -np.inf
+        return int(np.argmax(score))
+
+    def leaf_puct(self, parent: Node, i: int, c: Node, bound: float | None = None) -> float:
+        """Cost-to-go of a new child by a rollout to the end. The sim is deterministic and the rollout greedy, so for
+        the top-1 child of a node whose own rollout is known it is that rollout minus the edge (checked with
+        --check-reuse)."""
+        if i == 0 and parent.leaf is not None and not c.terminal and not self.a.no_reuse:
+            known = parent.leaf - self.cost(c)
+            if self.a.check_reuse:
+                v = self.evaluate(c, bound)
+                self.reuse_err.append(round(v - known, 3))
+                return v
+            self.reused += 1
+            c.leaf = known
+            return known
+        return self.evaluate(c, bound)
+
+    def simulate_puct(self, root: Node, force: int | None = None):
+        """Walk down by select_puct to a child not yet expanded, expand it, take its rollout cost (a fresh rollout,
+        or the parent's minus the edge for a top-1 child), back up. Only fresh rollouts count toward the budget."""
+        n, path = root, []
+        while True:
+            i = force if (force is not None and n is root) else self.select_puct(n)
+            path.append((n, i))
+            if i in n.child:
+                n = n.child[i]
+                continue
+            r0 = self.rollouts
+            c = self.expand(n, i)
+            bound = None                                # early stop: only a path within cut_margin of the root's
+            if self.a.cut_margin >= 0 and np.isfinite(root.B).any():   # best can matter (choice and target)
+                g = sum(self.cost(m.child[j]) for m, j in path)          # cost root -> c
+                bound = max(float(root.B.min()) + self.a.cut_margin - g, 0.0)
+            v = self.leaf_puct(n, i, c, bound)
+            fresh = self.rollouts - r0
+            break
+        self.depths.append(len(path))
+        self.backup(path, v)
+        for m, j in reversed(path):                     # best cost-to-go through each edge
+            v = self.cost(m.child[j]) + v
+            m.B[j] = min(m.B[j], v)
+        c.R += fresh
+        for m, _ in path:
+            m.R += fresh
+        for m, _ in reversed(path):                     # a node is done once all its children exist and are done
+            if len(m.child) == m.n and all(x.done for x in m.child.values()):
+                m.done = True
+            else:
+                break
 
     def kill(self, n: Node, keep: Node | None = None):
         if n is keep:
@@ -435,6 +583,21 @@ class Job:
                         pi = np.exp(-(Q - Q.min()) / TAU)
                         pi /= pi.sum()
                         i = int(np.argmin(Q))
+                    elif a.mode == "puct":
+                        for i in range(root.n):             # every root child once
+                            if i not in root.child:
+                                self.simulate_puct(root, force=i)
+                        while root.R < a.sims and not root.done:   # budget: rollouts in the tree (kept ones count)
+                            free = mem_free_gb()
+                            self.mem_min = min(self.mem_min, free)
+                            if free < a.mem_floor:              # memory pressure: decide with the tree so far
+                                self.mem_limited += 1
+                                break
+                            self.simulate_puct(root)
+                        visits = root.N / root.N.sum()
+                        pi = best_target(root.B, root.P)
+                        i = int(np.argmin(root.B))          # the best path found (replays exactly)
+                        self.tree_depth.append(tdepth(root))
                     else:
                         if a.noise > 0:
                             root.P = (1 - a.noise) * root.P + a.noise * rng.dirichlet([0.3] * root.n)
@@ -442,9 +605,13 @@ class Job:
                             self.simulate(root)
                         pi = root.N / root.N.sum()
                         i = int(np.argmax(root.N))
+                    if a.mode != "puct":
+                        visits = pi
                     policy_ex.append({**root.ex, "pi": pi.astype(np.float32), "t": root.t, "I": root.I})
                     decisions.append({"t": round(root.t, 2), "cands": root.cands, "pi": np.round(pi, 3).tolist(),
-                                      "Q": np.round(root.W / np.maximum(root.N, 1), 2).tolist(), "chosen": i})
+                                      "visits": np.round(visits, 3).tolist(),
+                                      "Q": np.round(root.W / np.maximum(root.N, 1), 2).tolist(),
+                                      "B": np.round(root.B, 2).tolist(), "R": root.R, "chosen": i})
                 else:
                     i = 0
                     self.value_ex.append({**root.ex, "pi": None, "t": root.t, "I": root.I})
@@ -465,6 +632,14 @@ class Job:
                 "decisions": len(decisions), "expansions": self.expansions, "rollouts": self.rollouts,
                 "policy_ex": len(policy_ex), "value_ex": len(self.value_ex), "max_steps": self.max_steps,
                 "wall": round(time.time() - t_wall, 1)}
+        if a.mode == "puct":
+            meta.update(reused=self.reused, cuts=self.cuts, mem_limited=self.mem_limited,
+                        mem_min_gb=round(self.mem_min, 2) if np.isfinite(self.mem_min) else None, sim_depth_med=float(np.median(self.depths)) if self.depths else 0,
+                        sim_depth_max=max(self.depths, default=0), tree_depth=self.tree_depth,
+                        overrides=sum(d["chosen"] != 0 for d in decisions),
+                        root_n=[len(d["cands"]) for d in decisions])
+            if a.check_reuse:
+                meta["reuse_err"] = self.reuse_err
         with open(out / f"{self.env.replace('/', '_')}_s{self.seed}.pkl", "wb") as f:
             pickle.dump({"meta": {**meta, "trace": decisions}, "policy": policy_ex, "value": self.value_ex}, f)
         return meta
@@ -494,6 +669,13 @@ def max_steps(env: str, a) -> int:
 
 def job(spec):
     a, env, seed = spec
+    waited = 0.0
+    while a.mem_start > 0 and mem_free_gb() < a.mem_start:   # admission: start only with enough free memory
+        if waited % 300 == 0:
+            print(f"   [{env} s{seed}] waiting for memory ({mem_free_gb():.1f} GB free < {a.mem_start} GB)",
+                  file=sys.stderr, flush=True)
+        time.sleep(10)
+        waited += 10
     try:
         return Job(a, env, seed).run()
     except Exception:                                   # noqa: BLE001
@@ -502,14 +684,14 @@ def job(spec):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mode", choices=("sweep", "search", "eval"), required=True)
+    ap.add_argument("--mode", choices=("sweep", "search", "puct", "eval"), required=True)
     ap.add_argument("--net", default="m3d4", help="CoordNet checkpoint, or a run under out/ (m3d4: the plain GNN)")
     ap.add_argument("--envs", nargs="+", default=["env2", "env4", "env5", "env6", "drawer"],
                     help="scenes: env1 .. env6, drawer, gen/<name> (generated), or @file (one name per line)")
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2, 3])
     ap.add_argument("--jitter", type=float, default=0.03, help="[m] scene randomisation for seeds > 0")
-    ap.add_argument("--topk", type=int, default=6)
-    ap.add_argument("--sims", type=int, default=32)
+    ap.add_argument("--topk", type=int, default=None, help="children per node (default: puct 3, else 6)")
+    ap.add_argument("--sims", type=int, default=None, help="per decision (default: puct 128, search 32)")
     ap.add_argument("--c-puct", type=float, default=1.5)
     ap.add_argument("--noise", type=float, default=0.25, help="Dirichlet share at the root (search)")
     ap.add_argument("--lam", type=float, default=1.0, help="interaction weight [s per unit]")
@@ -524,14 +706,25 @@ def main():
     ap.add_argument("--time-budget", type=float, default=300.0, help="[s sim]")
     ap.add_argument("--out", required=True)
     ap.add_argument("-j", type=int, default=4, help="jobs (episodes) in parallel")
+    ap.add_argument("--no-reuse", action="store_true", help="puct: always roll out, even the top-1 child")
+    ap.add_argument("--check-reuse", action="store_true", help="puct: roll out the top-1 child and record the error")
+    ap.add_argument("--mem-start", type=float, default=4.0,
+                    help="[GB free] an episode starts only above this (0: no check); one 128-sim puct episode "
+                         "holds about 1.5 GB of paused sim processes")
+    ap.add_argument("--mem-floor", type=float, default=2.0,
+                    help="[GB free] puct: below this a decision stops simulating and uses its tree so far")
+    ap.add_argument("--cut-margin", type=float, default=5.0,
+                    help="puct: stop a rollout once its path costs this many s more than the root's best (<0: never)")
     a = ap.parse_args()
-    a.leaf = a.leaf or ("rollout" if a.mode == "sweep" else "mixed")
+    a.leaf = a.leaf or ("rollout" if a.mode in ("sweep", "puct") else "mixed")
+    a.topk = a.topk or (3 if a.mode == "puct" else 6)
+    a.sims = a.sims or (128 if a.mode == "puct" else 32)
     if len(a.envs) == 1 and a.envs[0].startswith("@"):
         a.envs = [ln.strip() for ln in Path(a.envs[0][1:]).read_text().splitlines() if ln.strip()]
     Path(a.out).mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(1)
     torch.set_flush_denormal(True)
-    G.net, G.jitter, G.topk = CN.load(a.net), a.jitter, a.topk
+    G.net, G.jitter, G.topk, G.lam = CN.load(a.net), a.jitter, a.topk, a.lam
     RS.choose, RS.TICK = choose, tick
     X.Executor.backout, X.Scene.__init__ = backout, scene_init
     specs = [(a, e, s) for s in a.seeds for e in a.envs]

@@ -339,3 +339,42 @@ python exec/bench_mj.py report --run unbiased
 
 Progress: `wc -l out/bench_mj/unbiased/episodes.jsonl` (6264 when done). Re-running resumes. `SEEDS=1` for a quick
 pass without jitter.
+
+## 14. Expert iteration with the PUCT search (`run_ei2.sh`, 2026-12-11)
+
+The search changed (memory/2026-12-10.md): `mcts_rt.py --mode puct` (m3d4's top 3 at every node, full rollouts,
+best-cost backup, 128 rollouts per decision, rollout early stop). In a go / no-go on 36 train scenes it solved 36 vs
+m3d4's 24, makespan −7.9% on the common ones, none slower. `run_ei2.sh` does everything:
+
+1. new scenes: `scenegen.py make --seeds 1500 6000 --balance` (rearrangement / articulation / assembly equally),
+   `check --gnn`, `index --test-from 5400` (seeds ≥ 5400 = test split, only in the final report);
+2. `coord_loop.py --later puct --train-jitter`: per round, search on EPISODES train scenes at layout seed k + 1,
+   policy-only training on all rounds' data (3 epochs), strict gate (success not lower AND cost lower) on the eval
+   scenes, policy alone; final report on the test split (as built + 2 jittered layouts).
+
+**Memory.** One search episode holds about 1.5 GB (each tree node is a paused MuJoCo process). The script sets
+JOBS = min(CORES − 2, (free GB − 8) / 1.5) from MemAvailable at start (override: `JOBS=16 bash run_ei2.sh ...`). In
+`mcts_rt.py` an episode waits for 4 GB free before it starts, and a decision stops simulating below 2 GB free.
+Check `mem_limited` in `out/coord_ei2/r*/summary_puct.json`: if it is not 0, the search was cut short; lower JOBS.
+
+**Time** (estimate): scenes 3-4 h on 30 cores; then about 4 h per round of 192 episodes with 24 jobs (median 18 min
+per episode, long tail on scenes m3d4 fails). Defaults: 12 rounds (0-11), about 2.5 days in total.
+
+Runs from a **git clone** of the repo on the server (not the rsync copy of §1-13): the clone has `sim/` and
+`out/m3d4/model.pt`; the new scenes are generated into the clone's `sim/envs/gen`. The existing venv already has
+mujoco, ortools and armos (§9). The repo is private: `git clone` asks for a GitHub token (or use an SSH key).
+
+```bash
+# server, once
+cd /mnt/extra_SSD/kpranav && git clone https://github.com/Aerokrishna/longhoribiman_ws.git
+# server, every run (after a push from the laptop: git pull)
+cd /mnt/extra_SSD/kpranav/longhoribiman_ws && git pull
+free -g                                  # the free memory sets the number of jobs
+tmux new -s ei2
+cd /mnt/extra_SSD/kpranav/longhoribiman_ws/projects/minimal && source /mnt/extra_SSD/kpranav/gnn/venv/bin/activate
+mkdir -p out/logs && bash run_ei2.sh 32 11 192 2>&1 | tee -a out/logs/ei2.log
+```
+
+Monitor: `tail -f out/logs/ei2.log` (one line per gate), `cat out/coord_ei2/state.json`, memory with
+`free -g`. Copy back (laptop): `R=kpranav@10.72.18.159:/mnt/extra_SSD/kpranav/longhoribiman_ws/projects/minimal/out;
+rsync -av $R/coord_ei2 $R/logs/ei2.log $R/ei2_c* ~/longhoribiman_ws/projects/minimal/out/`.

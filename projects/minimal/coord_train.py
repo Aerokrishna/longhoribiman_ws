@@ -7,6 +7,8 @@ Data: the .pkl files of exec/mcts_rt.py (sweep / search: policy and value exampl
                   same candidates: the pull towards the original GNN (coordination_policy_ideas.md §7.1)
     value loss    remaining time / 30 and remaining interaction / 10 (MSE, successful episodes only) + success (BCE)
 Batches are balanced: half policy examples, half value examples (sampled); early stop on the validation loss.
+--policy-only (puct search, 2026-12-11: full rollouts, no value head needed): policy examples only, policy loss only.
+    puct target: softmax of minus the best cost found per child, ties within 0.5 s split by the prior (mcts_rt.py).
 Starts from --init (m3d4 for round 0, else the previous round's model); writes out/<run>/model.pt and log.json.
 
     MINIMAL_BLOCKED=1 python coord_train.py --data out/coord/r0 --init m3d4 --run coord_r1
@@ -78,10 +80,13 @@ def main():
     ap.add_argument("--lr", type=float, default=3e-4)
     ap.add_argument("--beta", type=float, default=0.3, help="weight of the pull to the anchor")
     ap.add_argument("--threads", type=int, default=8)
+    ap.add_argument("--policy-only", action="store_true", help="no value examples and no value loss")
     a = ap.parse_args()
     torch.set_num_threads(a.threads)
     torch.manual_seed(0)
     pol, val = load(a.data)
+    if a.policy_only:
+        val = []
     if not pol:
         raise SystemExit(f"no policy examples in {a.data}")
     rng = np.random.default_rng(0)
@@ -99,7 +104,8 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     half = a.batch // 2
     steps = max(1, (len(ptr) + len(vtr)) // a.batch)
-    print(f"== {a.run}: {len(pol)} policy + {len(val)} value examples; batches of {half} + {a.batch - half}, "
+    print(f"== {a.run}: {len(pol)} policy + {len(val)} value examples; batches of "
+          f"{a.batch if a.policy_only else f'{half} + {a.batch - half}'}, "
           f"{steps} steps per epoch, at most {a.epochs} epochs (patience {a.patience}), init {a.init}", flush=True)
 
     def evaluate():
@@ -120,12 +126,12 @@ def main():
         t0 = time.time()
         sums = np.zeros(2)
         for _ in range(steps):
-            items = [ptr[i] for i in rng.integers(len(ptr), size=half)]
+            items = [ptr[i] for i in rng.integers(len(ptr), size=a.batch if a.policy_only else half)]
             if vtr:
                 items += [vtr[i] for i in rng.integers(len(vtr), size=a.batch - half)]
             lp, lv, _ = batch_loss(net, anchor, items, a.beta)
             opt.zero_grad()
-            (lp + lv).backward()
+            (lp if a.policy_only else lp + lv).backward()
             torch.nn.utils.clip_grad_norm_(net.parameters(), 1.0)
             opt.step()
             sums += [lp.item(), lv.item()]
@@ -134,8 +140,9 @@ def main():
                "val_time_err_s": verr, "s": round(time.time() - t0, 1)}
         log.append(rec)
         print(json.dumps({k: round(v, 4) if isinstance(v, float) else v for k, v in rec.items()}), flush=True)
-        if best is None or vp + vv < best - 1e-4:
-            best, bad = vp + vv, 0
+        score = vp if a.policy_only else vp + vv
+        if best is None or score < best - 1e-4:
+            best, bad = score, 0
             torch.save(net.state_dict(), out / "model.pt")
         else:
             bad += 1

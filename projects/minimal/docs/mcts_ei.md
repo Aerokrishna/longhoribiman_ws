@@ -277,3 +277,29 @@ An epoch's time grows with the accumulated data, 175 s → 1244 s, and training 
 4. Before run B (§6 phases 2-3), change the loop: train only on overrides worth more than ~1 s or that fix a failure
    (elsewhere the anchor's distribution); gate with success not lower *and* cost lower (or a margin of a few scenes);
    about 3 epochs; and report the final network on a fresh test set.
+
+---
+
+## 9. PUCT search and run 2 (2026-12-10 / 12-11)
+
+**Why run A could not work.** Its teacher was the one-step sweep (m3d4 decides everything after the first step). The
+earlier MCTS (`--mode search`) gave unvisited children the worst value, and Q was scaled across the whole tree; with
+m3d4's peaked prior it followed m3d4's line to the end of the episode (probe: top child 90% of visits, results equal
+to m3d4).
+
+**New search** (`exec/mcts_rt.py --mode puct`):
+- children = the network's top 3 at every node; PUCT, Q scaled within each node (range ≥ 1 s), an unvisited child
+  starts at its visited siblings' mean (first-play urgency); all root children tried once;
+- each simulation expands one new child and rolls it out to the end with the policy;
+- the sim is deterministic: a top-1 child takes its parent's rollout (no new rollout); subtrees with nothing left to
+  expand are skipped; edges keep the best cost found (B); the episode plays argmin B (the path replays exactly);
+- budget: 128 rollouts per decision, kept subtree included; a rollout stops once its path costs 5 s more than the
+  root's best (no change to choices: identical makespans on 12 scenes, −31% wall time);
+- target: softmax(−(B − min B) / 1 s); children within 0.5 s of the best share by the prior (all tied: the prior).
+
+**Go / no-go** (36 generated train scenes, seed 0): search 36/36 vs m3d4 24/36 (+12, −0); makespan −7.9% on the 24
+both solve (11 ≥5% faster, 0 slower); interaction −48%; 12% of decisions overridden. Median 31.5 min per episode.
+
+**Run 2** (`run_ei2.sh`, train_machine.md §14): new balanced scenes (rearrangement / articulation / assembly), test
+split from separate seeds, PUCT every round on jittered layouts, policy-only training, strict gate, report on test.
+Criteria as §6: the policy alone ≥5% faster than m3d4 on the test split with no loss of success.
